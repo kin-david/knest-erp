@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KNEST ERP | Security Audit Trails</title>
+
+  <!-- Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/developer-portal.css}" href="/css/developer-portal.css">
+</head>
+<body>
+
+  <header class="dev-topbar">
+    <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="dev-brand">
+      <div class="brand-symbol">K</div>
+      <div>
+        <strong style="display:block; font-size:1.05rem; line-height:1.2;">KNEST ERP</strong>
+        <span style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.04em;">AUDIT TRAILS</span>
+      </div>
+    </a>
+
+    <nav class="dev-nav">
+      <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="nav-link">Departments</a>
+      <a th:href="@{/developer/audit-logs}" href="/developer/audit-logs" class="nav-link active">Security Audit Logs</a>
+      
+      <div class="user-tag">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span th:text="${developerUsername}">lead.developer</span>
+      </div>
+
+      <a th:href="@{/developer/logout}" href="/developer/logout" class="btn-action btn-secondary">
+        <span>Sign Out</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="dev-container">
+
+    <div class="page-header">
+      <h1 class="page-title">Enterprise Authentication &amp; Security Logs</h1>
+      <p class="page-subtitle">
+        Real-time audit records for departmental logins, weekly OTP verifications, and developer password reset actions.
+      </p>
+    </div>
+
+    <!-- Password Reset Audit Card -->
+    <div class="dev-card">
+      <div class="dev-card-header">
+        <h2 class="dev-card-title">Developer Password Reset Records</h2>
+        <span class="badge badge-success">Immutable Logs</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dev-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Department</th>
+              <th>Authorized Developer</th>
+              <th>Client IP</th>
+              <th>HOD Email Alert</th>
+              <th>Audit Reason / Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:if="${#lists.isEmpty(resetLogs)}">
+              <td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No password reset events recorded yet.</td>
+            </tr>
+            <tr th:each="r : ${resetLogs}">
+              <td th:text="${#temporals.format(r.resetAt, 'yyyy-MM-dd HH:mm:ss')}">2026-11-09 11:30:00</td>
+              <td><strong th:text="${r.department.name}" style="color:var(--green-dark);">Finance</strong></td>
+              <td><code th:text="${r.developerUsername}">knest.developer</code></td>
+              <td th:text="${r.ipAddress}">127.0.0.1</td>
+              <td>
+                <span th:if="${r.emailNotificationSent}" class="badge badge-success">Dispatched</span>
+                <span th:if="${!r.emailNotificationSent}" class="badge badge-warning">Logged</span>
+              </td>
+              <td th:text="${r.notes != null ? r.notes : 'Standard authorized rotation'}">Routine developer reset</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- General Authentication Audit Card -->
+    <div class="dev-card">
+      <div class="dev-card-header">
+        <h2 class="dev-card-title">Recent Authentication Events</h2>
+        <span class="badge badge-success">Latest 50 Events</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dev-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Department / Actor</th>
+              <th>Event Type</th>
+              <th>Status</th>
+              <th>IP Address</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:if="${#lists.isEmpty(auditLogs)}">
+              <td colspan="6" style="text-align:center; color:var(--text-muted); padding:24px;">No audit events found.</td>
+            </tr>
+            <tr th:each="log : ${auditLogs}">
+              <td th:text="${#temporals.format(log.timestamp, 'yyyy-MM-dd HH:mm:ss')}">2026-11-09 11:25:00</td>
+              <td>
+                <strong th:text="${log.departmentName != null ? log.departmentName : log.actorUsername}">Finance</strong>
+              </td>
+              <td>
+                <code th:text="${log.eventType}" style="font-weight:600;">OTP_VERIFY_SUCCESS</code>
+              </td>
+              <td>
+                <span th:if="${log.status == 'SUCCESS'}" class="badge badge-success">SUCCESS</span>
+                <span th:if="${log.status == 'FAIL'}" class="badge badge-danger">FAIL</span>
+                <span th:if="${log.status == 'PENDING_OTP'}" class="badge badge-warning">PENDING OTP</span>
+                <span th:if="${log.status == 'BLOCKED' or log.status == 'LOCKED'}" class="badge badge-danger" th:text="${log.status}">BLOCKED</span>
+              </td>
+              <td th:text="${log.ipAddress}">127.0.0.1</td>
+              <td th:text="${log.details}" style="font-size:0.86rem; color:var(--text-muted);">Operation details</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
+

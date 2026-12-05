@@ -1,0 +1,14 @@
+package ke.knest.erp.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class LandingPageController {
+
+    @GetMapping("/")
+    public String index() {
+        return "forward:/landing-page.html";
+    }
+}
+

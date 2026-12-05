@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KNEST ERP | Developer Administration Dashboard</title>
+
+  <!-- Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/developer-portal.css}" href="/css/developer-portal.css">
+</head>
+<body>
+
+  <!-- Developer Topbar -->
+  <header class="dev-topbar">
+    <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="dev-brand">
+      <div class="brand-symbol">K</div>
+      <div>
+        <strong style="display:block; font-size:1.05rem; line-height:1.2;">KNEST ERP</strong>
+        <span style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.04em;">DEVELOPER CONSOLE</span>
+      </div>
+    </a>
+
+    <nav class="dev-nav">
+      <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="nav-link active">Departments</a>
+      <a th:href="@{/developer/audit-logs}" href="/developer/audit-logs" class="nav-link">Security Audit Logs</a>
+      
+      <div class="user-tag">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        </svg>
+        <span th:text="${developerUsername}">lead.developer</span>
+      </div>
+
+      <a th:href="@{/developer/logout}" href="/developer/logout" class="btn-action btn-secondary">
+        <span>Sign Out</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Container -->
+  <main class="dev-container">
+
+    <div class="page-header">
+      <h1 class="page-title">Department Credential &amp; Security Administration</h1>
+      <p class="page-subtitle">
+        Developer-authorized interface for department password governance, weekly OTP tracking, and Head of Department directory.
+      </p>
+    </div>
+
+    <!-- Feedback Alerts -->
+    <div th:if="${successMessage}" class="dev-alert dev-alert-success">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span th:text="${successMessage}">Password successfully reset and HOD notified.</span>
+      </div>
+    </div>
+
+    <div th:if="${errorMessage}" class="dev-alert dev-alert-error">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span th:text="${errorMessage}">An error occurred during password reset.</span>
+      </div>
+    </div>
+
+    <!-- Department Credentials Table -->
+    <div class="dev-card">
+      <div class="dev-card-header">
+        <h2 class="dev-card-title">Configured Department Credentials</h2>
+        <span class="badge badge-success" th:text="${departments.size()} + ' Departments Configured'">6 Departments</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="dev-table">
+          <thead>
+            <tr>
+              <th>Department Name</th>
+              <th>Code</th>
+              <th>Head of Department</th>
+              <th>Registered HOD Email</th>
+              <th>Weekly OTP Status</th>
+              <th>Account State</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="dept : ${departments}">
+              <td>
+                <strong th:text="${dept.name}" style="color:var(--green-dark);">Finance</strong>
+              </td>
+              <td>
+                <code th:text="${dept.code}">FIN</code>
+              </td>
+              <td th:text="${dept.hodName}">Dr. Peter Kamau</td>
+              <td>
+                <span th:text="${dept.hodEmail}" style="font-family:monospace; font-size:0.86rem; color:var(--text-muted);">hod.finance@knest.ac.ke</span>
+              </td>
+              <td>
+                <span th:if="${!dept.otpRequired}" class="badge badge-success">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span th:text="${dept.daysRemaining} + ' day(s) left'">5 days left</span>
+                </span>
+                <span th:if="${dept.otpRequired}" class="badge badge-warning">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <span>Verification Due</span>
+                </span>
+              </td>
+              <td>
+                <span th:if="${dept.locked}" class="badge badge-danger">Locked</span>
+                <span th:if="${!dept.locked and dept.active}" class="badge badge-success">Active</span>
+                <span th:if="${!dept.active}" class="badge badge-warning">Disabled</span>
+              </td>
+              <td style="text-align:right;">
+                <button type="button"
+                        class="btn-action btn-primary btn-open-reset"
+                        th:attr="data-id=${dept.id}, data-name=${dept.name}, data-hod=${dept.hodName}, data-email=${dept.hodEmail}">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Reset Password</span>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Developer Password Reset Modal Dialog -->
+  <div class="modal-backdrop" id="reset-modal" style="display:none;">
+    <div class="modal-dialog">
+      
+      <div class="modal-header">
+        <div>
+          <h3 class="dev-card-title" style="font-size:1.15rem;">Reset Department Password</h3>
+          <p class="field-help">Developer authorization required. Previous password is never displayed.</p>
+        </div>
+        <button type="button" id="btn-close-modal" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-muted);">&times;</button>
+      </div>
+
+      <form id="reset-form" method="post" th:action="@{/developer/departments/0/reset-password}">
+        <div class="modal-body">
+          
+          <div style="background:var(--cream-cell); border:1px solid var(--line); border-radius:var(--radius-md); padding:14px; margin-bottom:18px;">
+            <div style="font-size:0.82rem; color:var(--text-muted);">Target Department:</div>
+            <strong id="modal-dept-name" style="font-size:1.05rem; color:var(--green-dark);">Department Name</strong>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">
+              HOD Email Alert Will Dispatch To: <code id="modal-hod-email">email@knest.ac.ke</code>
+            </div>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label for="newPassword" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:6px;">New Department Password</label>
+            <input type="password" id="newPassword" name="newPassword" class="input-field" style="height:44px; background:var(--white); color:var(--text); border-color:var(--line);" required minlength="8" placeholder="Minimum 8 characters">
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label for="confirmPassword" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:6px;">Confirm New Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="input-field" style="height:44px; background:var(--white); color:var(--text); border-color:var(--line);" required minlength="8" placeholder="Re-enter password to confirm">
+          </div>
+
+          <div>
+            <label for="notes" style="display:block; font-size:0.88rem; font-weight:600; margin-bottom:6px;">Developer Reason / Notes</label>
+            <input type="text" id="notes" name="notes" class="input-field" style="height:44px; background:var(--white); color:var(--text); border-color:var(--line);" placeholder="e.g. Scheduled rotation or authorized departmental request">
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-action btn-secondary" id="btn-cancel-modal">Cancel</button>
+          <button type="submit" class="btn-action btn-primary">
+            <span>Apply Password &amp; Notify HOD</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var modal = document.getElementById("reset-modal");
+      var closeBtn = document.getElementById("btn-close-modal");
+      var cancelBtn = document.getElementById("btn-cancel-modal");
+      var form = document.getElementById("reset-form");
+      var deptNameEl = document.getElementById("modal-dept-name");
+      var hodEmailEl = document.getElementById("modal-hod-email");
+
+      document.querySelectorAll(".btn-open-reset").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-id");
+          var name = btn.getAttribute("data-name");
+          var email = btn.getAttribute("data-email");
+
+          deptNameEl.textContent = name;
+          hodEmailEl.textContent = email;
+          form.action = "/developer/departments/" + id + "/reset-password";
+          modal.style.display = "flex";
+        });
+      });
+
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      if (cancelBtn) cancelBtn.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+

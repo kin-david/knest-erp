@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="'KNEST ERP | ' + ${department.name} + ' Dashboard'">KNEST ERP | Department Dashboard</title>
+
+  <!-- Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/developer-portal.css}" href="/css/developer-portal.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="dev-topbar">
+    <a th:href="@{/}" href="/" class="dev-brand">
+      <div class="brand-symbol">K</div>
+      <div>
+        <strong style="display:block; font-size:1.05rem; line-height:1.2;">KNEST ERP</strong>
+        <span style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.04em;">DEPARTMENT PORTAL</span>
+      </div>
+    </a>
+
+    <nav class="dev-nav">
+      <div class="user-tag">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11"/>
+        </svg>
+        <span th:text="${department.name}">Finance Department</span>
+      </div>
+
+      <form th:action="@{/auth/logout}" method="post" style="display:inline;">
+        <button type="submit" class="btn-action btn-secondary" style="cursor:pointer;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </form>
+    </nav>
+  </header>
+
+  <!-- Dashboard Container -->
+  <main class="dev-container">
+
+    <div class="page-header">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div>
+          <span class="badge badge-success" style="margin-bottom:8px;">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>SECURITY LEVEL: 7-DAY OTP VERIFIED</span>
+          </span>
+          <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Department Dashboard</h1>
+          <p class="page-subtitle" th:text="'Official administrative portal for ' + ${department.name} + ' (' + ${department.code} + ')'"></p>
+        </div>
+
+        <div>
+          <a th:href="@{/}" href="/" class="btn-action btn-secondary">
+            &larr; Institutional Landing Page
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Banner if arriving fresh from OTP -->
+    <div th:if="${successMessage}" class="dev-alert dev-alert-success">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
+      </div>
+    </div>
+
+    <!-- Security & Department Status Grid -->
+    <div class="dashboard-grid">
+
+      <!-- Stat Card 1: Weekly OTP Validity -->
+      <div class="stat-card">
+        <div class="stat-label">Weekly OTP Status</div>
+        <div class="stat-value" style="color:var(--green);">Active &amp; Valid</div>
+        <p class="stat-desc">
+          Verified on: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+        </p>
+      </div>
+
+      <!-- Stat Card 2: Days Until Next Verification -->
+      <div class="stat-card">
+        <div class="stat-label">Next OTP Verification Due In</div>
+        <div class="stat-value">
+          <span th:text="${daysRemaining}">7</span>
+          <span style="font-size:1.1rem; font-weight:500; color:var(--text-muted);">day(s)</span>
+        </div>
+        <p class="stat-desc">
+          OTP verification is mandatory every <strong th:text="${validityPeriodDays}">7</strong> days.
+        </p>
+      </div>
+
+      <!-- Stat Card 3: Head of Department -->
+      <div class="stat-card">
+        <div class="stat-label">Head of Department</div>
+        <div class="stat-value" style="font-size:1.35rem;" th:text="${department.hodName}">Dr. Peter Kamau</div>
+        <p class="stat-desc">
+          Registered OTP Destination: <strong th:text="${maskedHodEmail}">p***u@knest.ac.ke</strong>
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Department Operations Card -->
+    <div class="dev-card">
+      <div class="dev-card-header">
+        <h2 class="dev-card-title">Department Operations &amp; Modules</h2>
+        <span class="badge badge-success">Authorized Session</span>
+      </div>
+
+      <div style="padding: 28px;">
+        <p style="color:var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
+          Your department credentials have been verified by the KNEST Spring Security backend. All transactions,
+          approvals, and departmental records are protected under the weekly two-factor authentication protocol.
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;">
+          
+          <div style="padding:18px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--cream-cell);">
+            <h3 style="font-size:1.05rem; font-weight:600; color:var(--green-dark); margin-bottom:6px;">Department Records</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Manage operational documents, requisitions, and internal archives.</p>
+            <button type="button" class="btn-action btn-secondary" style="width:100%; justify-content:center;">Open Records</button>
+          </div>
+
+          <div style="padding:18px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--cream-cell);">
+            <h3 style="font-size:1.05rem; font-weight:600; color:var(--green-dark); margin-bottom:6px;">Staff Allocation</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">View assigned departmental officers and work schedule rosters.</p>
+            <button type="button" class="btn-action btn-secondary" style="width:100%; justify-content:center;">View Roster</button>
+          </div>
+
+          <div style="padding:18px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--cream-cell);">
+            <h3 style="font-size:1.05rem; font-weight:600; color:var(--green-dark); margin-bottom:6px;">Security Audit</h3>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Review recent access logs and weekly OTP verification history.</p>
+            <button type="button" class="btn-action btn-secondary" style="width:100%; justify-content:center;">View Security Log</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
+

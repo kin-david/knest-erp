@@ -1,0 +1,455 @@
+/* =============================================================================
+   KNEST ERP: Department Login & Security System Stylesheet
+   Blends the ambient overhead-illuminated glassmorphism design with
+   KNEST ERP's signature emerald green and warm cream palette.
+   ============================================================================= */
+
+:root {
+  --green-dark: #064B2A;
+  --green: #198A42;
+  --green-light: #DDEFC8;
+  --green-pale: #EDF6E1;
+  --cream: #FAF5E8;
+  --cream-cell: #FFFCF4;
+  --white: #FFFFFF;
+  --text: #10251A;
+  --text-muted: #5E6B61;
+  --text-faint: #A4ADA3;
+  --line: #E6DFC9;
+  --red: #D93829;
+  --amber: #B7791F;
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: var(--font);
+  color: var(--white);
+  background-color: #031c0e;
+}
+
+/* Ambient Night Backdrop with Overhead Lamp Illumination */
+.auth-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow: hidden;
+  background:
+    /* Brick pattern simulation */
+    linear-gradient(rgba(3, 28, 14, 0.88), rgba(4, 38, 20, 0.94)),
+    repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255, 255, 255, 0.02) 39px, rgba(255, 255, 255, 0.02) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 78px, rgba(255, 255, 255, 0.02) 79px, rgba(255, 255, 255, 0.02) 80px),
+    #052514;
+}
+
+/* Overhead Lamp Fixture */
+.lamp-fixture {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 26px;
+  background: linear-gradient(180deg, #183321 0%, #0d1e13 100%);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.lamp-fixture::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 6px;
+  background: #FFF8DB;
+  border-radius: 4px;
+  box-shadow: 0 0 20px 6px rgba(255, 248, 219, 0.85);
+}
+
+/* Light Cone Cast downward over the Login Card */
+.lamp-cone {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 650px;
+  height: 750px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 248, 219, 0.32) 0%, rgba(221, 239, 200, 0.12) 40%, rgba(6, 75, 42, 0.0) 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Frosted Glassmorphic Authentication Card */
+.auth-card {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 440px;
+  padding: 44px 36px 36px;
+  background: rgba(14, 46, 28, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(221, 239, 200, 0.28);
+  border-radius: var(--radius-lg);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(221, 239, 200, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-header {
+  margin-bottom: 28px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(221, 239, 200, 0.15);
+  border: 1px solid rgba(221, 239, 200, 0.3);
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 14px;
+}
+
+.auth-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.92rem;
+  color: rgba(250, 245, 232, 0.8);
+  line-height: 1.45;
+}
+
+/* Feedback Alert Banners */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  text-align: left;
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.alert-error {
+  background: rgba(217, 56, 41, 0.2);
+  border: 1px solid rgba(217, 56, 41, 0.45);
+  color: #FFAEAA;
+}
+
+.alert-success {
+  background: rgba(25, 138, 66, 0.25);
+  border: 1px solid rgba(221, 239, 200, 0.4);
+  color: #DCFCE7;
+}
+
+.alert-info {
+  background: rgba(221, 239, 200, 0.16);
+  border: 1px solid rgba(221, 239, 200, 0.35);
+  color: var(--cream);
+}
+
+.alert-warning {
+  background: rgba(183, 121, 31, 0.22);
+  border: 1px solid rgba(183, 121, 31, 0.45);
+  color: #FDE68A;
+}
+
+/* Form Groups & Inputs */
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  margin-bottom: 7px;
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-field {
+  width: 100%;
+  height: 50px;
+  padding: 0 46px 0 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(221, 239, 200, 0.25);
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--white);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(250, 245, 232, 0.5);
+}
+
+.input-field:focus {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(221, 239, 200, 0.25);
+}
+
+.input-field:-webkit-autofill,
+.input-field:-webkit-autofill:hover, 
+.input-field:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  -webkit-box-shadow: 0 0 0px 1000px #0b2e1a inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.field-icon {
+  position: absolute;
+  right: 16px;
+  color: rgba(250, 245, 232, 0.65);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Show/Hide Password Toggle */
+.btn-toggle-eye {
+  position: absolute;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(250, 245, 232, 0.7);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.btn-toggle-eye:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Security Notice Box (Replacing Forgot Password) */
+.security-advisory {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(6, 75, 42, 0.35);
+  border: 1px dashed rgba(221, 239, 200, 0.3);
+  border-radius: var(--radius-md);
+  margin: 18px 0 24px;
+  text-align: left;
+  font-size: 0.79rem;
+  color: rgba(250, 245, 232, 0.85);
+  line-height: 1.4;
+}
+
+.security-advisory svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--green-light);
+}
+
+/* Main Pill Action Button */
+.btn-auth-primary {
+  width: 100%;
+  height: 52px;
+  background: var(--cream);
+  color: var(--green-dark);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-auth-primary:hover {
+  background: var(--green-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.btn-auth-primary:active {
+  transform: translateY(0);
+}
+
+.btn-auth-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Card Footer Links */
+.auth-footer {
+  margin-top: 24px;
+  font-size: 0.84rem;
+  color: rgba(250, 245, 232, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-link {
+  color: var(--green-light);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* =============================================================================
+   OTP Verification Specific Styles
+   ============================================================================= */
+
+.otp-box-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 24px;
+}
+
+.otp-digit {
+  width: 52px;
+  height: 60px;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(221, 239, 200, 0.3);
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.otp-digit:focus {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--green-light);
+  box-shadow: 0 0 0 3px rgba(221, 239, 200, 0.3);
+  transform: scale(1.05);
+}
+
+.otp-timer-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 20px;
+  font-size: 0.84rem;
+  color: rgba(250, 245, 232, 0.85);
+}
+
+.timer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--green-light);
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-badge.warning {
+  color: #FFAEAA;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+.btn-resend {
+  background: transparent;
+  border: none;
+  color: var(--green-light);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-resend:hover:not(:disabled) {
+  color: var(--white);
+}
+
+.btn-resend:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 32px 20px 24px;
+    border-radius: 20px;
+  }
+  .otp-digit {
+    width: 44px;
+    height: 52px;
+    font-size: 1.35rem;
+  }
+  .lamp-cone {
+    width: 100vw;
+  }
+}
+

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>KNEST ERP | Dashboard</title>
+  <meta name="description" content="KNEST Enterprise Resource Planning System landing dashboard.">
+
+  <!-- Typography: Inter (falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="landing-page.css">
+
+  <!-- ==========================================================
+       Spring Boot hand-off: before landing-page.js loads, the server
+       may define the signed-in user. Without it, clearly marked
+       sample data is shown. Example (Thymeleaf or a small inline
+       script):  window.KNEST_CURRENT_USER = { name: "...",
+       role: "...", photoUrl: "/api/me/photo" };
+       ========================================================== -->
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================
+       TOP NAVIGATION: search, meetings, notifications, profile
+       ============================================================ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+
+      <!-- Search with suggestions -->
+      <div class="search" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="search-input" type="search" role="combobox"
+               placeholder="Search for departments, staff, or activities..."
+               aria-label="Search for departments, staff, or activities"
+               aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
+               autocomplete="off" spellcheck="false">
+        <ul class="suggestions" id="search-list" role="listbox" aria-label="Search suggestions" hidden></ul>
+      </div>
+
+      <div class="topbar-actions">
+
+        <!-- Department Login Portal -->
+        <a href="/auth/login" class="topbar-login-btn" id="topbar-login-btn" title="Department Login Portal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          <span>Dept Login</span>
+        </a>
+
+        <!-- Notifications -->
+        <div class="menu-wrap">
+          <button type="button" class="icon-btn" id="notif-btn" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="badge" id="notif-badge" hidden>0</span>
+          </button>
+          <div class="panel" id="notif-panel" role="region" aria-label="Notifications" hidden>
+            <div class="panel-head">
+              <h2 class="panel-title">Notifications</h2>
+              <button type="button" class="link-btn" id="notif-readall">Mark all as read</button>
+            </div>
+            <ul class="notif-list" id="notif-list"></ul>
+            <p class="panel-note" id="notif-note"></p>
+          </div>
+        </div>
+
+        <!-- Video meetings (placeholder, ready for a conferencing service) -->
+        <div class="menu-wrap">
+          <button type="button" class="icon-btn" id="meet-btn" aria-expanded="false" aria-controls="meet-panel" aria-label="Meetings">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>
+          </button>
+          <div class="panel" id="meet-panel" role="region" aria-label="Meetings" hidden>
+            <div class="panel-head"><h2 class="panel-title">Meetings</h2></div>
+            <div class="meet-options">
+              <button type="button" class="meet-option" data-meeting="instant">Start an instant meeting</button>
+              <button type="button" class="meet-option" data-meeting="schedule">Schedule a meeting</button>
+              <form class="meet-join" id="meet-join" novalidate>
+                <label class="sr-only" for="meet-code">Meeting code</label>
+                <input id="meet-code" type="text" placeholder="Enter meeting code" autocomplete="off" maxlength="40">
+                <button type="submit" class="btn-small">Join</button>
+              </form>
+            </div>
+            <p class="panel-note">Video meetings are not connected yet.</p>
+          </div>
+        </div>
+
+        <!-- User profile (shown only when a staff session is authenticated) -->
+        <div class="menu-wrap" id="profile-wrap" hidden>
+          <button type="button" class="profile-btn" id="profile-btn" aria-expanded="false" aria-controls="profile-panel" aria-label="Account menu">
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+            <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="panel panel-narrow" id="profile-panel" role="region" aria-label="Account" hidden>
+            <div class="profile-card">
+              <p class="profile-name" id="profile-name">Staff member</p>
+              <p class="profile-role" id="profile-role"></p>
+            </div>
+            <ul class="profile-links">
+              <li><button type="button" class="menu-item" data-profile="profile">My profile</button></li>
+              <li><button type="button" class="menu-item" data-profile="settings">Account settings</button></li>
+              <li><button type="button" class="menu-item menu-item-out" data-profile="signout">Sign out</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ==========================================================
+         BRANDING AND WELCOME
+         ========================================================== -->
+    <section class="brand-band" aria-label="KNEST ERP">
+      <div class="brand-inner">
+        <div class="brand-logo">
+          <img id="brand-logo" src="assets/knest-logo.png" alt="KNEST logo">
+          <span class="brand-fallback" id="brand-fallback" hidden>KNEST</span>
+        </div>
+        <div class="brand-divider" aria-hidden="true"></div>
+        <div class="brand-text">
+          <h1 class="brand-title">KNEST Enterprise Resource Planning System</h1>
+          <p class="welcome" id="welcome">Welcome to KNEST ERP</p>
+        </div>
+      </div>
+      <div class="brand-rule" aria-hidden="true"></div>
+    </section>
+
+    <!-- ==========================================================
+         CALENDAR
+         One module with three views: Month, Week (time grid) and Day.
+         Dates, events and the detail card are drawn by landing-page.js.
+         ========================================================== -->
+    <section class="calendar" id="calendar" aria-labelledby="cal-title">
+      <h2 class="sr-only" id="cal-title">Calendar</h2>
+      <div class="cal-card" id="cal-card">
+
+        <div class="cal-bar">
+          <!-- Navigation: previous, month, year, next, today -->
+          <div class="cal-group">
+            <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <label class="sr-only" for="cal-month">Month</label>
+            <select id="cal-month" class="cal-select"></select>
+            <label class="sr-only" for="cal-year">Year</label>
+            <select id="cal-year" class="cal-select"></select>
+            <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="cal-today" id="cal-today">Today</button>
+          </div>
+
+          <!-- View switcher and meeting join -->
+          <div class="cal-group">
+            <div class="seg" role="group" aria-label="Calendar view">
+              <button type="button" data-view="month" aria-pressed="false">Month</button>
+              <button type="button" data-view="week" aria-pressed="true">Week</button>
+              <button type="button" data-view="day" aria-pressed="false">Day</button>
+            </div>
+            <button type="button" class="cal-join" id="cal-join">Join</button>
+          </div>
+        </div>
+
+        <!-- MONTH VIEW: Monday to Sunday grid, 6 rows -->
+        <div id="view-month" hidden>
+          <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendar">
+            <div class="cal-row cal-head" role="row">
+              <div role="columnheader"><abbr title="Monday">Mon</abbr></div>
+              <div role="columnheader"><abbr title="Tuesday">Tue</abbr></div>
+              <div role="columnheader"><abbr title="Wednesday">Wed</abbr></div>
+              <div role="columnheader"><abbr title="Thursday">Thu</abbr></div>
+              <div role="columnheader"><abbr title="Friday">Fri</abbr></div>
+              <div role="columnheader"><abbr title="Saturday">Sat</abbr></div>
+              <div role="columnheader"><abbr title="Sunday">Sun</abbr></div>
+            </div>
+            <div id="cal-body"></div>
+          </div>
+        </div>
+
+        <!-- WEEK / DAY VIEW: time grid -->
+        <div id="view-time">
+          <div class="tg-scroll" id="tg-scroll" role="region" tabindex="0" aria-label="Week view">
+            <div class="tg" id="tg"></div>
+          </div>
+        </div>
+
+        <p class="cal-foot" id="cal-foot" aria-live="polite"></p>
+
+        <!-- Event details (opens next to the clicked event) -->
+        <div class="ev-pop" id="ev-pop" role="dialog" aria-labelledby="ev-pop-title" tabindex="-1" hidden></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         DEPARTMENTS
+         Each card is a plain link so it works without JavaScript and
+         can later be rendered by a Spring Boot template loop. The
+         href values are placeholders for the department dashboards;
+         search reads the department names from these links.
+         ========================================================== -->
+    <section class="departments" aria-labelledby="dept-heading">
+      <div class="section-title">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 id="dept-heading">Departments</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <nav aria-label="Departments">
+        <ul class="dept-list">
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Finance" data-department="finance">
+              <span class="dept-name">Finance</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=ICT+%26+Computing+Services" data-department="ict">
+              <span class="dept-name">ICT &amp; Computing Services</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Admissions+%26+Student+Affairs" data-department="admissions">
+              <span class="dept-name">Admissions &amp; Student Affairs</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Procurement+%26+Supply+Chain" data-department="procurement">
+              <span class="dept-name">Procurement &amp; Supply Chain</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Human+Resources" data-department="hr">
+              <span class="dept-name">Human Resources</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Library+%26+Information+Services" data-department="library">
+              <span class="dept-name">Library &amp; Information Services</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Corporate+Secretary+%26+Legal+Services" data-department="legal-corporation-secretary">
+              <span class="dept-name">Corporate Secretary &amp; Legal Services</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Internal+Audit+%26+Risk+Assurance" data-department="internal-audit-risk-assurance">
+              <span class="dept-name">Internal Audit &amp; Risk Assurance</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+
+  <!-- ==========================================================
+       DEPARTMENT LOGIN MODAL (Triggered when any department is pressed)
+       ========================================================== -->
+  <div class="dept-modal-backdrop" id="dept-modal" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title" hidden>
+    
+    <!-- Overhead Lamp Fixture with Downward Light Cone (matching reference aesthetic) -->
+    <div class="lamp-fixture" aria-hidden="true"></div>
+    <div class="lamp-cone" aria-hidden="true"></div>
+
+    <!-- Frosted Glassmorphic Login Card -->
+    <div class="auth-card" role="document">
+      
+      <button type="button" class="btn-close-modal" id="btn-close-dept-modal" aria-label="Close login dialog">&times;</button>
+
+      <header class="auth-header">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <span>KNEST ERP SECURITY</span>
+        </div>
+        <h2 class="auth-title" id="dept-modal-title">Department Login</h2>
+        <p class="auth-subtitle">Sign in to access your secure departmental dashboard</p>
+      </header>
+
+      <form action="/auth/login" method="post" id="dept-login-modal-form" autocomplete="off">
+        
+        <!-- Department Name Input (prefilled on department click) -->
+        <div class="form-group">
+          <label class="form-label" for="modal-departmentName">Department Name</label>
+          <div class="input-wrap">
+            <input type="text"
+                   id="modal-departmentName"
+                   name="departmentName"
+                   class="input-field"
+                   placeholder="e.g. Finance, ICT, Admissions"
+                   required
+                   spellcheck="false">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Password Input with Show/Hide Toggle -->
+        <div class="form-group">
+          <label class="form-label" for="modal-password">Password</label>
+          <div class="input-wrap">
+            <input type="password"
+                   id="modal-password"
+                   name="password"
+                   class="input-field"
+                   placeholder="Enter departmental password"
+                   required>
+            <button type="button"
+                    class="btn-toggle-eye"
+                    id="btn-modal-toggle-password"
+                    aria-label="Show password"
+                    title="Toggle password visibility">
+              <svg id="modal-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="modal-eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="security-advisory">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Departmental credentials are developer-controlled. Resets must be authorized and conducted by the Lead Developer.</span>
+        </aside>
+
+        <button type="submit" class="btn-auth-primary">
+          <span>Login to Department</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+      </form>
+
+      <footer class="auth-footer">
+        <div>
+          <a href="/developer/login" class="auth-link">Authorized Developer Portal &rarr;</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Short messages for features that are not connected yet -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Placeholder staff (used by search suggestions), then the page logic -->
+  <script src="js/staff-data.js"></script>
+  <script src="landing-page.js"></script>
+</body>
+</html>

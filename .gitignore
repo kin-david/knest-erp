@@ -1,0 +1,21 @@
+# Build output
+target/
+
+# Local Maven distribution
+apache-maven-3.9.9/
+
+# IDE
+.idea/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# Environment / local secrets
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db

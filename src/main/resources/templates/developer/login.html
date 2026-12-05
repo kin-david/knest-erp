@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>KNEST ERP | Authorized Developer Portal</title>
+
+  <!-- Typography: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/department-auth.css}" href="/css/department-auth.css">
+</head>
+<body>
+
+  <main class="auth-stage" id="main-content">
+
+    <div class="lamp-fixture" aria-hidden="true"></div>
+    <div class="lamp-cone" aria-hidden="true"></div>
+
+    <div class="auth-card" role="region" aria-label="Developer Authentication">
+
+      <header class="auth-header">
+        <div class="brand-badge">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+          </svg>
+          <span>DEVELOPER SECURITY CLEARANCE</span>
+        </div>
+        <h1 class="auth-title">Developer Portal</h1>
+        <p class="auth-subtitle">Authorized administration &amp; departmental credential management</p>
+      </header>
+
+      <!-- Feedback Alerts -->
+      <div th:if="${errorMessage}" class="alert-banner alert-error" role="alert">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span th:text="${errorMessage}">Invalid developer credentials.</span>
+      </div>
+
+      <div th:if="${param.logout}" class="alert-banner alert-success" role="status">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>Developer session terminated safely.</span>
+      </div>
+
+      <form th:action="@{/developer/login}" th:object="${loginRequest}" method="post" autocomplete="off" novalidate>
+
+        <div class="form-group">
+          <label class="form-label" for="username">Developer Username</label>
+          <div class="input-wrap">
+            <input type="text"
+                   id="username"
+                   name="username"
+                   th:field="*{username}"
+                   class="input-field"
+                   placeholder="e.g. knest.developer"
+                   required
+                   autofocus
+                   spellcheck="false">
+            <span class="field-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Developer Key / Password</label>
+          <div class="input-wrap">
+            <input type="password"
+                   id="password"
+                   name="password"
+                   th:field="*{password}"
+                   class="input-field"
+                   placeholder="Enter developer key"
+                   required>
+            <button type="button"
+                    class="btn-toggle-eye"
+                    id="btn-toggle-password"
+                    aria-label="Show password">
+              <svg id="icon-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="7" r="3"/>
+              </svg>
+              <svg id="icon-eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <aside class="security-advisory">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span>All developer actions, password resets, and session accesses are cryptographically recorded in the system audit logs.</span>
+        </aside>
+
+        <button type="submit" class="btn-auth-primary" id="btn-dev-login-submit">
+          <span>Authenticate Developer</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+
+      </form>
+
+      <footer class="auth-footer">
+        <div>
+          <a th:href="@{/auth/login}" href="/auth/login" class="auth-link">&larr; Return to Department Login</a>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script th:src="@{/js/department-auth.js}" src="/js/department-auth.js"></script>
+</body>
+</html>
+
