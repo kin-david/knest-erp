@@ -74,6 +74,9 @@ public class DepartmentDashboardController {
         model.addAttribute("daysRemaining", daysRemaining);
         model.addAttribute("validityPeriodDays", verificationValidityDays);
 
+        if ("FIN".equalsIgnoreCase(department.getCode())) {
+            return "department/finance-dashboard";
+        }
         return "department/dashboard";
     }
 

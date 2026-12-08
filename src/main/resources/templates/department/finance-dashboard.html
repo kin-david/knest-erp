@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title th:text="'KNEST ERP | ' + ${department.name} + ' Dashboard'">KNEST ERP | Finance Dashboard</title>
+  <meta name="description" content="KNEST ERP departmental finance dashboard.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/finance-dashboard.css}" href="/css/finance-dashboard.css">
+  <style>
+    /* Small integration helpers (keeps the supplied dashboard CSS intact) */
+    .nav-link-btn {
+      display: flex; align-items: center; gap: 12px;
+      min-height: 44px; padding: 0 14px; width: 100%;
+      border: 0; border-radius: 12px; background: transparent;
+      color: var(--text-muted); font-weight: 500; cursor: pointer;
+      text-align: left;
+    }
+    .nav-link-btn:hover { background: var(--cream); color: var(--green-dark); }
+    .nav-logout-form { margin: 0; }
+    .flash-banner {
+      margin: 0 28px;
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      border: 1px solid #cfe6c2;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .session-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    @media (max-width: 900px) { .flash-banner { margin: 16px 20px 0; } }
+    @media (max-width: 640px) { .flash-banner { margin: 12px 16px 0; } .nav-link-btn { width: 44px; min-height: 44px; justify-content: center; padding: 0; } .nav-link-btn .nav-label { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <a class="brand" th:href="@{/}" href="/" aria-label="KNEST ERP home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">
+          <span class="brand-name">KNEST ERP</span>
+          <span class="brand-sub" th:text="${department.name}">Finance</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>
+              <span class="nav-label">Transactions</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+              <span class="nav-label">Invoices</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+              <span class="nav-label">Reports</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 12H12V3"/></svg>
+              <span class="nav-label">Budget</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2.1-1.6-1.5-2.6-2.4 1a7 7 0 0 0-1.7-1l-.3-2.6h-3l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-1.5 2.6L5.1 11a7 7 0 0 0 0 2l-2.1 1.6 1.5 2.6 2.4-1a7 7 0 0 0 1.7 1l.3 2.6h3l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 1.5-2.6L18.9 13a7 7 0 0 0 .1-1Z"/></svg>
+              <span class="nav-label">Settings</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-list nav-secondary">
+          <li>
+            <a class="nav-link" th:href="@{/}" href="/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+              <span class="nav-label">Back to site</span>
+            </a>
+          </li>
+          <li>
+            <form class="nav-logout-form" th:action="@{/auth/logout}" action="/auth/logout" method="post">
+              <button type="submit" class="nav-link-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span class="nav-label">Log out</span>
+              </button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ============ WORKSPACE ============ -->
+    <div class="workspace">
+
+      <!-- Top header -->
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Finance Dashboard</h1>
+          <p class="session-meta">
+            OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+            <span aria-hidden="true"> &middot; </span>
+            Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+          </p>
+        </div>
+
+        <form class="search" role="search" action="#" method="get">
+          <label class="visually-hidden" for="search">Search transactions</label>
+          <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" name="q" placeholder="Search transactions, invoices..." autocomplete="off">
+        </form>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications, 3 unread">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4v2.5c0 .8-.3 1.6-.9 2.2L6 14h12l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a4 4 0 0 0-4-4Z"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="profile">
+            <span class="avatar" aria-hidden="true"
+                  th:text="${#strings.substring(department.hodName, 0, 1) + (#strings.contains(department.hodName,' ') ? #strings.substring(department.hodName, #strings.indexOf(department.hodName,' ') + 1, #strings.indexOf(department.hodName,' ') + 2) : '')}">PK</span>
+            <div class="profile-text">
+              <span class="profile-name" th:text="${department.hodName}">Dr. Peter Kamau</span>
+              <span class="profile-dept" th:text="${department.name} + ' Department'">Finance Department</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div th:if="${successMessage}" class="flash-banner" role="status">
+        <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
+      </div>
+
+      <!-- ============ MAIN CONTENT ============ -->
+      <div class="content">
+        <main class="main">
+
+          <!-- Overview stat cards -->
+          <section class="section" aria-labelledby="overview-title">
+            <div class="section-head">
+              <h2 class="section-title" id="overview-title">Financial overview</h2>
+              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
+            </div>
+
+            <div class="stat-grid">
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 7c0-2.2 2.2-4 5-4s5 1.8 5 4-2.2 4-5 4-5 1.8-5 4 2.2 4 5 4 5-1.8 5-4"/></svg>
+                  </span>
+                  <p class="stat-label">Total revenue</p>
+                </div>
+                <p class="stat-value"><span class="cur">KES</span> 15,800,400</p>
+                <div class="stat-bottom">
+                  <p class="change change-up"><span class="visually-hidden">Change: </span>+12.5%</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,22 12,18 24,20 36,12 48,14 60,8 80,4"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><path d="M7 12h4"/></svg>
+                  </span>
+                  <p class="stat-label">Total expenses</p>
+                </div>
+                <p class="stat-value"><span class="cur">KES</span> 11,270,000</p>
+                <div class="stat-bottom">
+                  <p class="change change-down"><span class="visually-hidden">Change: </span>-3.2%</p>
+                  <svg class="spark spark-amber" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,10 12,8 24,14 36,11 48,16 60,13 80,18"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 7-8"/><path d="M14 8h5v5"/></svg>
+                  </span>
+                  <p class="stat-label">Net profit</p>
+                </div>
+                <p class="stat-value"><span class="cur">KES</span> 4,530,400</p>
+                <div class="stat-bottom">
+                  <p class="change change-up"><span class="visually-hidden">Change: </span>+8.7%</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,24 12,20 24,18 36,14 48,15 60,9 80,5"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-red" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <p class="stat-label">Pending payments</p>
+                </div>
+                <p class="stat-value"><span class="cur">KES</span> 3,560,900</p>
+                <div class="stat-bottom">
+                  <p class="change change-down"><span class="visually-hidden">Change: </span>+5.4%</p>
+                  <svg class="spark spark-red" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,20 12,18 24,16 36,17 48,12 60,10 80,6"/></svg>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Analytics: cashflow + expense breakdown -->
+          <div class="analytics">
+            <section class="card" aria-labelledby="cashflow-title">
+              <div class="card-head">
+                <h2 class="card-title" id="cashflow-title">Cashflow analysis</h2>
+                <label class="filter">
+                  <span class="visually-hidden">Time period</span>
+                  <select name="period">
+                    <option selected>This year</option>
+                    <option>Last year</option>
+                    <option>Last 6 months</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="totals">
+                <div class="total">
+                  <span class="dot dot-income" aria-hidden="true"></span>
+                  <div>
+                    <p class="total-label">Total income</p>
+                    <p class="total-value"><span class="cur">KES</span> 4,530,400</p>
+                  </div>
+                </div>
+                <div class="total">
+                  <span class="dot dot-expense" aria-hidden="true"></span>
+                  <div>
+                    <p class="total-label">Total expenses</p>
+                    <p class="total-value"><span class="cur">KES</span> 5,600,000</p>
+                  </div>
+                </div>
+              </div>
+
+              <figure class="chart">
+                <figcaption class="visually-hidden">Line chart comparing monthly income and expenses from January to December. Income peaks around July; expenses peak around April and September.</figcaption>
+                <svg class="chart-svg" viewBox="0 0 720 340" role="img" aria-label="Income versus expenses by month">
+                  <defs>
+                    <linearGradient id="incomeFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#198A42" stop-opacity="0.20"/>
+                      <stop offset="100%" stop-color="#198A42" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="grid">
+                    <line x1="56" y1="30" x2="700" y2="30"/>
+                    <line x1="56" y1="97" x2="700" y2="97"/>
+                    <line x1="56" y1="164" x2="700" y2="164"/>
+                    <line x1="56" y1="231" x2="700" y2="231"/>
+                    <line x1="56" y1="298" x2="700" y2="298"/>
+                  </g>
+                  <g class="axis-text">
+                    <text x="12" y="34">100K</text>
+                    <text x="20" y="101">75K</text>
+                    <text x="20" y="168">50K</text>
+                    <text x="20" y="235">25K</text>
+                    <text x="28" y="302">0</text>
+                    <text x="56"  y="330">Jan</text>
+                    <text x="114" y="330">Feb</text>
+                    <text x="173" y="330">Mar</text>
+                    <text x="231" y="330">Apr</text>
+                    <text x="290" y="330">May</text>
+                    <text x="348" y="330">Jun</text>
+                    <text x="407" y="330">Jul</text>
+                    <text x="465" y="330">Aug</text>
+                    <text x="524" y="330">Sep</text>
+                    <text x="582" y="330">Oct</text>
+                    <text x="640" y="330">Nov</text>
+                    <text x="694" y="330">Dec</text>
+                  </g>
+                  <g class="plot">
+                    <polygon class="area-income" points="56,118 114,96 173,120 231,74 290,100 348,112 407,62 465,108 524,80 582,128 640,136 700,94 700,198 56,198"/>
+                    <polyline class="line-income"  points="56,118 114,96 173,120 231,74 290,100 348,112 407,62 465,108 524,80 582,128 640,136 700,94"/>
+                    <polyline class="line-expense" points="56,130 114,148 173,126 231,96 290,132 348,124 407,142 465,118 524,100 582,138 640,122 700,136"/>
+                    <g class="points-income">
+                      <circle cx="56" cy="118" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="114" cy="96" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="173" cy="120" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="231" cy="74" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="290" cy="100" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="348" cy="112" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="407" cy="62" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="465" cy="108" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="524" cy="80" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="582" cy="128" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="640" cy="136" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                      <circle cx="700" cy="94" r="3.5" fill="#fff" stroke="#198A42" stroke-width="2"/>
+                    </g>
+                  </g>
+                </svg>
+                <p class="legend" aria-hidden="true">
+                  <span><i class="swatch swatch-income"></i>Income</span>
+                  <span><i class="swatch swatch-expense"></i>Expenses</span>
+                </p>
+              </figure>
+            </section>
+
+            <section class="card" aria-labelledby="breakdown-title">
+              <div class="card-head">
+                <h2 class="card-title" id="breakdown-title">Expense breakdown</h2>
+                <p class="card-meta">This month</p>
+              </div>
+
+              <div class="donut-wrap">
+                <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="Expense breakdown: Salaries 35%, Supplies 25%, Utilities 15%, Maintenance 15%, Other 10%">
+                  <circle class="donut-track" cx="21" cy="21" r="15.9155"/>
+                  <circle class="seg-1" cx="21" cy="21" r="15.9155" stroke-dasharray="35 65" stroke-dashoffset="25"/>
+                  <circle class="seg-2" cx="21" cy="21" r="15.9155" stroke-dasharray="25 75" stroke-dashoffset="-10"/>
+                  <circle class="seg-3" cx="21" cy="21" r="15.9155" stroke-dasharray="15 85" stroke-dashoffset="-35"/>
+                  <circle class="seg-4" cx="21" cy="21" r="15.9155" stroke-dasharray="15 85" stroke-dashoffset="-50"/>
+                  <circle class="seg-5" cx="21" cy="21" r="15.9155" stroke-dasharray="10 90" stroke-dashoffset="-65"/>
+                  <text class="donut-value" x="21" y="21.8" text-anchor="middle">100%</text>
+                  <text class="donut-caption" x="21" y="26.5" text-anchor="middle">allocated</text>
+                </svg>
+              </div>
+
+              <ul class="breakdown-list">
+                <li><span class="dot seg-c1"></span><span class="bl-name">Salaries</span><span class="bl-pct">35%</span></li>
+                <li><span class="dot seg-c2"></span><span class="bl-name">Supplies</span><span class="bl-pct">25%</span></li>
+                <li><span class="dot seg-c3"></span><span class="bl-name">Utilities</span><span class="bl-pct">15%</span></li>
+                <li><span class="dot seg-c4"></span><span class="bl-name">Maintenance</span><span class="bl-pct">15%</span></li>
+                <li><span class="dot seg-c5"></span><span class="bl-name">Other</span><span class="bl-pct">10%</span></li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Recent transactions -->
+          <section class="card" aria-labelledby="tx-title">
+            <div class="card-head">
+              <h2 class="card-title" id="tx-title">Recent transactions</h2>
+              <a class="card-link" href="#">View all</a>
+            </div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Recent transactions table, scroll horizontally">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Transaction</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Office supplies</span><span class="tx-ref">INV-1042</span></th>
+                    <td>2026-04-08</td>
+                    <td>Operations</td>
+                    <td><span class="status status-completed">Completed</span></td>
+                    <td class="num">KES 45,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Tuition fee collection</span><span class="tx-ref">RCPT-8841</span></th>
+                    <td>2026-04-07</td>
+                    <td>Revenue</td>
+                    <td><span class="status status-completed">Completed</span></td>
+                    <td class="num">KES 1,200,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Electricity bill</span><span class="tx-ref">BILL-2209</span></th>
+                    <td>2026-04-06</td>
+                    <td>Utilities</td>
+                    <td><span class="status status-pending">Pending</span></td>
+                    <td class="num">KES 18,500</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Staff salaries (April)</span><span class="tx-ref">PAY-0401</span></th>
+                    <td>2026-04-05</td>
+                    <td>Salaries</td>
+                    <td><span class="status status-approved">Approved</span></td>
+                    <td class="num">KES 3,450,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Library books purchase</span><span class="tx-ref">PO-3310</span></th>
+                    <td>2026-04-04</td>
+                    <td>Supplies</td>
+                    <td><span class="status status-completed">Completed</span></td>
+                    <td class="num">KES 120,000</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="tx-name">Generator maintenance</span><span class="tx-ref">MNT-0194</span></th>
+                    <td>2026-04-03</td>
+                    <td>Maintenance</td>
+                    <td><span class="status status-rejected">Rejected</span></td>
+                    <td class="num">KES 85,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <!-- ============ RIGHT COLUMN ============ -->
+        <div class="side">
+
+          <section class="card" aria-labelledby="budget-title">
+            <div class="card-head">
+              <h2 class="card-title" id="budget-title">Monthly budget</h2>
+              <p class="card-meta">April 2026</p>
+            </div>
+
+            <p class="budget-main"><span class="cur">KES</span> 7,000,000</p>
+            <p class="budget-caption">of KES 10,000,000 used</p>
+
+            <div class="progress" role="meter" aria-label="Budget used" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-valuetext="70% of monthly budget used">
+              <span class="progress-fill progress-70"></span>
+            </div>
+            <p class="utilisation"><strong>70%</strong> utilised</p>
+
+            <dl class="budget-rows">
+              <div class="budget-row">
+                <dt><span class="dot dot-income" aria-hidden="true"></span>Allocated</dt>
+                <dd>KES 10,000,000</dd>
+              </div>
+              <div class="budget-row">
+                <dt><span class="dot dot-expense" aria-hidden="true"></span>Spent</dt>
+                <dd>KES 7,000,000</dd>
+              </div>
+              <div class="budget-row">
+                <dt><span class="dot" style="background:#8CC572" aria-hidden="true"></span>Remaining</dt>
+                <dd>KES 3,000,000</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="card" aria-labelledby="activity-title">
+            <div class="card-head">
+              <h2 class="card-title" id="activity-title">Recent activities</h2>
+            </div>
+
+            <ol class="timeline">
+              <li class="activity">
+                <span class="act-icon act-green" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Payment approved</strong> Staff salaries for April</p>
+                  <time class="act-time" datetime="2026-04-08T10:30:00">Today, 10:30 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-blue" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Invoice created</strong> INV-1042 &middot; Office supplies</p>
+                  <time class="act-time" datetime="2026-04-08T09:15:00">Today, 9:15 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-amber" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="8"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Budget updated</strong> Q2 allocation revised</p>
+                  <time class="act-time" datetime="2026-04-07T16:45:00">Yesterday, 4:45 PM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-green" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Report generated</strong> March financial summary</p>
+                  <time class="act-time" datetime="2026-04-07T11:20:00">Yesterday, 11:20 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-red" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 8v4"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/><path d="M10.3 4.5 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3l-7.9-13.5a2 2 0 0 0-3.4 0Z"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Payment flagged</strong> Generator maintenance (MNT-0194)</p>
+                  <time class="act-time" datetime="2026-04-06T14:05:00">Apr 6, 2:05 PM</time>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Real security status card (keeps backend context visible) -->
+          <section class="card" aria-labelledby="security-title">
+            <div class="card-head">
+              <h2 class="card-title" id="security-title">Security status</h2>
+              <span class="status status-completed">Verified</span>
+            </div>
+            <dl class="budget-rows">
+              <div class="budget-row">
+                <dt>Department</dt>
+                <dd th:text="${department.code}">FIN</dd>
+              </div>
+              <div class="budget-row">
+                <dt>HOD email</dt>
+                <dd th:text="${maskedHodEmail}">p***u@knest.ac.ke</dd>
+              </div>
+              <div class="budget-row">
+                <dt>OTP window</dt>
+                <dd th:text="${validityPeriodDays} + ' days'">7 days</dd>
+              </div>
+            </dl>
+          </section>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
