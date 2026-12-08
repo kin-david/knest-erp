@@ -107,6 +107,14 @@ public class DataInitializer implements CommandLineRunner {
                 "hod.library@knest.ac.ke",
                 "Library#KNEST2026"
         );
+
+        createDeptIfNotExists(
+                "Investment & Financial Analysis",
+                "INV",
+                "Dr. Alice Njoroge",
+                "hod.investment@knest.ac.ke",
+                "Investment#KNEST2026"
+        );
     }
 
     private void createDeptIfNotExists(String name, String code, String hodName, String hodEmail, String defaultPassword) {

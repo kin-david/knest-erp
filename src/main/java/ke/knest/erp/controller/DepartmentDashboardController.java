@@ -77,6 +77,9 @@ public class DepartmentDashboardController {
         if ("FIN".equalsIgnoreCase(department.getCode())) {
             return "department/finance-dashboard";
         }
+        if ("INV".equalsIgnoreCase(department.getCode())) {
+            return "department/investment-dashboard";
+        }
         return "department/dashboard";
     }
 
