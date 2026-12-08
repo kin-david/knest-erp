@@ -61,15 +61,7 @@ public class DataInitializer implements CommandLineRunner {
 
     private void initDepartments() {
         createDeptIfNotExists(
-                "Finance",
-                "FIN",
-                "Dr. Peter Kamau",
-                "hod.finance@knest.ac.ke",
-                "Finance#KNEST2026"
-        );
-
-        createDeptIfNotExists(
-                "ICT & Computing Services",
+                "ICT Department",
                 "ICT",
                 "Eng. Jane Mwende",
                 "hod.ict@knest.ac.ke",
@@ -77,43 +69,59 @@ public class DataInitializer implements CommandLineRunner {
         );
 
         createDeptIfNotExists(
-                "Admissions & Student Affairs",
-                "ADM",
-                "Mrs. Grace Ochieng",
-                "hod.admissions@knest.ac.ke",
-                "Admissions#KNEST2026"
+                "Finance Department",
+                "FIN",
+                "Dr. Peter Kamau",
+                "hod.finance@knest.ac.ke",
+                "Finance#KNEST2026"
         );
 
         createDeptIfNotExists(
-                "Procurement & Supply Chain",
-                "PROC",
+                "Research and Strategy Department",
+                "RSD",
+                "Dr. Samuel Otieno",
+                "hod.research@knest.ac.ke",
+                "Research#KNEST2026"
+        );
+
+        createDeptIfNotExists(
+                "Supply Chain Department",
+                "SCD",
                 "Mr. David Kimani",
-                "hod.procurement@knest.ac.ke",
-                "Procurement#KNEST2026"
+                "hod.supplychain@knest.ac.ke",
+                "SupplyChain#KNEST2026"
         );
 
         createDeptIfNotExists(
-                "Human Resources",
-                "HR",
+                "Human Resource Department",
+                "HRD",
                 "Dr. Sarah Wanjiku",
                 "hod.hr@knest.ac.ke",
                 "HR#KNEST2026"
         );
 
         createDeptIfNotExists(
-                "Library & Information Services",
-                "LIB",
-                "Mr. Daniel Kiprop",
-                "hod.library@knest.ac.ke",
-                "Library#KNEST2026"
+                "Marketing Department",
+                "MKT",
+                "Ms. Caroline Achieng",
+                "hod.marketing@knest.ac.ke",
+                "Marketing#KNEST2026"
         );
 
         createDeptIfNotExists(
-                "Investment & Financial Analysis",
-                "INV",
+                "Corporation Secretary and Legal Department",
+                "CSL",
+                "Mr. Joseph Mutua",
+                "hod.legal@knest.ac.ke",
+                "Legal#KNEST2026"
+        );
+
+        createDeptIfNotExists(
+                "Fund Management Department",
+                "FMD",
                 "Dr. Alice Njoroge",
-                "hod.investment@knest.ac.ke",
-                "Investment#KNEST2026"
+                "hod.fundmanagement@knest.ac.ke",
+                "FundMgmt#KNEST2026"
         );
     }
 
