@@ -11,23 +11,19 @@ window.KNEST_DEPARTMENTS = {
     staff: [{ name: "Example Receptionist (sample)", position: "Front Desk Officer" }]
   },
   "fund-management": {
-    name: "Fund Management",
+    name: "Fund Management Department",
     staff: [{ name: "Example Fund Manager (sample)", position: "Fund Manager" }]
   },
   "marketing": {
-    name: "Marketing & Benefits Administration",
+    name: "Marketing Department",
     staff: [{ name: "Example Marketer (sample)", position: "Marketing Officer" }]
   },
   "research-planning-business-development": {
-    name: "Research, Planning & Business Development",
+    name: "Research and Strategy Department",
     staff: [{ name: "Example Analyst (sample)", position: "Business Analyst" }]
   },
   "corporate-services": {
     name: "Corporate Services",
     staff: [{ name: "Example Officer (sample)", position: "Corporate Services Officer" }]
-  },
-  "internal-audit-risk-assurance": {
-    name: "Internal Audit & Risk Assurance",
-    staff: [{ name: "Example Auditor (sample)", position: "Internal Auditor" }]
   }
 };

@@ -74,10 +74,16 @@ public class DepartmentDashboardController {
         model.addAttribute("daysRemaining", daysRemaining);
         model.addAttribute("validityPeriodDays", verificationValidityDays);
 
-        if ("FIN".equalsIgnoreCase(department.getCode())) {
+        String departmentCode = department.getCode() == null ? "" : department.getCode().trim();
+        String departmentName = department.getName() == null ? "" : department.getName().trim().toLowerCase();
+
+        if ("FIN".equalsIgnoreCase(departmentCode)) {
             return "department/finance-dashboard";
         }
-        if ("FMD".equalsIgnoreCase(department.getCode()) || "INV".equalsIgnoreCase(department.getCode())) {
+        if ("FMD".equalsIgnoreCase(departmentCode)
+                || "INV".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("fund management")
+                || departmentName.contains("investment")) {
             return "department/investment-dashboard";
         }
         return "department/dashboard";

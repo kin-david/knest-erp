@@ -7,7 +7,7 @@ A secure, enterprise-grade departmental authentication system integrated into th
 ## Key Features & Security Architecture
 
 1. **Departmental Login Credentials**
-   - Department name acts as the login username (e.g. `Finance`, `ICT & Computing Services`, `Admissions & Student Affairs`).
+   - Department name acts as the login username (e.g. `Finance`, `ICT & Computing Services`, `Human Resources`).
    - Unique departmental passwords managed and provisioned exclusively by authorized developers.
    - Modern glassmorphic login card with overhead lamp illumination matching the design reference, integrated seamlessly with KNEST ERP's emerald-and-cream design tokens (`#064B2A`, `#198A42`, `#FAF5E8`, `#DDEFC8`).
    - Supports prefill via URL query parameters (e.g., `?dept=Finance`).
@@ -53,10 +53,13 @@ A secure, enterprise-grade departmental authentication system integrated into th
 | :--- | :---: | :--- | :--- | :--- |
 | **Finance** | `FIN` | Dr. Peter Kamau | `hod.finance@knest.ac.ke` | `Finance#KNEST2026` |
 | **ICT & Computing Services** | `ICT` | Eng. Jane Mwende | `hod.ict@knest.ac.ke` | `ICT#KNEST2026` |
-| **Admissions & Student Affairs** | `ADM` | Mrs. Grace Ochieng | `hod.admissions@knest.ac.ke` | `Admissions#KNEST2026` |
 | **Procurement & Supply Chain** | `PROC` | Mr. David Kimani | `hod.procurement@knest.ac.ke` | `Procurement#KNEST2026` |
 | **Human Resources** | `HR` | Dr. Sarah Wanjiku | `hod.hr@knest.ac.ke` | `HR#KNEST2026` |
-| **Library & Information Services** | `LIB` | Mr. Daniel Kiprop | `hod.library@knest.ac.ke` | `Library#KNEST2026` |
+| **Research and Strategy Department** | `RSD` | Dr. Samuel Otieno | `hod.research@knest.ac.ke` | `Research#KNEST2026` |
+| **Fund Management Department** | `FMD` | Dr. Alice Njoroge | `hod.fundmanagement@knest.ac.ke` | `FundMgmt#KNEST2026` |
+| **Marketing Department** | `MKT` | Ms. Caroline Achieng | `hod.marketing@knest.ac.ke` | `Marketing#KNEST2026` |
+
+> **Dashboard mapping:** `Finance Department` (FIN) opens the finance dashboard, and `Fund Management Department` (FMD) opens the investment dashboard.
 
 ---
 
