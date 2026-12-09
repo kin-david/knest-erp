@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>KNEST ERP | Dashboard</title>
-  <meta name="description" content="KNEST Enterprise Resource Planning System landing dashboard.">
+  <title>BOX OF ART ERP | Dashboard</title>
+  <meta name="description" content="BOX OF ART Enterprise Resource Planning System landing dashboard.">
 
   <!-- Typography: Inter (falls back to system fonts when offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,16 +114,16 @@
     <!-- ==========================================================
          BRANDING AND WELCOME
          ========================================================== -->
-    <section class="brand-band" aria-label="KNEST ERP">
+    <section class="brand-band" aria-label="BOX OF ART ERP">
       <div class="brand-inner">
         <div class="brand-logo">
-          <img id="brand-logo" src="assets/knest-logo.png" alt="KNEST logo">
-          <span class="brand-fallback" id="brand-fallback" hidden>KNEST</span>
+          <img id="brand-logo" src="assets/knest-logo.png" alt="BOX OF ART logo">
+          <span class="brand-fallback" id="brand-fallback" hidden>BOX OF ART</span>
         </div>
         <div class="brand-divider" aria-hidden="true"></div>
         <div class="brand-text">
-          <h1 class="brand-title">KNEST Enterprise Resource Planning System</h1>
-          <p class="welcome" id="welcome">Welcome to KNEST ERP</p>
+          <h1 class="brand-title">BOX OF ART Enterprise Resource Planning System</h1>
+          <p class="welcome" id="welcome">Welcome to BOX OF ART ERP</p>
         </div>
       </div>
       <div class="brand-rule" aria-hidden="true"></div>
@@ -224,12 +224,6 @@
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Admissions+%26+Student+Affairs" data-department="admissions">
-              <span class="dept-name">Admissions &amp; Student Affairs</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </li>
-          <li>
             <a class="dept-card" href="/auth/login?dept=Procurement+%26+Supply+Chain" data-department="procurement">
               <span class="dept-name">Procurement &amp; Supply Chain</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
@@ -242,20 +236,26 @@
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Library+%26+Information+Services" data-department="library">
-              <span class="dept-name">Library &amp; Information Services</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </li>
-          <li>
             <a class="dept-card" href="/auth/login?dept=Corporate+Secretary+%26+Legal+Services" data-department="legal-corporation-secretary">
               <span class="dept-name">Corporate Secretary &amp; Legal Services</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Internal+Audit+%26+Risk+Assurance" data-department="internal-audit-risk-assurance">
-              <span class="dept-name">Internal Audit &amp; Risk Assurance</span>
+            <a class="dept-card" href="/auth/login?dept=Research+and+Strategy+Department" data-department="research-planning-business-development">
+              <span class="dept-name">Research and Strategy Department</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Fund+Management+Department" data-department="fund-management">
+              <span class="dept-name">Fund Management Department</span>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+          <li>
+            <a class="dept-card" href="/auth/login?dept=Marketing+Department" data-department="marketing">
+              <span class="dept-name">Marketing Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
@@ -283,7 +283,7 @@
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
           </svg>
-          <span>KNEST ERP SECURITY</span>
+          <span>BOX OF ART ERP SECURITY</span>
         </div>
         <h2 class="auth-title" id="dept-modal-title">Department Login</h2>
         <p class="auth-subtitle">Sign in to access your secure departmental dashboard</p>
@@ -299,7 +299,7 @@
                    id="modal-departmentName"
                    name="departmentName"
                    class="input-field"
-                   placeholder="e.g. Finance, ICT, Admissions"
+                   placeholder="e.g. Finance, ICT, Human Resources"
                    required
                    spellcheck="false">
             <span class="field-icon" aria-hidden="true">

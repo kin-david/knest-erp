@@ -66,7 +66,7 @@
   function renderUser() {
     var profileWrap = $("profile-wrap");
     if (!user) {
-      $("welcome").textContent = "Welcome to KNEST ERP";
+      $("welcome").textContent = "Welcome to BOX OF ART ERP";
       if (profileWrap) { profileWrap.hidden = true; }
       return;
     }
@@ -550,7 +550,7 @@
       ev(at(0), "11:00", "12:30", "Procurement review", "task", { tags: ["Corporate Services"] }),
       ev(at(1), "09:00", "11:00", "Fund committee", "meeting", { attendees: P, tags: ["Fund Management"], reminder: "30 minutes before" }),
       ev(at(1), "10:00", "10:45", "Visitor appointment", "appointment"),
-      ev(at(1), "14:00", "15:30", "Audit follow-up", "task", { tags: ["Internal Audit"] }),
+      ev(at(1), "14:00", "15:30", "Audit follow-up", "task"),
       ev(at(2), "08:30", "10:30", "HR induction", "event", { attendees: P.slice(1, 4) }),
       ev(at(2), "09:00", "09:45", "Legal review", "meeting"),
       ev(at(2), "13:00", "14:30", "Board papers review", "task", { tags: ["Board"] }),
