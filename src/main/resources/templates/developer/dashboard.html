@@ -47,7 +47,7 @@
     <div class="page-header">
       <h1 class="page-title">Department Credential &amp; Security Administration</h1>
       <p class="page-subtitle">
-        Developer-authorized interface for department password governance, weekly OTP tracking, and Head of Department directory.
+        Developer-authorized interface for department password governance and Head of Department directory.
       </p>
     </div>
 
@@ -85,7 +85,6 @@
               <th>Code</th>
               <th>Head of Department</th>
               <th>Registered HOD Email</th>
-              <th>Weekly OTP Status</th>
               <th>Account State</th>
               <th style="text-align:right;">Actions</th>
             </tr>
@@ -101,20 +100,6 @@
               <td th:text="${dept.hodName}">Dr. Peter Kamau</td>
               <td>
                 <span th:text="${dept.hodEmail}" style="font-family:monospace; font-size:0.86rem; color:var(--text-muted);">hod.finance@knest.ac.ke</span>
-              </td>
-              <td>
-                <span th:if="${!dept.otpRequired}" class="badge badge-success">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                  <span th:text="${dept.daysRemaining} + ' day(s) left'">5 days left</span>
-                </span>
-                <span th:if="${dept.otpRequired}" class="badge badge-warning">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                  </svg>
-                  <span>Verification Due</span>
-                </span>
               </td>
               <td>
                 <span th:if="${dept.locked}" class="badge badge-danger">Locked</span>

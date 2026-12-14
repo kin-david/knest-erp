@@ -45,7 +45,7 @@
     <div class="page-header">
       <h1 class="page-title">Enterprise Authentication &amp; Security Logs</h1>
       <p class="page-subtitle">
-        Real-time audit records for departmental logins, weekly OTP verifications, and developer password reset actions.
+        Real-time audit records for departmental logins and developer password reset actions.
       </p>
     </div>
 
@@ -117,12 +117,11 @@
                 <strong th:text="${log.departmentName != null ? log.departmentName : log.actorUsername}">Finance</strong>
               </td>
               <td>
-                <code th:text="${log.eventType}" style="font-weight:600;">OTP_VERIFY_SUCCESS</code>
+                <code th:text="${log.eventType}" style="font-weight:600;">DEPT_LOGIN_SUCCESS</code>
               </td>
               <td>
                 <span th:if="${log.status == 'SUCCESS'}" class="badge badge-success">SUCCESS</span>
                 <span th:if="${log.status == 'FAIL'}" class="badge badge-danger">FAIL</span>
-                <span th:if="${log.status == 'PENDING_OTP'}" class="badge badge-warning">PENDING OTP</span>
                 <span th:if="${log.status == 'BLOCKED' or log.status == 'LOCKED'}" class="badge badge-danger" th:text="${log.status}">BLOCKED</span>
               </td>
               <td th:text="${log.ipAddress}">127.0.0.1</td>

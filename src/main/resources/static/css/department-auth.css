@@ -353,100 +353,11 @@ html, body {
   text-decoration: underline;
 }
 
-/* =============================================================================
-   OTP Verification Specific Styles
-   ============================================================================= */
-
-.otp-box-group {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 22px 0 24px;
-}
-
-.otp-digit {
-  width: 52px;
-  height: 60px;
-  text-align: center;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--white);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(221, 239, 200, 0.3);
-  border-radius: 12px;
-  outline: none;
-  transition: all 0.2s ease;
-}
-
-.otp-digit:focus {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: var(--green-light);
-  box-shadow: 0 0 0 3px rgba(221, 239, 200, 0.3);
-  transform: scale(1.05);
-}
-
-.otp-timer-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 14px 0 20px;
-  font-size: 0.84rem;
-  color: rgba(250, 245, 232, 0.85);
-}
-
-.timer-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  color: var(--green-light);
-  font-feature-settings: "tnum";
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-badge.warning {
-  color: #FFAEAA;
-  animation: pulse 1s infinite alternate;
-}
-
-@keyframes pulse {
-  from { opacity: 0.6; }
-  to { opacity: 1; }
-}
-
-.btn-resend {
-  background: transparent;
-  border: none;
-  color: var(--green-light);
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.btn-resend:hover:not(:disabled) {
-  color: var(--white);
-}
-
-.btn-resend:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  text-decoration: none;
-}
-
 /* Responsive adjustments */
 @media (max-width: 480px) {
   .auth-card {
     padding: 32px 20px 24px;
     border-radius: 20px;
-  }
-  .otp-digit {
-    width: 44px;
-    height: 52px;
-    font-size: 1.35rem;
   }
   .lamp-cone {
     width: 100vw;

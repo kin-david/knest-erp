@@ -12,7 +12,6 @@ import ke.knest.erp.repository.DeveloperRepository;
 import ke.knest.erp.repository.PasswordResetLogRepository;
 import ke.knest.erp.util.ClientIpResolver;
 import ke.knest.erp.util.EmailMasker;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,9 +32,6 @@ public class DeveloperService {
     private final PasswordEncoder passwordEncoder;
     private final EmailNotificationService emailService;
     private final AuditLogService auditLogService;
-
-    @Value("${knest.security.otp.verification-validity-days:7}")
-    private int verificationValidityDays;
 
     public DeveloperService(DeveloperRepository developerRepository,
             DepartmentRepository departmentRepository,
@@ -78,9 +74,6 @@ public class DeveloperService {
         for (Department dept : departments) {
             Optional<DepartmentCredential> credOpt = credentialRepository.findByDepartment(dept);
             DepartmentCredential cred = credOpt.orElse(null);
-            LocalDateTime lastVerified = (cred != null) ? cred.getLastOtpVerifiedAt() : null;
-            long daysRemaining = (cred != null) ? cred.getDaysUntilNextOtp(verificationValidityDays) : 0L;
-            boolean otpReq = (cred == null) || cred.isOtpRequired(verificationValidityDays);
             boolean locked = (cred != null) && cred.isLocked();
 
             list.add(new DepartmentSummaryDto(
@@ -90,9 +83,6 @@ public class DeveloperService {
                     dept.getHodName(),
                     dept.getHodEmail(),
                     EmailMasker.mask(dept.getHodEmail()),
-                    lastVerified,
-                    daysRemaining,
-                    otpReq,
                     locked,
                     dept.isActive()));
         }

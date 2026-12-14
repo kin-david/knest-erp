@@ -53,7 +53,7 @@
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"/>
             </svg>
-            <span>SECURITY LEVEL: 7-DAY OTP VERIFIED</span>
+            <span>SECURITY LEVEL: PASSWORD VERIFIED</span>
           </span>
           <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Department Dashboard</h1>
           <p class="page-subtitle" th:text="'Official administrative portal for ' + ${department.name} + ' (' + ${department.code} + ')'"></p>
@@ -67,7 +67,7 @@
       </div>
     </div>
 
-    <!-- Feedback Banner if arriving fresh from OTP -->
+    <!-- Feedback Banner after successful login -->
     <div th:if="${successMessage}" class="dev-alert dev-alert-success">
       <div style="display:flex; align-items:center; gap:10px;">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -80,24 +80,21 @@
     <!-- Security & Department Status Grid -->
     <div class="dashboard-grid">
 
-      <!-- Stat Card 1: Weekly OTP Validity -->
+      <!-- Stat Card 1: Session Status -->
       <div class="stat-card">
-        <div class="stat-label">Weekly OTP Status</div>
-        <div class="stat-value" style="color:var(--green);">Active &amp; Valid</div>
+        <div class="stat-label">Session Status</div>
+        <div class="stat-value" style="color:var(--green);">Authenticated</div>
         <p class="stat-desc">
-          Verified on: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+          Signed in: <strong th:text="${signedInAt}">Nov 09, 2026</strong>
         </p>
       </div>
 
-      <!-- Stat Card 2: Days Until Next Verification -->
+      <!-- Stat Card 2: Access Level -->
       <div class="stat-card">
-        <div class="stat-label">Next OTP Verification Due In</div>
-        <div class="stat-value">
-          <span th:text="${daysRemaining}">7</span>
-          <span style="font-size:1.1rem; font-weight:500; color:var(--text-muted);">day(s)</span>
-        </div>
+        <div class="stat-label">Access Level</div>
+        <div class="stat-value">Full</div>
         <p class="stat-desc">
-          OTP verification is mandatory every <strong th:text="${validityPeriodDays}">7</strong> days.
+          Departmental dashboard access is active for this session.
         </p>
       </div>
 
@@ -106,7 +103,7 @@
         <div class="stat-label">Head of Department</div>
         <div class="stat-value" style="font-size:1.35rem;" th:text="${department.hodName}">Dr. Peter Kamau</div>
         <p class="stat-desc">
-          Registered OTP Destination: <strong th:text="${maskedHodEmail}">p***u@knest.ac.ke</strong>
+          Registered HOD Email: <strong th:text="${maskedHodEmail}">p***u@knest.ac.ke</strong>
         </p>
       </div>
 
@@ -122,7 +119,7 @@
       <div style="padding: 28px;">
         <p style="color:var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">
           Your department credentials have been verified by the BOX OF ART Spring Security backend. All transactions,
-          approvals, and departmental records are protected under the weekly two-factor authentication protocol.
+          approvals, and departmental records are protected under the departmental password authentication protocol.
         </p>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;">
@@ -141,7 +138,7 @@
 
           <div style="padding:18px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--cream-cell);">
             <h3 style="font-size:1.05rem; font-weight:600; color:var(--green-dark); margin-bottom:6px;">Security Audit</h3>
-            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Review recent access logs and weekly OTP verification history.</p>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Review recent department login and access history.</p>
             <button type="button" class="btn-action btn-secondary" style="width:100%; justify-content:center;">View Security Log</button>
           </div>
 

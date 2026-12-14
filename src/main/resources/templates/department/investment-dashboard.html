@@ -87,9 +87,7 @@
       <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
     </div>
     <p class="session-meta">
-      OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
-      <span aria-hidden="true"> &middot; </span>
-      Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+      Signed in: <strong th:text="${signedInAt}">Nov 09, 2026</strong>
       <span aria-hidden="true"> &middot; </span>
       HOD: <strong th:text="${maskedHodEmail}">p***u@knest.ac.ke</strong>
     </p>

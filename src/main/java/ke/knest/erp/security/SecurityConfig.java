@@ -8,17 +8,10 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.access.intercept.AuthorizationFilter;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
-    private final DepartmentOtpSessionFilter departmentOtpSessionFilter;
-
-    public SecurityConfig(DepartmentOtpSessionFilter departmentOtpSessionFilter) {
-        this.departmentOtpSessionFilter = departmentOtpSessionFilter;
-    }
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -45,8 +38,7 @@ public class SecurityConfig {
                 // Public Authentication Endpoints
                 .requestMatchers(
                     "/auth/login",
-                    "/auth/verify-otp",
-                    "/auth/resend-otp",
+                    "/auth/csrf",
                     "/auth/logout",
                     "/developer/login",
                     "/developer/logout",
@@ -58,7 +50,7 @@ public class SecurityConfig {
                     "/developer/**"
                 ).hasRole("DEVELOPER")
 
-                // Protected Department Routes (Filter also validates OTP verification)
+                // Protected Department Routes
                 .requestMatchers(
                     "/departments/**"
                 ).hasRole("DEPARTMENT")
@@ -66,10 +58,6 @@ public class SecurityConfig {
                 // Any other request
                 .anyRequest().authenticated()
             )
-
-
-            // Inject OTP filter before Spring Security authorization filter
-            .addFilterBefore(departmentOtpSessionFilter, AuthorizationFilter.class)
 
             // Session configuration
             .sessionManagement(session -> session
@@ -97,12 +85,5 @@ public class SecurityConfig {
             );
 
         return http.build();
-    }
-
-    @Override
-    public String toString() {
-        return "SecurityConfig [departmentOtpSessionFilter=" + departmentOtpSessionFilter + ", passwordEncoder()="
-                + passwordEncoder() + ", getClass()=" + getClass() + ", hashCode()=" + hashCode() + ", toString()="
-                + super.toString() + "]";
     }
 }

@@ -1247,9 +1247,57 @@
   var modalPasswordInput = $("modal-password");
   var btnCloseDeptModal = $("btn-close-dept-modal");
   var topbarLoginBtn = $("topbar-login-btn");
+  var deptLoginForm = $("dept-login-modal-form");
+  var modalCsrfInput = $("modal-csrf");
+  var csrfTokenRequest = null;
+
+  /* Spring Security requires a CSRF token on the modal's POST to /auth/login. */
+  function loadCsrfToken() {
+    if (modalCsrfInput && modalCsrfInput.value) {
+      return Promise.resolve(modalCsrfInput.value);
+    }
+    if (!csrfTokenRequest) {
+      csrfTokenRequest = fetch("/auth/csrf", {
+        credentials: "same-origin",
+        headers: { "Accept": "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) { throw new Error("CSRF token request failed: " + res.status); }
+          return res.json();
+        })
+        .then(function (data) {
+          if (modalCsrfInput && data && data.token) {
+            modalCsrfInput.value = data.token;
+          }
+          return modalCsrfInput ? modalCsrfInput.value : "";
+        })
+        .catch(function () {
+          csrfTokenRequest = null;
+          return "";
+        });
+    }
+    return csrfTokenRequest;
+  }
+
+  if (deptLoginForm) {
+    loadCsrfToken();
+    deptLoginForm.addEventListener("submit", function (e) {
+      if (modalCsrfInput && modalCsrfInput.value) { return; }
+      e.preventDefault();
+      loadCsrfToken().then(function (token) {
+        if (token) {
+          deptLoginForm.submit();
+          return;
+        }
+        var dept = modalDeptInput ? modalDeptInput.value.trim() : "";
+        window.location.href = "/auth/login" + (dept ? "?dept=" + encodeURIComponent(dept) : "");
+      });
+    });
+  }
 
   function openDeptLoginModal(deptName) {
     if (!deptModal) { return; }
+    loadCsrfToken();
     if (modalDeptInput) {
       modalDeptInput.value = deptName || "";
     }

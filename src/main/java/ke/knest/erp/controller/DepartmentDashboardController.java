@@ -2,18 +2,16 @@ package ke.knest.erp.controller;
 
 import jakarta.servlet.http.HttpSession;
 import ke.knest.erp.entity.Department;
-import ke.knest.erp.entity.DepartmentCredential;
-import ke.knest.erp.repository.DepartmentCredentialRepository;
 import ke.knest.erp.repository.DepartmentRepository;
 import ke.knest.erp.service.DepartmentAuthService;
 import ke.knest.erp.util.EmailMasker;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.Optional;
@@ -23,15 +21,9 @@ import java.util.Optional;
 public class DepartmentDashboardController {
 
     private final DepartmentRepository departmentRepository;
-    private final DepartmentCredentialRepository credentialRepository;
 
-    @Value("${knest.security.otp.verification-validity-days:7}")
-    private int verificationValidityDays;
-
-    public DepartmentDashboardController(DepartmentRepository departmentRepository,
-                                         DepartmentCredentialRepository credentialRepository) {
+    public DepartmentDashboardController(DepartmentRepository departmentRepository) {
         this.departmentRepository = departmentRepository;
-        this.credentialRepository = credentialRepository;
     }
 
     @GetMapping
@@ -60,19 +52,11 @@ public class DepartmentDashboardController {
         }
 
         Department department = deptOpt.get();
-        Optional<DepartmentCredential> credOpt = credentialRepository.findByDepartment(department);
-        DepartmentCredential cred = credOpt.orElse(null);
-
-        long daysRemaining = (cred != null) ? cred.getDaysUntilNextOtp(verificationValidityDays) : 0L;
-        String lastVerifiedStr = (cred != null && cred.getLastOtpVerifiedAt() != null)
-                ? cred.getLastOtpVerifiedAt().format(DateTimeFormatter.ofPattern("MMM dd, yyyy 'at' hh:mm a"))
-                : "Initial verification session";
+        String signedInAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMM dd, yyyy 'at' hh:mm a"));
 
         model.addAttribute("department", department);
         model.addAttribute("maskedHodEmail", EmailMasker.mask(department.getHodEmail()));
-        model.addAttribute("lastVerifiedDate", lastVerifiedStr);
-        model.addAttribute("daysRemaining", daysRemaining);
-        model.addAttribute("validityPeriodDays", verificationValidityDays);
+        model.addAttribute("signedInAt", signedInAt);
 
         String departmentCode = department.getCode() == null ? "" : department.getCode().trim();
         String departmentName = department.getName() == null ? "" : department.getName().trim().toLowerCase();

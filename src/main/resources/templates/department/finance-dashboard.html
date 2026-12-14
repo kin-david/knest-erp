@@ -126,9 +126,7 @@
           <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Finance Dashboard</h1>
           <p class="welcome">Welcome to the BOX OF ART Finance Portal</p>
           <p class="session-meta">
-            OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
-            <span aria-hidden="true"> &middot; </span>
-            Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+            Signed in: <strong th:text="${signedInAt}">Nov 09, 2026</strong>
           </p>
         </div>
 
@@ -562,10 +560,7 @@
                 <dt>HOD email</dt>
                 <dd th:text="${maskedHodEmail}">p***u@knest.ac.ke</dd>
               </div>
-              <div class="budget-row">
-                <dt>OTP window</dt>
-                <dd th:text="${validityPeriodDays} + ' days'">7 days</dd>
-              </div>
+
             </dl>
           </section>
 

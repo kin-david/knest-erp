@@ -58,12 +58,7 @@ spring:
 # BOX OF ART ERP custom security configuration
 knest:
   security:
-    otp:
-      expiration-minutes: 5
-      verification-validity-days: 7
-      resend-cooldown-seconds: 60
-      max-resend-attempts: 3
-      max-failed-attempts: 5
+    max-failed-attempts: 5
     email:
       sender-name: "BOX OF ART ERP Security"
       from-address: "security@knest.ac.ke"

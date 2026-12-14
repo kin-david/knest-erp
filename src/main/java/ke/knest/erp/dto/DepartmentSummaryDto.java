@@ -1,7 +1,5 @@
 package ke.knest.erp.dto;
 
-import java.time.LocalDateTime;
-
 public class DepartmentSummaryDto {
 
     private Long id;
@@ -10,9 +8,6 @@ public class DepartmentSummaryDto {
     private String hodName;
     private String hodEmail;
     private String maskedEmail;
-    private LocalDateTime lastOtpVerifiedAt;
-    private long daysRemaining;
-    private boolean otpRequired;
     private boolean locked;
     private boolean active;
 
@@ -20,17 +15,13 @@ public class DepartmentSummaryDto {
     }
 
     public DepartmentSummaryDto(Long id, String name, String code, String hodName, String hodEmail,
-                                String maskedEmail, LocalDateTime lastOtpVerifiedAt,
-                                long daysRemaining, boolean otpRequired, boolean locked, boolean active) {
+                                String maskedEmail, boolean locked, boolean active) {
         this.id = id;
         this.name = name;
         this.code = code;
         this.hodName = hodName;
         this.hodEmail = hodEmail;
         this.maskedEmail = maskedEmail;
-        this.lastOtpVerifiedAt = lastOtpVerifiedAt;
-        this.daysRemaining = daysRemaining;
-        this.otpRequired = otpRequired;
         this.locked = locked;
         this.active = active;
     }
@@ -84,30 +75,6 @@ public class DepartmentSummaryDto {
         this.maskedEmail = maskedEmail;
     }
 
-    public LocalDateTime getLastOtpVerifiedAt() {
-        return lastOtpVerifiedAt;
-    }
-
-    public void setLastOtpVerifiedAt(LocalDateTime lastOtpVerifiedAt) {
-        this.lastOtpVerifiedAt = lastOtpVerifiedAt;
-    }
-
-    public long getDaysRemaining() {
-        return daysRemaining;
-    }
-
-    public void setDaysRemaining(long daysRemaining) {
-        this.daysRemaining = daysRemaining;
-    }
-
-    public boolean isOtpRequired() {
-        return otpRequired;
-    }
-
-    public void setOtpRequired(boolean otpRequired) {
-        this.otpRequired = otpRequired;
-    }
-
     public boolean isLocked() {
         return locked;
     }
@@ -124,4 +91,3 @@ public class DepartmentSummaryDto {
         this.active = active;
     }
 }
-

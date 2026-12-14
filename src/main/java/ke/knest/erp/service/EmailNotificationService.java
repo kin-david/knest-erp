@@ -25,26 +25,6 @@ public class EmailNotificationService {
     }
 
     /**
-     * Sends the 6-digit OTP code to the Head of Department's registered email address.
-     */
-    public boolean sendOtpEmail(String recipientEmail, String hodName, String departmentName, String otpCode, int expirationMinutes) {
-        String subject = "BOX OF ART ERP: Verification Code for " + departmentName + " Department";
-        String body = "Dear " + hodName + ",\n\n"
-                + "A departmental login has been requested for the " + departmentName + " Department.\n\n"
-                + "Your 6-Digit Weekly Verification OTP is:\n\n"
-                + "    >>>  " + otpCode + "  <<<\n\n"
-                + "Security details:\n"
-                + " • This code expires in " + expirationMinutes + " minutes.\n"
-                + " • It can only be used once.\n"
-                + " • Only share this OTP with authorized staff in your department.\n"
-                + " • If you did not initiate or authorize this login, contact IT Security immediately.\n\n"
-                + "BOX OF ART ERP Enterprise Security\n"
-                + "Republic of Kenya";
-
-        return dispatchEmail(recipientEmail, subject, body, "OTP [Code: " + otpCode + "]");
-    }
-
-    /**
      * Sends an alert notification to the HOD when the departmental password is reset by a developer.
      */
     public boolean sendPasswordResetNotification(String recipientEmail, String hodName, String departmentName, String developerUsername) {

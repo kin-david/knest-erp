@@ -38,9 +38,9 @@ class DataInitializerTest {
     void usesConfiguredPasswordWhenCreatingDeveloperAccount() {
         DeveloperRepository developers = mock(DeveloperRepository.class);
         when(developers.existsByUsernameIgnoreCase("knest.developer")).thenReturn(false);
+        Department department = new Department("Seeded department", "SEED", "HOD", "hod@example.com");
         DepartmentRepository departments = mock(DepartmentRepository.class);
-        when(departments.findByNameIgnoreCase(anyString()))
-                .thenReturn(Optional.of(new Department("Seeded department", "SEED", "HOD", "hod@example.com")));
+        when(departments.findByNameIgnoreCase(anyString())).thenReturn(Optional.of(department));
         PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
         when(passwordEncoder.encode("local-only-strong-secret")).thenReturn("encoded-secret");
 
@@ -61,26 +61,27 @@ class DataInitializerTest {
     void leavesExistingDepartmentsUntouchedOnStartup() {
         DeveloperRepository developers = mock(DeveloperRepository.class);
         when(developers.existsByUsernameIgnoreCase("knest.developer")).thenReturn(true);
+        Department department = new Department("Seeded department", "SEED", "HOD", "hod@example.com");
         DepartmentRepository departments = mock(DepartmentRepository.class);
-        when(departments.findByNameIgnoreCase(anyString()))
-                .thenReturn(Optional.of(new Department("Seeded department", "SEED", "HOD", "hod@example.com")));
+        when(departments.findByNameIgnoreCase(anyString())).thenReturn(Optional.of(department));
         AuthAuditLogRepository auditLogs = mock(AuthAuditLogRepository.class);
+        PasswordEncoder passwordEncoder = mock(PasswordEncoder.class);
 
         DataInitializer initializer = new DataInitializer(
                 departments,
                 developers,
                 auditLogs,
-                mock(PasswordEncoder.class),
+                passwordEncoder,
                 "");
 
         initializer.run();
 
         verify(departments, never()).save(any());
-        verifyNoInteractions(auditLogs);
+        verifyNoInteractions(auditLogs, passwordEncoder);
     }
 
     @Test
-    void provisionsDepartmentsWithoutAssigningDefaultPasswords() {
+    void provisionsDepartmentsWithoutDefaultPasswords() {
         DeveloperRepository developers = mock(DeveloperRepository.class);
         when(developers.existsByUsernameIgnoreCase("knest.developer")).thenReturn(true);
         DepartmentRepository departments = mock(DepartmentRepository.class);

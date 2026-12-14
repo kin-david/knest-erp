@@ -18,25 +18,11 @@ CREATE TABLE IF NOT EXISTS department_credentials (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     department_id BIGINT NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
-    last_otp_verified_at TIMESTAMP NULL,
     failed_login_attempts INT NOT NULL DEFAULT 0,
     is_locked BOOLEAN NOT NULL DEFAULT FALSE,
     locked_at TIMESTAMP NULL,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_dept_cred_dept FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
-);
-
-CREATE TABLE IF NOT EXISTS otp_verifications (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    department_id BIGINT NOT NULL,
-    otp_hash VARCHAR(255) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    expires_at TIMESTAMP NOT NULL,
-    attempts_count INT NOT NULL DEFAULT 0,
-    is_used BOOLEAN NOT NULL DEFAULT FALSE,
-    resend_count INT NOT NULL DEFAULT 0,
-    last_resend_at TIMESTAMP NULL,
-    CONSTRAINT fk_otp_dept FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS developers (
@@ -76,7 +62,6 @@ CREATE TABLE IF NOT EXISTS auth_audit_logs (
 
 -- Indexes for fast lookup and high performance
 CREATE INDEX IF NOT EXISTS idx_dept_name ON departments(name);
-CREATE INDEX IF NOT EXISTS idx_otp_dept_used ON otp_verifications(department_id, is_used);
 CREATE INDEX IF NOT EXISTS idx_audit_timestamp ON auth_audit_logs(timestamp);
 CREATE INDEX IF NOT EXISTS idx_audit_dept ON auth_audit_logs(department_name);
 
