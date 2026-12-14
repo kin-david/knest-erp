@@ -1390,21 +1390,6 @@
     });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-department]"), function (card) {
-    card.addEventListener("click", function (e) {
-      var deptName = "";
-      var nameEl = card.querySelector(".dept-name");
-      if (nameEl) {
-        deptName = nameEl.textContent.trim();
-      }
-      if (isAuthenticatedForDepartment(deptName)) {
-        return;
-      }
-      e.preventDefault();
-      openDeptLoginModal(deptName);
-    });
-  });
-
   var modalToggleEye = $("btn-modal-toggle-password");
   if (modalToggleEye && modalPasswordInput) {
     modalToggleEye.addEventListener("click", function () {
@@ -1427,6 +1412,12 @@
     renderUser();
   }
   loadDepartmentSession();
+  if (window.location.search && /(?:^\?|&)logout(?:=|&|$)/.test(window.location.search)) {
+    toast("You have been safely signed out.");
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }
   renderNotifications();
 
   events = sampleEvents();

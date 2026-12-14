@@ -75,6 +75,8 @@
 }
 .password-change-button:hover { background: var(--green); }
 
+.sidebar .brand-logo-img { display:block; width:172px; max-width:100%; height:auto; padding:7px 10px; background:#EFECE6; border:1px solid var(--line); border-radius:10px; }
+
 .status-label { font-weight: 600; color: var(--text); }
 
 .meta-list { display: flex; flex-direction: column; gap: 12px; }
@@ -88,53 +90,13 @@
 .meta-row dt { color: var(--text-muted); }
 .meta-row dd { font-weight: 600; color: var(--text); text-align: right; }
 
-/* ---------- Per-department accent themes ---------- */
-/* ICT: cool blue */
-body.dept-ict {
-  --green-dark: #0B4F6C;
-  --green: #2F7DB8;
-  --green-light: #DCEBF7;
-  --green-pale: #EAF3FB;
-}
-
-/* Human Resources: plum */
-body.dept-hr {
-  --green-dark: #4A2D6B;
-  --green: #7A4FB5;
-  --green-light: #E8DDF7;
-  --green-pale: #F2ECFA;
-}
-
-/* Research and Strategy: teal */
-body.dept-research {
-  --green-dark: #0F5C4A;
-  --green: #1F9E7A;
-  --green-light: #D5F0E6;
-  --green-pale: #E9F8F2;
-}
-
-/* Supply Chain: ochre */
-body.dept-supply {
-  --green-dark: #6B4A0B;
-  --green: #C08A1E;
-  --green-light: #F7E8C4;
-  --green-pale: #FBF3DE;
-}
-
-/* Marketing: rose */
-body.dept-marketing {
-  --green-dark: #8A2340;
-  --green: #D24770;
-  --green-light: #F8D9E3;
-  --green-pale: #FDEDF3;
-}
-
-/* Corporation Secretary and Legal: slate */
-body.dept-legal {
-  --green-dark: #26324F;
-  --green: #46618F;
-  --green-light: #DCE3F2;
-  --green-pale: #EDF1F8;
+/* ---------- Shared BA. BOX OF ART charcoal and gold palette ---------- */
+body.dept-ict, body.dept-hr, body.dept-research, body.dept-supply,
+body.dept-marketing, body.dept-legal {
+  --green-dark: #181A1B;
+  --green: #B88943;
+  --green-light: #EFE6D5;
+  --green-pale: #F7F2E8;
 }
 
 @media (max-width: 900px) {

@@ -1,29 +1,29 @@
 /* ==========================================================
    BOX OF ART ERP: Landing dashboard
-   Standalone stylesheet: cream background, dark and light
-   green accents, rounded cards, soft shadows.
+   Executive palette derived from the BA. BOX OF ART brand logo:
+   warm alabaster canvas, obsidian charcoal, and champagne gold.
    ========================================================== */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --green-dark: #064B2A;
-  --green: #198A42;
-  --green-light: #DDEFC8;
-  --green-pale: #EDF6E1;
-  --cream: #FAF5E8;
-  --cream-cell: #FFFCF4;
+  --green-dark: #181A1B;
+  --green: #B88943;
+  --green-light: #EFE6D5;
+  --green-pale: #F7F2E8;
+  --cream: #F4F2EE;
+  --cream-cell: #FAF8F4;
   --white: #FFFFFF;
-  --text: #10251A;
-  --text-muted: #5E6B61;
-  --text-faint: #A4ADA3;
-  --line: #E6DFC9;
-  --red: #B9302B;
-  --amber: #B7791F;
+  --text: #181A1B;
+  --text-muted: #5F6266;
+  --text-faint: #989B9E;
+  --line: #E2DDD4;
+  --red: #A83834;
+  --amber: #A47123;
 
   --radius-lg: 24px;
   --radius-md: 16px;
-  --shadow-soft: 0 1px 2px rgba(6, 75, 42, 0.06), 0 8px 24px rgba(6, 75, 42, 0.08);
-  --shadow-lift: 0 2px 4px rgba(6, 75, 42, 0.08), 0 14px 32px rgba(6, 75, 42, 0.14);
+  --shadow-soft: 0 1px 2px rgba(24, 26, 27, 0.05), 0 8px 24px rgba(24, 26, 27, 0.06);
+  --shadow-lift: 0 2px 4px rgba(24, 26, 27, 0.08), 0 14px 32px rgba(24, 26, 27, 0.12);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --topbar-h: 72px;
@@ -105,7 +105,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 245, 232, 0.92);
+  background: rgba(244, 242, 238, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -154,7 +154,7 @@ select {
 .search input:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(25, 138, 66, 0.2), var(--shadow-soft);
+  box-shadow: 0 0 0 3px rgba(184, 137, 67, 0.22), var(--shadow-soft);
 }
 
 .suggestions {
@@ -587,8 +587,13 @@ select {
 
 .brand-logo img {
   display: block;
-  height: clamp(56px, 7vw, 88px);
+  height: clamp(46px, 5.5vw, 66px);
   width: auto; /* keeps the logo's own proportions */
+  padding: 6px 14px;
+  background: #EFECE6;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
 }
 
 .brand-fallback {
@@ -625,7 +630,7 @@ select {
   max-width: 1200px;
   height: 2px;
   margin-inline: auto;
-  background: linear-gradient(to right, var(--green), rgba(25, 138, 66, 0.15));
+  background: linear-gradient(to right, var(--green), rgba(184, 137, 67, 0.15));
   border-radius: 999px;
 }
 
@@ -689,7 +694,7 @@ select {
 
 .cal-join:hover {
   background: var(--green);
-  box-shadow: 0 6px 16px rgba(25, 138, 66, 0.3);
+  box-shadow: 0 6px 16px rgba(184, 137, 67, 0.28);
 }
 
 /* Month | Week | Day switcher */
@@ -721,7 +726,7 @@ select {
 .seg button[aria-pressed="true"] {
   color: var(--green-dark);
   background: var(--white);
-  box-shadow: 0 1px 4px rgba(6, 75, 42, 0.18);
+  box-shadow: 0 1px 4px rgba(24, 26, 27, 0.14);
 }
 
 .cal-nav {
@@ -755,7 +760,7 @@ select {
   font-weight: 600;
   color: var(--green-dark);
   cursor: pointer;
-  background: var(--cream-cell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23064B2A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  background: var(--cream-cell) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23181A1B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
   border: 1px solid var(--line);
   border-radius: 999px;
   appearance: none;
@@ -862,7 +867,7 @@ select {
   color: var(--white);
   background: var(--green);
   border-color: var(--green);
-  box-shadow: 0 6px 16px rgba(25, 138, 66, 0.35);
+  box-shadow: 0 6px 16px rgba(184, 137, 67, 0.32);
 }
 
 .cal-cell.is-selected .cal-num::after {
@@ -1003,7 +1008,7 @@ select {
 .tg-day.is-selected {
   background: var(--white);
   border-color: var(--green);
-  box-shadow: 0 6px 16px rgba(6, 75, 42, 0.16);
+  box-shadow: 0 6px 16px rgba(24, 26, 27, 0.16);
 }
 
 .tg-allday {
@@ -1115,11 +1120,11 @@ select {
 .ev:focus-visible {
   z-index: 5;
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(6, 75, 42, 0.2);
+  box-shadow: 0 8px 20px rgba(24, 26, 27, 0.18);
 }
 
 .ev[data-type="appointment"] { --ev-bg: #D3E7EC; --ev-ink: #1B4252; }
-.ev[data-type="task"]        { --ev-bg: #DDEFC8; --ev-ink: #0F4A27; }
+.ev[data-type="task"]        { --ev-bg: #EFE6D5; --ev-ink: #5A4119; }
 .ev[data-type="deadline"]    { --ev-bg: #F6D8D4; --ev-ink: #7A211C; }
 .ev[data-type="event"]       { --ev-bg: #EBE5D3; --ev-ink: #4A4430; }
 
@@ -1624,10 +1629,10 @@ select {
   padding: 20px;
   overflow-y: auto;
   background:
-    linear-gradient(rgba(3, 28, 14, 0.88), rgba(4, 38, 20, 0.94)),
+    linear-gradient(rgba(17, 19, 20, 0.9), rgba(24, 26, 27, 0.95)),
     repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255, 255, 255, 0.02) 39px, rgba(255, 255, 255, 0.02) 40px),
     repeating-linear-gradient(90deg, transparent, transparent 78px, rgba(255, 255, 255, 0.02) 79px, rgba(255, 255, 255, 0.02) 80px),
-    #052514;
+    #111314;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1643,7 +1648,7 @@ select {
   transform: translateX(-50%);
   width: 140px;
   height: 26px;
-  background: linear-gradient(180deg, #183321 0%, #0d1e13 100%);
+  background: linear-gradient(180deg, #2B2E31 0%, #151718 100%);
   border-radius: 0 0 12px 12px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
   z-index: 10;
@@ -1669,7 +1674,7 @@ select {
   transform: translateX(-50%);
   width: 650px;
   height: 750px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 248, 219, 0.32) 0%, rgba(221, 239, 200, 0.12) 40%, rgba(6, 75, 42, 0.0) 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(239, 224, 192, 0.28) 0%, rgba(184, 137, 67, 0.12) 40%, rgba(24, 26, 27, 0.0) 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1680,10 +1685,10 @@ select {
   width: 100%;
   max-width: 440px;
   padding: 44px 36px 36px;
-  background: rgba(14, 46, 28, 0.55);
+  background: rgba(24, 26, 27, 0.72);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(221, 239, 200, 0.28);
+  border: 1px solid rgba(239, 230, 213, 0.24);
   border-radius: 24px;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.6),
@@ -1833,8 +1838,8 @@ select {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(6, 75, 42, 0.35);
-  border: 1px dashed rgba(221, 239, 200, 0.3);
+  background: rgba(24, 26, 27, 0.45);
+  border: 1px dashed rgba(239, 230, 213, 0.28);
   border-radius: 12px;
   margin: 16px 0 22px;
   text-align: left;

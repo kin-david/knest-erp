@@ -8,23 +8,23 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --green-dark: #064B2A;
-  --green: #198A42;
-  --green-mid: #5BA575;
-  --green-light: #DDEFC8;
-  --green-pale: #EDF6E1;
-  --cream: #FAF5E8;
-  --cream-deep: #E8DEC0;
+  --green-dark: #181A1B;
+  --green: #B88943;
+  --green-mid: #C99D5A;
+  --green-light: #EFE6D5;
+  --green-pale: #F7F2E8;
+  --cream: #F4F2EE;
+  --cream-deep: #E5DED0;
 
-  --page: #E9ECE8;
-  --canvas: #F4F5F2;
+  --page: #EAE7E0;
+  --canvas: #F4F2EE;
   --white: #FFFFFF;
-  --track: #E4E7E2;
-  --text: #17261D;
-  --text-muted: #6F7A72;
-  --text-faint: #9AA39C;
-  --line: #E8EAE6;
-  --red: #C23B33;
+  --track: #E3DFD7;
+  --text: #181A1B;
+  --text-muted: #626466;
+  --text-faint: #989B9E;
+  --line: #E2DDD4;
+  --red: #A83834;
 
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -51,7 +51,7 @@ ul, ol { list-style: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
-:focus-visible { outline: 3px solid rgba(25, 138, 66, 0.4); outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgba(184, 137, 67, 0.42); outline-offset: 2px; }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
@@ -84,6 +84,7 @@ button { font: inherit; color: inherit; }
   border-radius: 12px;
   font-weight: 600; font-size: 1.2rem;
 }
+.logo .brand-logo-img { display:block; width:190px; max-width:100%; height:auto; padding:8px 12px; background:#EFECE6; border:1px solid var(--line); border-radius:12px; }
 
 .pills { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .pills::-webkit-scrollbar { display: none; }

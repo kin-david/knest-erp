@@ -20,7 +20,7 @@
     <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar">
       <a class="brand" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
-        <span class="brand-mark" aria-hidden="true">B</span>
+        <img class="brand-logo-img" th:src="@{/images/boxofart-logo.png}" src="/images/boxofart-logo.png" alt="BA. BOX OF ART">
         <span class="brand-text">
           <span class="brand-name">BOX OF ART ERP</span>
           <span class="brand-sub" th:text="${department.name}">Marketing</span>
@@ -120,7 +120,7 @@
       </div>
 
       <section class="module-grid" aria-label="Marketing modules">
-        <a class="module-card" href="#" aria-label="Campaigns">
+        <a class="module-card" href="#module-campaigns" data-module-trigger="campaigns" aria-label="Campaigns">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6M18 7a7 7 0 0 1 0 10"/></svg>
           </span>
@@ -133,7 +133,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Events">
+        <a class="module-card" href="#module-events" data-module-trigger="events" aria-label="Events">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
           </span>
@@ -146,7 +146,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Brand assets">
+        <a class="module-card" href="#module-assets" data-module-trigger="assets" aria-label="Brand assets">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
           </span>
@@ -159,7 +159,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Analytics">
+        <a class="module-card" href="#module-analytics" data-module-trigger="analytics" aria-label="Analytics">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
           </span>
@@ -172,7 +172,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Social media">
+        <a class="module-card" href="#module-social" data-module-trigger="social" aria-label="Social media">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 10.5l7-3M8.5 13.5l7 3"/></svg>
           </span>
@@ -185,7 +185,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Leads">
+        <a class="module-card" href="#module-leads" data-module-trigger="leads" aria-label="Leads">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
           </span>
@@ -205,7 +205,6 @@
           <section class="section" aria-labelledby="overview-title">
             <div class="section-head">
               <h2 class="section-title" id="overview-title">Campaign overview</h2>
-              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
             </div>
 
             <div class="stat-grid">

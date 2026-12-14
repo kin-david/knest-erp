@@ -41,6 +41,7 @@ public class AuthController {
             request.setDepartmentName(resolvedName);
         }
         model.addAttribute("loginRequest", request);
+        populateLoginContext(model, request.getDepartmentName());
 
         if (error != null) {
             if ("SessionExpired".equalsIgnoreCase(error)) {
@@ -100,6 +101,8 @@ public class AuthController {
                                RedirectAttributes redirectAttributes,
                                Model model) {
         if (bindingResult.hasErrors()) {
+            populateLoginContext(model, loginRequest.getDepartmentName());
+            model.addAttribute("errorMessage", "Please enter both your department username and password.");
             return "auth/login";
         }
 
@@ -119,9 +122,18 @@ public class AuthController {
             case DEPARTMENT_INACTIVE:
             case INVALID_CREDENTIALS:
             default:
+                populateLoginContext(model, loginRequest.getDepartmentName());
                 model.addAttribute("errorMessage", result.getMessage());
                 return "auth/login";
         }
+    }
+
+    private void populateLoginContext(Model model, String departmentName) {
+        String resolvedName = departmentName != null
+                ? departmentAuthService.resolveDepartmentName(departmentName).orElse(departmentName.trim())
+                : "";
+        boolean isFinance = "Finance Department".equalsIgnoreCase(resolvedName);
+        model.addAttribute("isFinanceLogin", isFinance);
     }
 }
 

@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
+  <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
+  <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
   <title th:text="'BOX OF ART ERP | ' + ${department.name} + ' Dashboard'">BOX OF ART ERP | Finance Dashboard</title>
   <meta name="description" content="BOX OF ART ERP departmental finance dashboard.">
 
@@ -35,8 +37,53 @@
       font-weight: 500;
     }
     .session-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
-    @media (max-width: 900px) { .flash-banner { margin: 16px 20px 0; } }
-    @media (max-width: 640px) { .flash-banner { margin: 12px 16px 0; } .nav-link-btn { width: 44px; min-height: 44px; justify-content: center; padding: 0; } .nav-link-btn .nav-label { display: none; } }
+    .module-grid-five { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .module-card.is-selected { border-color: var(--green); box-shadow: 0 6px 18px rgba(6, 75, 42, 0.14); }
+    .module-panel { margin: 0 24px 20px; padding: 20px 22px; }
+    .module-panel-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    .module-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .module-tab {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--white); color: var(--text-muted); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .module-tab:hover { background: var(--green-pale); color: var(--green-dark); }
+    .module-tab.is-active { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+    .module-close-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--white); color: var(--text-muted); font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .module-close-btn:hover { background: var(--green-pale); color: var(--green-dark); }
+    .module-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .module-stat { padding: 12px 14px; border-radius: 12px; background: var(--cream); border: 1px solid #eadfcb; }
+    .module-stat-label { display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; }
+    .module-stat-value { font-size: 1.05rem; color: var(--green-dark); }
+    .module-form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;
+      align-items: end; padding: 14px; margin-bottom: 16px; border-radius: 14px; background: #f8faf8; border: 1px solid var(--line);
+    }
+    .module-field { display: flex; flex-direction: column; gap: 5px; }
+    .module-field label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+    .module-field input, .module-toolbar select {
+      height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font-size: 0.88rem;
+    }
+    .module-submit-btn {
+      height: 38px; padding: 0 16px; border: 0; border-radius: 10px;
+      background: var(--green); color: var(--white); font-weight: 600; cursor: pointer;
+    }
+    .module-submit-btn:hover { background: var(--green-dark); }
+    .module-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .module-action-btn {
+      padding: 5px 11px; border: 1px solid #cfe6c2; border-radius: 999px;
+      background: var(--green-pale); color: var(--green-dark); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    .module-action-btn:hover { background: var(--green); color: var(--white); border-color: var(--green); }
+    .module-feedback {
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 10px;
+      background: var(--green-pale); color: var(--green-dark); border: 1px solid #cfe6c2; font-size: 0.86rem; font-weight: 500;
+    }
+    .module-feedback-error { background: var(--red-pale); color: var(--red); border-color: #f3c4c1; }
+    @media (max-width: 900px) { .flash-banner { margin: 16px 20px 0; } .module-panel { margin: 0 20px 16px; } }
+    @media (max-width: 640px) { .flash-banner { margin: 12px 16px 0; } .module-panel { margin: 0 16px 16px; padding: 16px 14px; } .nav-link-btn { width: 44px; min-height: 44px; justify-content: center; padding: 0; } .nav-link-btn .nav-label { display: none; } }
   </style>
 </head>
 <body>
@@ -45,9 +92,8 @@
     <!-- ============ SIDEBAR ============ -->
     <aside class="sidebar">
       <a class="brand" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
-        <span class="brand-mark" aria-hidden="true">B</span>
+        <img class="brand-logo-img" th:src="@{/images/boxofart-logo.png}" src="/images/boxofart-logo.png" alt="BA. BOX OF ART">
         <span class="brand-text">
-          <span class="brand-name">BOX OF ART ERP</span>
           <span class="brand-sub" th:text="${department.name}">Finance</span>
         </span>
       </a>
@@ -55,43 +101,49 @@
       <nav class="nav" aria-label="Primary">
         <ul class="nav-list">
           <li>
-            <a class="nav-link is-active" href="#" aria-current="page">
+            <a class="nav-link is-active" href="#overview-title" data-nav="overview" aria-current="page">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
               <span class="nav-label">Dashboard</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#module-imprest" data-module-trigger="imprest">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h5M7 10h5M7 14h3"/></svg>
               <span class="nav-label">Imprest</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#module-psv" data-module-trigger="psv">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
               <span class="nav-label">PSV</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#tx-title">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg>
               <span class="nav-label">Transactions</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#module-invoices" data-module-trigger="invoices">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
               <span class="nav-label">Invoices</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#module-payroll" data-module-trigger="payroll">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h4M16 12h1"/></svg>
+              <span class="nav-label">Payroll</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#cashflow-title">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
               <span class="nav-label">Reports</span>
             </a>
           </li>
           <li>
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="#module-budget" data-module-trigger="budget">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 12H12V3"/></svg>
               <span class="nav-label">Budget</span>
             </a>
@@ -157,8 +209,8 @@
         <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
       </div>
 
-      <section class="module-grid" aria-label="Finance modules">
-        <a class="module-card" href="#" aria-label="Imprest: apply, track and manage imprest">
+      <section class="module-grid module-grid-five" aria-label="Finance modules">
+        <a class="module-card" href="#module-imprest" data-module-trigger="imprest" aria-label="Imprest: apply, track and manage imprest">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><path d="M3 11V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M3 12h11a2 2 0 0 1 2 2v1H9l-2-2H3"/><circle cx="17.5" cy="10" r="1.5"/></svg>
           </span>
@@ -171,7 +223,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="PSV: manage payment service vouchers">
+        <a class="module-card" href="#module-psv" data-module-trigger="psv" aria-label="PSV: manage payment service vouchers">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4M16 15h1"/></svg>
           </span>
@@ -184,7 +236,7 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="Invoices: record and track invoices">
+        <a class="module-card" href="#module-invoices" data-module-trigger="invoices" aria-label="Invoices: record and track invoices">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>
           </span>
@@ -196,6 +248,100 @@
             <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </span>
         </a>
+
+        <a class="module-card" href="#module-payroll" data-module-trigger="payroll" aria-label="Payroll: prepare and authorize monthly payroll">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h4M16 12h1"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Payroll</strong>
+            <span>Process Salaries &amp; Deductions</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#module-budget" data-module-trigger="budget" aria-label="Budget: allocate and monitor departmental votes">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 12H12V3"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Budget</strong>
+            <span>Track Allocations &amp; Utilisation</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <!-- Functional Finance Module Workspace (opens when any module button is selected) -->
+      <section class="card module-panel" id="finance-module-panel" aria-labelledby="module-panel-title" hidden>
+        <div class="module-panel-head">
+          <div>
+            <h2 class="card-title" id="module-panel-title">Finance Module</h2>
+            <p class="card-meta" id="module-panel-subtitle">Manage departmental finance operations.</p>
+          </div>
+          <button type="button" class="module-close-btn" id="module-close-btn">Close Module</button>
+        </div>
+
+        <div class="module-tabs" role="tablist" aria-label="Switch Finance module">
+          <button type="button" class="module-tab" role="tab" data-module-trigger="imprest">Imprest</button>
+          <button type="button" class="module-tab" role="tab" data-module-trigger="psv">PSV</button>
+          <button type="button" class="module-tab" role="tab" data-module-trigger="invoices">Invoices</button>
+          <button type="button" class="module-tab" role="tab" data-module-trigger="payroll">Payroll</button>
+          <button type="button" class="module-tab" role="tab" data-module-trigger="budget">Budget</button>
+        </div>
+
+        <div id="module-feedback" class="module-feedback" role="status" hidden></div>
+
+        <div class="module-summary" id="module-summary"></div>
+
+        <form class="module-form" id="module-create-form">
+          <div class="module-field">
+            <label for="module-input-title" id="module-title-label">Description</label>
+            <input id="module-input-title" type="text" required>
+          </div>
+          <div class="module-field">
+            <label for="module-input-party" id="module-party-label">Payee / Staff</label>
+            <input id="module-input-party" type="text" required>
+          </div>
+          <div class="module-field">
+            <label for="module-input-category" id="module-category-label">Category</label>
+            <input id="module-input-category" type="text">
+          </div>
+          <div class="module-field">
+            <label for="module-input-date">Date</label>
+            <input id="module-input-date" type="date">
+          </div>
+          <div class="module-field">
+            <label for="module-input-amount" id="module-amount-label">Amount (KES)</label>
+            <input id="module-input-amount" type="number" min="1" step="1" required>
+          </div>
+          <div class="module-field" id="module-secondary-wrap" hidden>
+            <label for="module-input-secondary" id="module-secondary-label">Secondary Amount (KES)</label>
+            <input id="module-input-secondary" type="number" min="0" step="1" value="0">
+          </div>
+          <button type="submit" class="module-submit-btn">Add Entry</button>
+        </form>
+
+        <div class="module-toolbar">
+          <span class="card-meta">Module records</span>
+          <label>
+            <span class="visually-hidden">Filter by status</span>
+            <select id="module-status-filter"></select>
+          </label>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Finance module records table">
+          <table class="table">
+            <thead>
+              <tr id="module-table-head"></tr>
+            </thead>
+            <tbody id="module-table-body"></tbody>
+          </table>
+        </div>
       </section>
 
       <!-- ============ MAIN CONTENT ============ -->
@@ -206,7 +352,6 @@
           <section class="section" aria-labelledby="overview-title">
             <div class="section-head">
               <h2 class="section-title" id="overview-title">Financial overview</h2>
-              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
             </div>
 
             <div class="stat-grid">
@@ -568,5 +713,6 @@
       </div>
     </div>
   </div>
+  <script th:src="@{/js/finance-dashboard.js}" src="/js/finance-dashboard.js"></script>
 </body>
 </html>

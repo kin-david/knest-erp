@@ -9,6 +9,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     initShowHidePassword();
     initUrlDeptPrefill();
+    initForgotPasswordToggle();
   });
 
   /* ---------- 1. Show / Hide Password Toggle ---------- */
@@ -58,6 +59,21 @@
     } else {
       deptInput.focus();
     }
+  }
+
+  /* ---------- 3. Forgot Password Advisory Toggle ---------- */
+  function initForgotPasswordToggle() {
+    var btn = document.getElementById("btn-forgot-password");
+    var panel = document.getElementById("forgot-password-panel");
+    if (!btn || !panel) {
+      return;
+    }
+
+    btn.addEventListener("click", function () {
+      var willShow = panel.hidden;
+      panel.hidden = !willShow;
+      btn.setAttribute("aria-expanded", String(willShow));
+    });
   }
 
 })();

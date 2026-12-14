@@ -3,27 +3,27 @@
    ============================================================================= */
 
 :root {
-  --green-dark: #064B2A;
-  --green: #198A42;
-  --green-light: #DDEFC8;
-  --green-pale: #EDF6E1;
-  --cream: #FAF5E8;
-  --cream-cell: #FFFCF4;
+  --green-dark: #181A1B;
+  --green: #B88943;
+  --green-light: #EFE6D5;
+  --green-pale: #F7F2E8;
+  --cream: #F4F2EE;
+  --cream-cell: #FAF8F4;
   --white: #FFFFFF;
-  --text: #10251A;
-  --text-muted: #5E6B61;
-  --text-faint: #A4ADA3;
-  --line: #E6DFC9;
-  --red: #B9302B;
-  --amber: #B7791F;
+  --text: #181A1B;
+  --text-muted: #5F6266;
+  --text-faint: #989B9E;
+  --line: #E2DDD4;
+  --red: #A83834;
+  --amber: #A47123;
 
   --radius-lg: 20px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 1px 2px rgba(6, 75, 42, 0.06), 0 8px 24px rgba(6, 75, 42, 0.08);
-  --shadow-lift: 0 2px 4px rgba(6, 75, 42, 0.08), 0 14px 32px rgba(6, 75, 42, 0.14);
+  --shadow-soft: 0 1px 2px rgba(24, 26, 27, 0.05), 0 8px 24px rgba(24, 26, 27, 0.06);
+  --shadow-lift: 0 2px 4px rgba(24, 26, 27, 0.08), 0 14px 32px rgba(24, 26, 27, 0.12);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
 }
@@ -284,7 +284,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 75, 42, 0.4);
+  background: rgba(24, 26, 27, 0.55);
   backdrop-filter: blur(4px);
   z-index: 100;
   display: flex;

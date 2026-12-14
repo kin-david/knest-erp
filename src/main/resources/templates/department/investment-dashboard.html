@@ -45,8 +45,8 @@
          TOP BAR: logo, pill navigation, notifications, profile
          ========================================================== -->
     <header class="topbar">
-      <a class="logo" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
-        <span class="logo-mark" aria-hidden="true">K</span>
+  <a class="logo" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
+        <img class="brand-logo-img" th:src="@{/images/boxofart-logo.png}" src="/images/boxofart-logo.png" alt="BA. BOX OF ART">
       </a>
 
       <nav class="pills" aria-label="Investment navigation">
@@ -74,6 +74,10 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 17V11a6 6 0 1 1 12 0v6l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
           <span class="bell-dot" aria-hidden="true"></span>
         </button>
+        <a class="logout-btn" th:href="@{/}" href="/" aria-label="Back to landing page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          <span>Back to site</span>
+        </a>
         <form class="logout-form" th:action="@{/auth/logout}" action="/auth/logout" method="post">
           <button type="submit" class="logout-btn" aria-label="Sign out">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -391,5 +395,6 @@
     </main>
   </div>
 
+  <script th:src="@{/js/department-dashboard.js}" src="/js/department-dashboard.js"></script>
 </body>
 </html>

@@ -36,6 +36,7 @@ public class SecurityConfig {
                     "/js/**",
                     "/css/**",
                     "/images/**",
+                    "/assets/**",
                     "/favicon.ico"
                 ).permitAll()
 
@@ -81,7 +82,7 @@ public class SecurityConfig {
             // Logout configuration
             .logout(logout -> logout
                 .logoutUrl("/auth/logout")
-                .logoutSuccessUrl("/auth/login?logout")
+                .logoutSuccessUrl("/?logout")
                 .invalidateHttpSession(true)
                 .clearAuthentication(true)
                 .deleteCookies("JSESSIONID")

@@ -7,6 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
+const SPRING_BOOT_PORT = 8080;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=UTF-8',
@@ -20,12 +21,27 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
-const server = http.createServer((req, res) => {
-  let urlPath = req.url.split('?')[0];
-  if (urlPath === '/' || urlPath === '') {
-    urlPath = '/landing-page.html';
+function dashboardPreviewPath(urlPath) {
+  // Map application dashboard URLs to their templates in static preview mode.
+  const dashboardPages = {
+    'ict-department': 'ict-dashboard.html',
+    'finance-department': 'finance-dashboard.html',
+    'research-and-strategy-department': 'research-dashboard.html',
+    'supply-chain-department': 'supply-chain-dashboard.html',
+    'human-resource-department': 'hr-dashboard.html',
+    'marketing-department': 'marketing-dashboard.html',
+    'corporation-secretary-and-legal-department': 'legal-dashboard.html',
+    'fund-management-department': 'investment-dashboard.html'
+  };
+  const dashboardMatch = urlPath.match(/^\/departments\/([^/]+)\/dashboard\/?$/);
+  if (dashboardMatch && dashboardPages[dashboardMatch[1]]) {
+    return '/department/' + dashboardPages[dashboardMatch[1]];
   }
+  return urlPath;
+}
 
+function serveStatic(req, res, requestedPath) {
+  const urlPath = dashboardPreviewPath(requestedPath);
   // Handle route aliases for previewing without Spring Boot
   let filePath = path.join(__dirname, urlPath);
 
@@ -61,6 +77,44 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': contentType });
     res.end(data);
   });
+}
+
+function backendUnavailable(res) {
+  if (res.headersSent) { return; }
+  res.writeHead(503, { 'Content-Type': 'text/html; charset=UTF-8' });
+  res.end('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERP login unavailable</title><body style="font:16px system-ui;max-width:640px;margin:12vh auto;padding:24px;color:#1d2b22"><h1>ERP login service is unavailable</h1><p>The static preview server cannot authenticate department accounts by itself. Start the Spring Boot application on port 8080, then return to this page and try again.</p><p><a href="http://localhost:8080/">Open the ERP application</a></p></body></html>');
+}
+
+const server = http.createServer((req, res) => {
+  const requestedPath = (req.url || '/').split('?')[0];
+  const urlPath = requestedPath === '/' ? '/landing-page.html' : requestedPath;
+
+  // Authentication and protected dashboard routes belong to Spring Security.
+  // Proxy them so the static preview can use the real login/session flow.
+  if (/^\/(auth|developer|departments)(\/|$)/.test(urlPath)) {
+    const proxy = http.request({
+      hostname: '127.0.0.1',
+      port: SPRING_BOOT_PORT,
+      path: req.url,
+      method: req.method,
+      headers: { ...req.headers, host: `localhost:${SPRING_BOOT_PORT}` }
+    }, backendRes => {
+      res.writeHead(backendRes.statusCode || 502, backendRes.headers);
+      backendRes.pipe(res);
+    });
+
+    proxy.on('error', () => {
+      if (req.method === 'GET' && /^\/departments\/[^/]+\/dashboard\/?$/.test(urlPath)) {
+        serveStatic(req, res, urlPath);
+      } else {
+        backendUnavailable(res);
+      }
+    });
+    req.pipe(proxy);
+    return;
+  }
+
+  serveStatic(req, res, urlPath);
 });
 
 server.listen(PORT, '127.0.0.1', () => {

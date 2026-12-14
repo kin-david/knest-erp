@@ -17,7 +17,7 @@
   <!-- Developer Topbar -->
   <header class="dev-topbar">
     <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="dev-brand">
-      <div class="brand-symbol">K</div>
+      <div class="brand-symbol">BA<span style="color:var(--green);">.</span></div>
       <div>
         <strong style="display:block; font-size:1.05rem; line-height:1.2;">BOX OF ART ERP</strong>
         <span style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.04em;">DEVELOPER CONSOLE</span>
@@ -25,6 +25,7 @@
     </a>
 
     <nav class="dev-nav">
+      <a th:href="@{/}" href="/" class="nav-link">Landing Page</a>
       <a th:href="@{/developer/dashboard}" href="/developer/dashboard" class="nav-link active">Departments</a>
       <a th:href="@{/developer/audit-logs}" href="/developer/audit-logs" class="nav-link">Security Audit Logs</a>
       

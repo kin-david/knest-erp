@@ -7,26 +7,26 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --green-dark: #064B2A;
-  --green: #198A42;
-  --green-light: #DDEFC8;
-  --green-pale: #EDF6E1;
-  --cream: #FAF5E8;
-  --cream-deep: #F3EAD2;
+  --green-dark: #181A1B;
+  --green: #B88943;
+  --green-light: #EFE6D5;
+  --green-pale: #F7F2E8;
+  --cream: #F4F2EE;
+  --cream-deep: #E5DED0;
 
-  --page: #F1F3F2;
+  --page: #F4F2EE;
   --white: #FFFFFF;
-  --text: #10251A;
-  --text-muted: #667268;
-  --text-faint: #98A39A;
-  --line: #E7EAE8;
+  --text: #181A1B;
+  --text-muted: #626466;
+  --text-faint: #989B9E;
+  --line: #E2DDD4;
 
-  --amber: #D98A12;
-  --amber-pale: #FFF1D6;
-  --red: #C23B33;
-  --red-pale: #FCE7E5;
-  --blue: #2F7DB8;
-  --blue-pale: #E1EFF9;
+  --amber: #C48A2B;
+  --amber-pale: #FAF0DF;
+  --red: #A83834;
+  --red-pale: #FAE9E8;
+  --blue: #2B5E8C;
+  --blue-pale: #E8F0F8;
 
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -61,7 +61,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
 
 :focus-visible {
-  outline: 3px solid rgba(25, 138, 66, 0.4);
+  outline: 3px solid rgba(184, 137, 67, 0.42);
   outline-offset: 2px;
 }
 
@@ -482,8 +482,8 @@ button, input, select { font: inherit; color: inherit; }
 /* ---------- BOX OF ART finance dashboard presentation ---------- */
 body {
   background:
-    radial-gradient(ellipse at 12% 0, rgba(25, 138, 66, 0.045), transparent 34rem),
-    #F7F8F6;
+    radial-gradient(ellipse at 12% 0, rgba(184, 137, 67, 0.05), transparent 34rem),
+    #F4F2EE;
 }
 
 .app {
@@ -511,9 +511,21 @@ body {
 .brand-mark {
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #0d7544, var(--green-dark));
-  color: var(--white);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2A2D30, var(--green-dark));
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.brand-mark-dot {
+  color: var(--green);
+}
+
+.brand-logo-img {
+  height: 34px;
+  width: auto;
+  display: block;
+  border-radius: 6px;
 }
 
 .brand-name {
@@ -534,7 +546,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: linear-gradient(105deg, #075b36, #064B2A);
+  background: linear-gradient(105deg, #232628, #181A1B);
 }
 
 .nav-list {
@@ -560,7 +572,7 @@ body {
 
 .nav-link.is-active,
 .nav-link[aria-current="page"] {
-  background: #15945D;
+  background: var(--green);
   color: var(--white);
 }
 
@@ -815,21 +827,21 @@ body {
   min-width: 0;
   min-height: 76px;
   padding: 10px 14px;
-  border: 1px solid #DCE7DE;
+  border: 1px solid #E2DDD4;
   border-radius: 15px;
-  background: linear-gradient(120deg, #FFFFFF, #F2F8F2);
-  box-shadow: 0 2px 10px rgba(16, 37, 26, 0.035);
+  background: linear-gradient(120deg, #FFFFFF, #FAF8F4);
+  box-shadow: 0 2px 10px rgba(24, 26, 27, 0.035);
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
 
 .module-card:hover {
-  border-color: #9FC9A8;
-  box-shadow: 0 5px 16px rgba(16, 75, 42, 0.1);
+  border-color: var(--green);
+  box-shadow: 0 5px 16px rgba(24, 26, 27, 0.09);
   transform: translateY(-1px);
 }
 
 .module-card:focus-visible {
-  outline: 3px solid rgba(25, 138, 66, 0.4);
+  outline: 3px solid rgba(184, 137, 67, 0.42);
   outline-offset: 3px;
 }
 
@@ -840,8 +852,8 @@ body {
   height: 52px;
   flex: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, #08764A, #064B2A);
-  color: var(--white);
+  background: linear-gradient(145deg, #2A2D30, #181A1B);
+  color: #EFE6D5;
 }
 
 .module-icon .icon {
