@@ -1,5 +1,5 @@
 // =============================================================================
-// KNEST ERP: Local Development Preview Server
+// BOX OF ART ERP: Local Development Preview Server
 // =============================================================================
 
 const http = require('http');
@@ -65,7 +65,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`\n=======================================================`);
-  console.log(`  KNEST ERP Preview Server Running`);
+  console.log(`  BOX OF ART ERP Preview Server Running`);
   console.log(`  URL: http://localhost:${PORT}/`);
   console.log(`=======================================================\n`);
 });

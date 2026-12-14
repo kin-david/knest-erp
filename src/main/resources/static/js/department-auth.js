@@ -1,5 +1,5 @@
 /* =============================================================================
-   KNEST ERP: Department Login & OTP Verification Client Logic
+   BOX OF ART ERP: Department Login & OTP Verification Client Logic
    Clean vanilla JS with zero third-party dependencies.
    ============================================================================= */
 

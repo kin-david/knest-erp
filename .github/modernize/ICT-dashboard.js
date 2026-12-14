@@ -1,5 +1,5 @@
 /* ==========================================================
-   KNEST ERP: ICT department page (plain JavaScript, no libraries)
+   BOX OF ART ERP: ICT department page (plain JavaScript, no libraries)
 
    Everything on this page is SAMPLE data so the design can be
    built before the Spring Boot backend exists. To connect real

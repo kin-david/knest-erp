@@ -1,5 +1,5 @@
 -- =============================================================================
--- KNEST ERP: Department Login & Security System Database Schema
+-- BOX OF ART ERP: Department Login & Security System Database Schema
 -- Compatible with MySQL 8.0+ and H2 MySQL Mode
 -- =============================================================================
 

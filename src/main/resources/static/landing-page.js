@@ -1,5 +1,5 @@
 /* ==========================================================
-   KNEST ERP: Landing dashboard logic (vanilla JavaScript)
+   BOX OF ART ERP: Landing dashboard logic (vanilla JavaScript)
 
    Sections:
      1. Helpers and toast

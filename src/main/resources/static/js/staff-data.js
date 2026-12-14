@@ -1,4 +1,4 @@
-/* KNEST ERP: placeholder staff data for search suggestions.
+/* BOX OF ART ERP: placeholder staff data for search suggestions.
    Sample names only — replace with Spring Boot data later.
    Slugs must match data-department in landing-page.html. */
 window.KNEST_DEPARTMENTS = {

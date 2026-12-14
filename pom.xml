@@ -15,8 +15,8 @@
     <groupId>ke.knest</groupId>
     <artifactId>knest-erp</artifactId>
     <version>1.0.0</version>
-    <name>knest-erp</name>
-    <description>KNEST ERP - Secure Department Authentication and Management System</description>
+    <name>BOX OF ART ERP</name>
+    <description>BOX OF ART ERP - Secure Department Authentication and Management System</description>
 
     <properties>
         <java.version>25</java.version>

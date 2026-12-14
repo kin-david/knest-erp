@@ -17,7 +17,7 @@ public class EmailNotificationService {
     @Value("${knest.email.from-address:security@knest.ac.ke}")
     private String fromAddress;
 
-    @Value("${knest.email.sender-name:KNEST ERP Security}")
+    @Value("${knest.email.sender-name:BOX OF ART ERP Security}")
     private String senderName;
 
     public EmailNotificationService(JavaMailSender mailSender) {
@@ -28,7 +28,7 @@ public class EmailNotificationService {
      * Sends the 6-digit OTP code to the Head of Department's registered email address.
      */
     public boolean sendOtpEmail(String recipientEmail, String hodName, String departmentName, String otpCode, int expirationMinutes) {
-        String subject = "KNEST ERP: Verification Code for " + departmentName + " Department";
+        String subject = "BOX OF ART ERP: Verification Code for " + departmentName + " Department";
         String body = "Dear " + hodName + ",\n\n"
                 + "A departmental login has been requested for the " + departmentName + " Department.\n\n"
                 + "Your 6-Digit Weekly Verification OTP is:\n\n"
@@ -38,7 +38,7 @@ public class EmailNotificationService {
                 + " • It can only be used once.\n"
                 + " • Only share this OTP with authorized staff in your department.\n"
                 + " • If you did not initiate or authorize this login, contact IT Security immediately.\n\n"
-                + "KNEST ERP Enterprise Security\n"
+                + "BOX OF ART ERP Enterprise Security\n"
                 + "Republic of Kenya";
 
         return dispatchEmail(recipientEmail, subject, body, "OTP [Code: " + otpCode + "]");
@@ -57,7 +57,7 @@ public class EmailNotificationService {
                 + " • Status: Active\n\n"
                 + "The updated credentials have been provisioned through the secure developer administration portal.\n"
                 + "Please coordinate with authorized department personnel to ensure secure continuity.\n\n"
-                + "KNEST ERP Enterprise Security\n"
+                + "BOX OF ART ERP Enterprise Security\n"
                 + "Republic of Kenya";
 
         return dispatchEmail(recipientEmail, subject, body, "Password Reset Alert");
@@ -80,7 +80,7 @@ public class EmailNotificationService {
                     recipientEmail, e.getMessage());
 
             System.out.println("\n" + "=".repeat(75));
-            System.out.println("  [KNEST ERP EMAIL NOTIFICATION - CONSOLE FALLBACK]");
+            System.out.println("  [BOX OF ART ERP EMAIL NOTIFICATION - CONSOLE FALLBACK]");
             System.out.println("  To:      " + recipientEmail);
             System.out.println("  Subject: " + subject);
             System.out.println("  Context: " + contextLabel);

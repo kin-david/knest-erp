@@ -55,7 +55,7 @@ spring:
           starttls:
             enable: true
 
-# KNEST ERP custom security configuration
+# BOX OF ART ERP custom security configuration
 knest:
   security:
     otp:
@@ -65,6 +65,6 @@ knest:
       max-resend-attempts: 3
       max-failed-attempts: 5
     email:
-      sender-name: "KNEST ERP Security"
+      sender-name: "BOX OF ART ERP Security"
       from-address: "security@knest.ac.ke"
 

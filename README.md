@@ -1,6 +1,6 @@
-# KNEST ERP - Department Login & Security System
+# BOX OF ART ERP - Department Login & Security System
 
-A secure, enterprise-grade departmental authentication system integrated into the KNEST ERP application, built with **Java Spring Boot 3**, **Spring Security 6**, **MySQL**, **Thymeleaf**, **HTML5**, **CSS3**, and **Vanilla JavaScript**.
+A secure, enterprise-grade departmental authentication system integrated into the BOX OF ART ERP application, built with **Java Spring Boot 3**, **Spring Security 6**, **MySQL**, **Thymeleaf**, **HTML5**, **CSS3**, and **Vanilla JavaScript**.
 
 ---
 
@@ -9,7 +9,7 @@ A secure, enterprise-grade departmental authentication system integrated into th
 1. **Departmental Login Credentials**
    - Department name acts as the login username (e.g. `Finance`, `ICT & Computing Services`, `Human Resources`).
    - Unique departmental passwords managed and provisioned exclusively by authorized developers.
-   - Modern glassmorphic login card with overhead lamp illumination matching the design reference, integrated seamlessly with KNEST ERP's emerald-and-cream design tokens (`#064B2A`, `#198A42`, `#FAF5E8`, `#DDEFC8`).
+   - Modern glassmorphic login card with overhead lamp illumination matching the design reference, integrated seamlessly with BOX OF ART ERP's emerald-and-cream design tokens (`#064B2A`, `#198A42`, `#FAF5E8`, `#DDEFC8`).
    - Supports prefill via URL query parameters (e.g., `?dept=Finance`).
    - Password field equipped with a Show/Hide toggle.
 
