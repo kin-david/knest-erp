@@ -46,20 +46,23 @@ A secure, enterprise-grade departmental authentication system integrated into th
 ### 1. Authorized Developer Portal
 - **URL**: `http://localhost:8080/developer/login`
 - **Username**: `knest.developer`
-- **Password**: `DevKNEST#2026!`
+- On a new database, set the `KNEST_DEVELOPER_INITIAL_PASSWORD` environment variable before the first startup. Choose a unique, strong password and store it securely. This variable is only used when the developer account is first created.
 
 ### 2. Departmental Accounts
-| Department Name | Code | Head of Department | Registered HOD Email | Initial Password |
-| :--- | :---: | :--- | :--- | :--- |
-| **Finance** | `FIN` | Dr. Peter Kamau | `hod.finance@knest.ac.ke` | `Finance#KNEST2026` |
-| **ICT & Computing Services** | `ICT` | Eng. Jane Mwende | `hod.ict@knest.ac.ke` | `ICT#KNEST2026` |
-| **Procurement & Supply Chain** | `PROC` | Mr. David Kimani | `hod.procurement@knest.ac.ke` | `Procurement#KNEST2026` |
-| **Human Resources** | `HR` | Dr. Sarah Wanjiku | `hod.hr@knest.ac.ke` | `HR#KNEST2026` |
-| **Research and Strategy Department** | `RSD` | Dr. Samuel Otieno | `hod.research@knest.ac.ke` | `Research#KNEST2026` |
-| **Fund Management Department** | `FMD` | Dr. Alice Njoroge | `hod.fundmanagement@knest.ac.ke` | `FundMgmt#KNEST2026` |
-| **Marketing Department** | `MKT` | Ms. Caroline Achieng | `hod.marketing@knest.ac.ke` | `Marketing#KNEST2026` |
+| Department Name | Code | Head of Department | Registered HOD Email |
+| :--- | :---: | :--- | :--- |
+| **ICT Department** | `ICT` | Eng. Jane Mwende | `hod.ict@knest.ac.ke` |
+| **Finance Department** | `FIN` | Dr. Peter Kamau | `hod.finance@knest.ac.ke` |
+| **Research and Strategy Department** | `RSD` | Dr. Samuel Otieno | `hod.research@knest.ac.ke` |
+| **Supply Chain Department** | `SCD` | Mr. David Kimani | `hod.supplychain@knest.ac.ke` |
+| **Human Resource Department** | `HRD` | Dr. Sarah Wanjiku | `hod.hr@knest.ac.ke` |
+| **Marketing Department** | `MKT` | Ms. Caroline Achieng | `hod.marketing@knest.ac.ke` |
+| **Corporation Secretary and Legal Department** | `CSL` | Mr. Joseph Mutua | `hod.legal@knest.ac.ke` |
+| **Fund Management Department** | `FMD` | Dr. Alice Njoroge | `hod.fundmanagement@knest.ac.ke` |
 
-> **Dashboard mapping:** `Finance Department` (FIN) opens the finance dashboard, and `Fund Management Department` (FMD) opens the investment dashboard.
+Department passwords are not seeded. An authorized developer must set them through the Developer Portal before department users can log in. Startup does not change existing department passwords or lockout state. For installations upgrading from an earlier version, rotate any previously distributed initial passwords through the Developer Portal.
+
+> **Dashboard mapping:** every department opens its own dashboard after login. Finance uses the finance dashboard; Fund Management uses the investment dashboard; ICT, Human Resource, Research and Strategy, Supply Chain, Marketing and Legal each have dedicated department dashboards. Unknown departments fall back to the generic dashboard.
 
 ---
 
@@ -88,17 +91,19 @@ Access the H2 database console at: `http://localhost:8080/h2-console` (JDBC URL:
 
 1. **Direct Landing Page**:
    - Navigate to `http://localhost:8080/`. Click the **Dept Login** button in the top navigation or select any department card.
-2. **First-Time Weekly OTP Flow**:
-   - Go to `http://localhost:8080/auth/login`. Enter department name `Finance` and password `Finance#KNEST2026`.
+2. **Set a Department Password**:
+   - Sign in to the Developer Portal and set an initial password for the department through the Developer Dashboard.
+3. **First-Time Weekly OTP Flow**:
+   - Go to `http://localhost:8080/auth/login`. Enter the department name and password set by the authorized developer.
    - The backend detects that OTP verification is required (> 7 days).
    - A 6-digit OTP is generated and dispatched to `hod.finance@knest.ac.ke`.
    - (If SMTP is not configured, check the application console where the email notification banner is clearly printed).
    - Enter the 6 digits on the OTP screen. Access is granted to the Finance Dashboard.
-3. **Subsequent Logins within 7 Days**:
-   - Log out, then log in again with `Finance` and `Finance#KNEST2026`.
+4. **Subsequent Logins within 7 Days**:
+   - Log out, then log in again with the department name and password.
    - Because `last_otp_verified_at` was set today (< 7 days ago), the system grants direct dashboard access without requesting OTP!
-4. **Developer Password Reset**:
-   - Go to `http://localhost:8080/developer/login`. Sign in as `knest.developer` / `DevKNEST#2026!`.
+5. **Developer Password Reset**:
+   - Go to `http://localhost:8080/developer/login` and sign in with the configured developer account.
    - Open the Developer Dashboard. Click **Reset Password** on any department.
    - Enter a new password (min 8 chars) and submit.
    - Confirm that the department's password is reset, the HOD receives an email alert, and the action is logged in `/developer/audit-logs`.
