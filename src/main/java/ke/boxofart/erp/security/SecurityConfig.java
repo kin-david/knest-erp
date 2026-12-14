@@ -1,5 +1,8 @@
 package ke.boxofart.erp.security;
 
+import jakarta.servlet.http.HttpServletRequest;
+import ke.boxofart.erp.repository.DepartmentRepository;
+import ke.boxofart.erp.util.DepartmentSlugResolver;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -19,7 +22,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                   DepartmentRepository departmentRepository) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
                 // Static resources & ERP Landing Page
@@ -39,6 +43,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     "/auth/login",
                     "/auth/csrf",
+                    "/auth/session",
                     "/auth/logout",
                     "/developer/login",
                     "/developer/logout",
@@ -65,6 +70,14 @@ public class SecurityConfig {
                 .maximumSessions(2)
             )
 
+            // Redirect unauthenticated/unauthorized portal requests to the appropriate login page
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint((request, response, authException) ->
+                    response.sendRedirect(buildRedirectTarget(request, departmentRepository)))
+                .accessDeniedHandler((request, response, accessDeniedException) ->
+                    response.sendRedirect(buildRedirectTarget(request, departmentRepository)))
+            )
+
             // Logout configuration
             .logout(logout -> logout
                 .logoutUrl("/auth/logout")
@@ -85,5 +98,19 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+    private static String buildRedirectTarget(HttpServletRequest request,
+                                              DepartmentRepository departmentRepository) {
+        String contextPath = request.getContextPath() != null ? request.getContextPath() : "";
+        String uri = request.getRequestURI();
+        String path = (!contextPath.isEmpty() && uri.startsWith(contextPath))
+                ? uri.substring(contextPath.length())
+                : uri;
+
+        if (path.startsWith("/developer")) {
+            return contextPath + "/developer/login";
+        }
+        return contextPath + DepartmentSlugResolver.buildLoginRedirectUrl(path, departmentRepository);
     }
 }

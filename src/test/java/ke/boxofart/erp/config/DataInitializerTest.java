@@ -1,10 +1,14 @@
 package ke.boxofart.erp.config;
 
+import ke.boxofart.erp.entity.AuthAuditLog;
 import ke.boxofart.erp.entity.Department;
+import ke.boxofart.erp.entity.Developer;
 import ke.boxofart.erp.repository.AuthAuditLogRepository;
 import ke.boxofart.erp.repository.DepartmentRepository;
 import ke.boxofart.erp.repository.DeveloperRepository;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentMatcher;
+import org.springframework.lang.NonNull;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.Optional;
@@ -30,7 +34,7 @@ class DataInitializerTest {
                 "");
 
         assertThrows(IllegalStateException.class, initializer::run);
-        verify(developers, never()).save(any());
+        verify(developers, never()).save(nonNullMatcher(any(Developer.class)));
         verifyNoInteractions(passwordEncoder);
     }
 
@@ -48,7 +52,7 @@ class DataInitializerTest {
                 "short");
 
         assertThrows(IllegalStateException.class, initializer::run);
-        verify(developers, never()).save(any());
+        verify(developers, never()).save(nonNullMatcher(any(Developer.class)));
         verifyNoInteractions(passwordEncoder);
     }
 
@@ -72,7 +76,8 @@ class DataInitializerTest {
         initializer.run();
 
         verify(passwordEncoder).encode("local-only-strong-secret");
-        verify(developers).save(argThat(developer -> "encoded-secret".equals(developer.getPasswordHash())));
+        verify(developers).save(nonNullMatcher(argThat(
+                (ArgumentMatcher<Developer>) developer -> "encoded-secret".equals(developer.getPasswordHash()))));
     }
 
     @Test
@@ -94,7 +99,7 @@ class DataInitializerTest {
 
         initializer.run();
 
-        verify(departments, never()).save(any());
+        verify(departments, never()).save(nonNullMatcher(any(Department.class)));
         verifyNoInteractions(auditLogs, passwordEncoder);
     }
 
@@ -116,8 +121,14 @@ class DataInitializerTest {
 
         initializer.run();
 
-        verify(departments, times(8)).save(any(Department.class));
-        verify(auditLogs, times(8)).save(any());
+        verify(departments, times(8)).save(nonNullMatcher(any(Department.class)));
+        verify(auditLogs, times(8)).save(nonNullMatcher(any(AuthAuditLog.class)));
         verifyNoInteractions(passwordEncoder);
+    }
+
+    @NonNull
+    @SuppressWarnings("null")
+    private static <T> T nonNullMatcher(T matcherResult) {
+        return matcherResult;
     }
 }

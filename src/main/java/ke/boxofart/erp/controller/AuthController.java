@@ -1,10 +1,12 @@
 package ke.boxofart.erp.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import ke.boxofart.erp.dto.DepartmentLoginRequest;
 import ke.boxofart.erp.service.DepartmentAuthService;
 import ke.boxofart.erp.service.DepartmentAuthService.LoginResult;
+import ke.boxofart.erp.util.DepartmentSlugResolver;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,7 +37,8 @@ public class AuthController {
                                 Model model) {
         DepartmentLoginRequest request = new DepartmentLoginRequest();
         if (dept != null && !dept.trim().isEmpty()) {
-            request.setDepartmentName(dept.trim());
+            String resolvedName = departmentAuthService.resolveDepartmentName(dept).orElse(dept.trim());
+            request.setDepartmentName(resolvedName);
         }
         model.addAttribute("loginRequest", request);
 
@@ -69,6 +72,25 @@ public class AuthController {
     }
 
     /**
+     * Exposes the active department session (if any) so the static landing page
+     * can route authenticated users directly to their department dashboard.
+     */
+    @GetMapping("/session")
+    @ResponseBody
+    public Map<String, Object> sessionStatus(HttpSession session) {
+        Long deptId = (Long) session.getAttribute(DepartmentAuthService.SESSION_AUTHENTICATED_DEPT_ID);
+        String deptName = (String) session.getAttribute(DepartmentAuthService.SESSION_AUTHENTICATED_DEPT_NAME);
+        if (deptId == null || deptName == null || deptName.isBlank()) {
+            return Map.of("authenticated", false);
+        }
+        return Map.of(
+                "authenticated", true,
+                "departmentName", deptName,
+                "dashboardUrl", DepartmentSlugResolver.dashboardPath(deptName)
+        );
+    }
+
+    /**
      * Processes Department Login submission.
      */
     @PostMapping("/login")
@@ -90,7 +112,7 @@ public class AuthController {
         switch (result.getType()) {
             case SUCCESS_DIRECT:
                 redirectAttributes.addFlashAttribute("successMessage", "Welcome to " + result.getDepartment().getName() + " Dashboard.");
-                return "redirect:/departments/" + encodeDeptName(result.getDepartment().getName()) + "/dashboard";
+                return "redirect:" + DepartmentSlugResolver.dashboardPath(result.getDepartment().getName());
 
             case ACCOUNT_LOCKED:
             case DEPARTMENT_NOT_FOUND:
@@ -100,10 +122,6 @@ public class AuthController {
                 model.addAttribute("errorMessage", result.getMessage());
                 return "auth/login";
         }
-    }
-
-    private String encodeDeptName(String name) {
-        return name.toLowerCase().replaceAll("[^a-z0-9]+", "-");
     }
 }
 

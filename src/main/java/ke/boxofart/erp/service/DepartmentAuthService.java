@@ -6,6 +6,7 @@ import ke.boxofart.erp.entity.Department;
 import ke.boxofart.erp.entity.DepartmentCredential;
 import ke.boxofart.erp.repository.DepartmentCredentialRepository;
 import ke.boxofart.erp.repository.DepartmentRepository;
+import ke.boxofart.erp.util.DepartmentSlugResolver;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -152,7 +154,7 @@ public class DepartmentAuthService {
             return PasswordChangeResult.DEPARTMENT_NOT_FOUND;
         }
 
-        Optional<Department> departmentOpt = departmentRepository.findById(departmentId);
+        Optional<Department> departmentOpt = departmentRepository.findById(Objects.requireNonNull(departmentId));
         if (departmentOpt.isEmpty()) {
             return PasswordChangeResult.DEPARTMENT_NOT_FOUND;
         }
@@ -242,6 +244,13 @@ public class DepartmentAuthService {
         context.setAuthentication(auth);
         SecurityContextHolder.setContext(context);
         session.setAttribute("SPRING_SECURITY_CONTEXT", context);
+    }
+
+    /**
+     * Resolves an incoming department name, URL slug, or alias to the stored department name.
+     */
+    public Optional<String> resolveDepartmentName(String nameOrSlug) {
+        return DepartmentSlugResolver.resolveDepartmentName(nameOrSlug, departmentRepository);
     }
 }
 

@@ -256,7 +256,8 @@
 
   function departmentItems() {
     return Array.prototype.map.call(document.querySelectorAll("[data-department]"), function (a) {
-      return { name: a.querySelector(".dept-name").textContent, href: a.getAttribute("href") };
+      var name = a.querySelector(".dept-name").textContent.trim();
+      return { name: name, deptName: name, href: a.getAttribute("href") };
     });
   }
 
@@ -265,9 +266,12 @@
     var all = window.BOX_OF_ART_DEPARTMENTS || {};
     var out = [];
     Object.keys(all).forEach(function (slug) {
+      var deptName = all[slug].name;
+      var card = document.querySelector('[data-department="' + slug + '"]');
+      var href = card ? card.getAttribute("href") : "/auth/login?dept=" + encodeURIComponent(deptName);
       (all[slug].staff || []).forEach(function (p) {
-        out.push({ name: p.name, position: p.position, dept: all[slug].name,
-                   href: "department.html?dept=" + encodeURIComponent(slug) });
+        out.push({ name: p.name, position: p.position, dept: deptName,
+                   deptName: deptName, href: href, hasCard: !!card });
       });
     });
     return out;
@@ -306,6 +310,12 @@
       searchInput.value = "";
       selectDate(parseYmd(item.date), true);
       $("calendar").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    } else if ((item.kind === "department" || item.kind === "staff") && deptModal) {
+      if (isAuthenticatedForDepartment(item.deptName)) {
+        window.location.href = item.href;
+      } else {
+        openDeptLoginModal(item.deptName);
+      }
     } else {
       window.location.href = item.href;
     }
@@ -346,13 +356,13 @@
     var depts = departmentItems()
       .filter(function (d) { return matchesTokens(d.name, q); })
       .slice(0, 5)
-      .map(function (d) { return { kind: "department", label: d.name, href: d.href }; });
+      .map(function (d) { return { kind: "department", label: d.name, deptName: d.deptName, href: d.href }; });
 
     var staff = staffItems()
       .filter(function (p) { return matchesTokens(p.name + " " + p.position + " " + p.dept, q); })
       .slice(0, 4)
       .map(function (p) {
-        return { kind: "staff", label: p.name, sub: p.position + " · " + p.dept, href: p.href, sample: true };
+        return { kind: "staff", label: p.name, sub: p.position + " · " + p.dept, deptName: p.deptName, href: p.href, sample: true };
       });
 
     var acts = events
@@ -1250,6 +1260,39 @@
   var deptLoginForm = $("dept-login-modal-form");
   var modalCsrfInput = $("modal-csrf");
   var csrfTokenRequest = null;
+  var activeDepartmentSession = null;
+
+  function isAuthenticatedForDepartment(deptName) {
+    return !!(activeDepartmentSession &&
+      activeDepartmentSession.authenticated &&
+      activeDepartmentSession.departmentName &&
+      deptName &&
+      activeDepartmentSession.departmentName.trim().toLowerCase() === deptName.trim().toLowerCase());
+  }
+
+  function loadDepartmentSession() {
+    fetch("/auth/session", {
+      credentials: "same-origin",
+      headers: { "Accept": "application/json" }
+    })
+      .then(function (res) {
+        if (!res.ok) { return null; }
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.authenticated || !data.departmentName || !data.dashboardUrl) { return; }
+        activeDepartmentSession = data;
+        if (topbarLoginBtn) {
+          topbarLoginBtn.setAttribute("href", data.dashboardUrl);
+          topbarLoginBtn.setAttribute("title", "Open " + data.departmentName + " Dashboard");
+          var label = topbarLoginBtn.querySelector("span");
+          if (label) { label.textContent = "My Dashboard"; }
+        }
+      })
+      .catch(function () {
+        /* Static preview mode (serve.js) has no backend session endpoint. */
+      });
+  }
 
   /* Spring Security requires a CSRF token on the modal's POST to /auth/login. */
   function loadCsrfToken() {
@@ -1339,6 +1382,9 @@
 
   if (topbarLoginBtn) {
     topbarLoginBtn.addEventListener("click", function (e) {
+      if (activeDepartmentSession && activeDepartmentSession.authenticated && activeDepartmentSession.dashboardUrl) {
+        return;
+      }
       e.preventDefault();
       openDeptLoginModal("");
     });
@@ -1346,12 +1392,15 @@
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-department]"), function (card) {
     card.addEventListener("click", function (e) {
-      e.preventDefault();
       var deptName = "";
       var nameEl = card.querySelector(".dept-name");
       if (nameEl) {
         deptName = nameEl.textContent.trim();
       }
+      if (isAuthenticatedForDepartment(deptName)) {
+        return;
+      }
+      e.preventDefault();
       openDeptLoginModal(deptName);
     });
   });
@@ -1377,6 +1426,7 @@
   } else {
     renderUser();
   }
+  loadDepartmentSession();
   renderNotifications();
 
   events = sampleEvents();

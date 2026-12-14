@@ -30,7 +30,7 @@ public class DataInitializer implements CommandLineRunner {
                            DeveloperRepository developerRepository,
                            AuthAuditLogRepository auditLogRepository,
                            PasswordEncoder passwordEncoder,
-                           @Value("${boxofart.developer.initial-password:}") String initialDeveloperPassword) {
+                           @Value("${BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD:}") String initialDeveloperPassword) {
         this.departmentRepository = departmentRepository;
         this.developerRepository = developerRepository;
         this.auditLogRepository = auditLogRepository;

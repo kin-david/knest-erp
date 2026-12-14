@@ -8,6 +8,7 @@ import ke.boxofart.erp.entity.Department;
 import ke.boxofart.erp.repository.DepartmentRepository;
 import ke.boxofart.erp.service.DepartmentAuthService;
 import ke.boxofart.erp.service.DepartmentAuthService.PasswordChangeResult;
+import ke.boxofart.erp.util.DepartmentSlugResolver;
 import ke.boxofart.erp.util.EmailMasker;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -43,7 +44,7 @@ public class DepartmentDashboardController {
         if (deptName == null) {
             return "redirect:/auth/login";
         }
-        return "redirect:/departments/" + encodeSlug(deptName) + "/dashboard";
+        return "redirect:" + DepartmentSlugResolver.dashboardPath(deptName);
     }
 
     @GetMapping("/{deptSlug}/dashboard")
@@ -63,6 +64,11 @@ public class DepartmentDashboardController {
         }
 
         Department department = deptOpt.get();
+        String expectedSlug = DepartmentSlugResolver.toSlug(department.getName());
+        if (!expectedSlug.equals(deptSlug)) {
+            return "redirect:" + DepartmentSlugResolver.dashboardPath(department.getName());
+        }
+
         String signedInAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMM dd, yyyy 'at' hh:mm a"));
 
         model.addAttribute("department", department);
@@ -123,13 +129,13 @@ public class DepartmentDashboardController {
             return "redirect:/auth/login?error=AuthenticationRequired";
         }
 
-        Optional<Department> deptOpt = departmentRepository.findById(deptId);
+        Optional<Department> deptOpt = departmentRepository.findById(Objects.requireNonNull(deptId));
         if (deptOpt.isEmpty()) {
             return "redirect:/auth/login?error=InvalidSession";
         }
 
         Department department = deptOpt.get();
-        String dashboardUrl = "redirect:/departments/" + encodeSlug(department.getName()) + "/dashboard#password-change";
+        String dashboardUrl = "redirect:" + DepartmentSlugResolver.dashboardPath(department.getName()) + "#password-change";
         if (!"ICT".equalsIgnoreCase(department.getCode())) {
             redirectAttributes.addFlashAttribute(
                     "errorMessage",
@@ -166,10 +172,6 @@ public class DepartmentDashboardController {
         }
 
         return dashboardUrl;
-    }
-
-    private String encodeSlug(String name) {
-        return name.toLowerCase().replaceAll("[^a-z0-9]+", "-");
     }
 }
 

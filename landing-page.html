@@ -197,10 +197,9 @@
 
     <!-- ==========================================================
          DEPARTMENTS
-         Each card is a plain link so it works without JavaScript and
-         can later be rendered by a Spring Boot template loop. The
-         href values are placeholders for the department dashboards;
-         search reads the department names from these links.
+         Each card links to that department's dedicated dashboard URL
+         (redirecting to login if unauthenticated). Search reads the
+         department names and routes from these links.
          ========================================================== -->
     <section class="departments" aria-labelledby="dept-heading">
       <div class="section-title">
@@ -212,49 +211,49 @@
       <nav aria-label="Departments">
         <ul class="dept-list">
           <li>
-            <a class="dept-card" href="/auth/login?dept=ICT+Department" data-department="ict">
+            <a class="dept-card" href="/departments/ict-department/dashboard" data-department="ict">
               <span class="dept-name">ICT Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Finance+Department" data-department="finance">
+            <a class="dept-card" href="/departments/finance-department/dashboard" data-department="finance">
               <span class="dept-name">Finance Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Research+and+Strategy+Department" data-department="research-planning-business-development">
+            <a class="dept-card" href="/departments/research-and-strategy-department/dashboard" data-department="research-planning-business-development">
               <span class="dept-name">Research and Strategy Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Supply+Chain+Department" data-department="supply-chain">
+            <a class="dept-card" href="/departments/supply-chain-department/dashboard" data-department="supply-chain">
               <span class="dept-name">Supply Chain Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Human+Resource+Department" data-department="hr">
+            <a class="dept-card" href="/departments/human-resource-department/dashboard" data-department="hr">
               <span class="dept-name">Human Resource Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Marketing+Department" data-department="marketing">
+            <a class="dept-card" href="/departments/marketing-department/dashboard" data-department="marketing">
               <span class="dept-name">Marketing Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Corporation+Secretary+and+Legal+Department" data-department="legal-corporation-secretary">
+            <a class="dept-card" href="/departments/corporation-secretary-and-legal-department/dashboard" data-department="legal-corporation-secretary">
               <span class="dept-name">Corporation Secretary and Legal Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/auth/login?dept=Fund+Management+Department" data-department="fund-management">
+            <a class="dept-card" href="/departments/fund-management-department/dashboard" data-department="fund-management">
               <span class="dept-name">Fund Management Department</span>
               <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </a>
