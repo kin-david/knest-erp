@@ -75,7 +75,7 @@
             <tr th:each="r : ${resetLogs}">
               <td th:text="${#temporals.format(r.resetAt, 'yyyy-MM-dd HH:mm:ss')}">2026-11-09 11:30:00</td>
               <td><strong th:text="${r.department.name}" style="color:var(--green-dark);">Finance</strong></td>
-              <td><code th:text="${r.developerUsername}">knest.developer</code></td>
+              <td><code th:text="${r.developerUsername}">boxofart.developer</code></td>
               <td th:text="${r.ipAddress}">127.0.0.1</td>
               <td>
                 <span th:if="${r.emailNotificationSent}" class="badge badge-success">Dispatched</span>

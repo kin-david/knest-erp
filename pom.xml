@@ -12,8 +12,8 @@
         <relativePath/>
     </parent>
 
-    <groupId>ke.knest</groupId>
-    <artifactId>knest-erp</artifactId>
+    <groupId>ke.boxofart</groupId>
+    <artifactId>boxofart-erp</artifactId>
     <version>1.0.0</version>
     <name>BOX OF ART ERP</name>
     <description>BOX OF ART ERP - Secure Department Authentication and Management System</description>

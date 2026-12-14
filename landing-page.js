@@ -239,8 +239,8 @@
 
       if (typeof api.onProfileAction === "function") {
         api.onProfileAction(action);
-      } else if (action === "signout" && window.KNEST_AUTH && typeof window.KNEST_AUTH.signOut === "function") {
-        window.KNEST_AUTH.signOut();
+      } else if (action === "signout" && window.BOX_OF_ART_AUTH && typeof window.BOX_OF_ART_AUTH.signOut === "function") {
+        window.BOX_OF_ART_AUTH.signOut();
       } else {
         toast("This option is not connected yet.");
       }
@@ -262,7 +262,7 @@
 
   /* Staff come from js/staff-data.js: placeholder names only */
   function staffItems() {
-    var all = window.KNEST_DEPARTMENTS || {};
+    var all = window.BOX_OF_ART_DEPARTMENTS || {};
     var out = [];
     Object.keys(all).forEach(function (slug) {
       (all[slug].staff || []).forEach(function (p) {
@@ -447,7 +447,7 @@
                tags?: [string], reminder?: string,
                attendees?: [{ name }] }
      type is meeting | appointment | task | deadline | event.
-     The backend replaces this through window.KNEST_LANDING.setEvents(). */
+     The backend replaces this through window.BOX_OF_ART_LANDING.setEvents(). */
   var events = [];
   var eventsByDate = {};
 
@@ -1201,9 +1201,9 @@
 
   /* ---------- 6. Public hooks for the backend ----------
      Spring Boot (or any script) can call these once data is loaded:
-       KNEST_LANDING.setUser({ name, role, photoUrl })
-       KNEST_LANDING.setNotifications([{ id, text, time, read }])
-       KNEST_LANDING.setEvents([{ date: "YYYY-MM-DD", title, type,
+       BOX_OF_ART_LANDING.setUser({ name, role, photoUrl })
+       BOX_OF_ART_LANDING.setNotifications([{ id, text, time, read }])
+       BOX_OF_ART_LANDING.setEvents([{ date: "YYYY-MM-DD", title, type,
                                   start: "HH:MM", end: "HH:MM",
                                   tags, reminder, attendees: [{ name }] }])
      and may assign callbacks:
@@ -1238,7 +1238,7 @@
     openLogin: openDeptLoginModal,
     closeLogin: closeDeptLoginModal
   };
-  window.KNEST_LANDING = api;
+  window.BOX_OF_ART_LANDING = api;
 
   /* ---------- 7. Department Login Modal (Opens when department is pressed) ---------- */
 
@@ -1372,8 +1372,8 @@
 
   /* ---------- start ---------- */
 
-  if (window.KNEST_CURRENT_USER && typeof window.KNEST_CURRENT_USER === "object") {
-    setUser(window.KNEST_CURRENT_USER);
+  if (window.BOX_OF_ART_CURRENT_USER && typeof window.BOX_OF_ART_CURRENT_USER === "object") {
+    setUser(window.BOX_OF_ART_CURRENT_USER);
   } else {
     renderUser();
   }

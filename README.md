@@ -34,20 +34,20 @@ A secure, enterprise-grade departmental authentication system integrated into th
 
 ### 1. Authorized Developer Portal
 - **URL**: `http://localhost:8080/developer/login`
-- **Username**: `knest.developer`
-- On a new database, set the `KNEST_DEVELOPER_INITIAL_PASSWORD` environment variable before the first startup. Choose a unique, strong password and store it securely. This variable is only used when the developer account is first created.
+- **Username**: `boxofart.developer`
+- On a new database, set the `BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD` environment variable before the first startup. Choose a unique, strong password and store it securely. This variable is only used when the developer account is first created.
 
 ### 2. Departmental Accounts
 | Department Name | Code | Head of Department | Registered HOD Email |
 | :--- | :---: | :--- | :--- |
-| **ICT Department** | `ICT` | Eng. Jane Mwende | `hod.ict@knest.ac.ke` |
-| **Finance Department** | `FIN` | Dr. Peter Kamau | `hod.finance@knest.ac.ke` |
-| **Research and Strategy Department** | `RSD` | Dr. Samuel Otieno | `hod.research@knest.ac.ke` |
-| **Supply Chain Department** | `SCD` | Mr. David Kimani | `hod.supplychain@knest.ac.ke` |
-| **Human Resource Department** | `HRD` | Dr. Sarah Wanjiku | `hod.hr@knest.ac.ke` |
-| **Marketing Department** | `MKT` | Ms. Caroline Achieng | `hod.marketing@knest.ac.ke` |
-| **Corporation Secretary and Legal Department** | `CSL` | Mr. Joseph Mutua | `hod.legal@knest.ac.ke` |
-| **Fund Management Department** | `FMD` | Dr. Alice Njoroge | `hod.fundmanagement@knest.ac.ke` |
+| **ICT Department** | `ICT` | Eng. Jane Mwende | `hod.ict@boxofart.ac.ke` |
+| **Finance Department** | `FIN` | Dr. Peter Kamau | `hod.finance@boxofart.ac.ke` |
+| **Research and Strategy Department** | `RSD` | Dr. Samuel Otieno | `hod.research@boxofart.ac.ke` |
+| **Supply Chain Department** | `SCD` | Mr. David Kimani | `hod.supplychain@boxofart.ac.ke` |
+| **Human Resource Department** | `HRD` | Dr. Sarah Wanjiku | `hod.hr@boxofart.ac.ke` |
+| **Marketing Department** | `MKT` | Ms. Caroline Achieng | `hod.marketing@boxofart.ac.ke` |
+| **Corporation Secretary and Legal Department** | `CSL` | Mr. Joseph Mutua | `hod.legal@boxofart.ac.ke` |
+| **Fund Management Department** | `FMD` | Dr. Alice Njoroge | `hod.fundmanagement@boxofart.ac.ke` |
 
 Department passwords are not seeded. An authorized developer must set them through the Developer Portal before department users can log in. Startup does not change existing department passwords or lockout state. For installations upgrading from an earlier version, rotate any previously distributed initial passwords through the Developer Portal.
 
@@ -72,7 +72,7 @@ To run instantly without needing a local MySQL server:
 ```bash
 mvn spring-boot:run -Dspring-boot.run.profiles=h2
 ```
-Access the H2 database console at: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:knest_erp_db`).
+Access the H2 database console at: `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:boxofart_erp_db`).
 
 ---
 

@@ -3,7 +3,7 @@
 
    Everything on this page is SAMPLE data so the design can be
    built before the Spring Boot backend exists. To connect real
-   data later, call the hooks at the bottom (window.KNEST_ICT)
+   data later, call the hooks at the bottom (window.BOX_OF_ART_ICT)
    from your fetch() code. Text is always inserted with
    textContent, never innerHTML.
    ========================================================== */
@@ -76,7 +76,7 @@
     favOnly: false,
     status: "pending",
     activeMsg: 2,
-    customEvents: null,       // set by KNEST_ICT.setEvents
+    customEvents: null,       // set by BOX_OF_ART_ICT.setEvents
     onAction: null
   };
 
@@ -491,7 +491,7 @@
   }
 
   /* ---------- 10. Hooks for the Spring Boot backend ---------- */
-  window.KNEST_ICT = {
+  window.BOX_OF_ART_ICT = {
     /* setProfile({ name, role, email, phone }) */
     setProfile: function (p) {
       if (!p || typeof p !== "object") { return; }

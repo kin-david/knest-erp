@@ -118,6 +118,9 @@
       <div th:if="${successMessage}" class="flash-banner" role="status">
         <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
       </div>
+      <div th:if="${errorMessage}" class="flash-banner flash-banner-error" role="alert">
+        <span th:text="${errorMessage}">Unable to change the ICT department password.</span>
+      </div>
 
       <section class="module-grid" aria-label="ICT modules">
         <a class="module-card" href="#" aria-label="Support tickets">
@@ -172,13 +175,13 @@
           </span>
         </a>
 
-        <a class="module-card" href="#" aria-label="User accounts">
+        <a class="module-card" href="#password-change" aria-label="Change ICT department password">
           <span class="module-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
           </span>
           <span class="module-copy">
-            <strong>User Accounts</strong>
-            <span>Access provisioning and recovery</span>
+            <strong>Change password</strong>
+            <span>Update your ICT department password</span>
           </span>
           <span class="module-arrow" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -357,9 +360,31 @@
             </div>
             <dl class="meta-list">
               <div class="meta-row"><dt>Head of Department</dt><dd th:text="${department.hodName}">Eng. Jane Mwende</dd></div>
-              <div class="meta-row"><dt>HOD email</dt><dd th:text="${maskedHodEmail}">h***u@knest.ac.ke</dd></div>
+              <div class="meta-row"><dt>HOD email</dt><dd th:text="${maskedHodEmail}">h***u@boxofart.ac.ke</dd></div>
               <div class="meta-row"><dt>Signed in</dt><dd th:text="${signedInAt}">Nov 09, 2026</dd></div>
             </dl>
+          </section>
+
+          <section class="card password-change-card" id="password-change" aria-labelledby="password-change-title">
+            <div class="card-head">
+              <h2 class="card-title" id="password-change-title">Change ICT password</h2>
+            </div>
+            <p class="card-meta">Confirm your current password before choosing a new one.</p>
+            <form class="password-change-form" th:action="@{/departments/password/change}" action="/departments/password/change" method="post">
+              <div class="password-change-field">
+                <label for="currentPassword">Current password</label>
+                <input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="password-change-field">
+                <label for="newPassword">New password</label>
+                <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+              </div>
+              <div class="password-change-field">
+                <label for="confirmPassword">Confirm new password</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+              </div>
+              <button class="password-change-button" type="submit">Change password</button>
+            </form>
           </section>
         </div>
       </div>

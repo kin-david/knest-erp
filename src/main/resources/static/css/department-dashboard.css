@@ -37,6 +37,44 @@
   font-weight: 500;
 }
 
+.flash-banner-error {
+  background: #fdf0ef;
+  color: #8a1f17;
+  border-color: #efc5c1;
+}
+
+.password-change-card { margin-top: 18px; }
+.password-change-form { display: grid; gap: 12px; margin-top: 14px; }
+.password-change-field { display: grid; gap: 6px; }
+.password-change-field label { color: var(--text-muted); font-size: 0.82rem; font-weight: 600; }
+.password-change-field input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--cream-deep);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+}
+.password-change-field input:focus-visible {
+  border-color: var(--green);
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.password-change-button {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--green-dark);
+  color: var(--white);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.password-change-button:hover { background: var(--green); }
+
 .status-label { font-weight: 600; color: var(--text); }
 
 .meta-list { display: flex; flex-direction: column; gap: 12px; }
