@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title th:text="'BOX OF ART ERP | ' + ${department.name} + ' Dashboard'">BOX OF ART ERP | Research and Strategy Dashboard</title>
+  <meta name="description" content="BOX OF ART ERP research and strategy department dashboard.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/finance-dashboard.css}" href="/css/finance-dashboard.css">
+  <link rel="stylesheet" th:href="@{/css/department-dashboard.css}" href="/css/department-dashboard.css">
+</head>
+<body class="dept-research">
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <a class="brand" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">
+          <span class="brand-name">BOX OF ART ERP</span>
+          <span class="brand-sub" th:text="${department.name}">Research and Strategy</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+              <span class="nav-label">Research Projects</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M7 9h1M16 9h1"/></svg>
+              <span class="nav-label">Publications</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+              <span class="nav-label">Strategy</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+              <span class="nav-label">Grants</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-list nav-secondary">
+          <li>
+            <a class="nav-link" th:href="@{/}" href="/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+              <span class="nav-label">Back to site</span>
+            </a>
+          </li>
+          <li>
+            <form class="nav-logout-form" th:action="@{/auth/logout}" action="/auth/logout" method="post">
+              <button type="submit" class="nav-link-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span class="nav-label">Log out</span>
+              </button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ============ WORKSPACE ============ -->
+    <div class="workspace">
+
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Research and Strategy Dashboard</h1>
+          <p class="welcome">Welcome to the BOX OF ART Research and Strategy Portal</p>
+          <p class="session-meta">
+            OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+            <span aria-hidden="true"> &middot; </span>
+            Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+          </p>
+        </div>
+
+        <form class="search" role="search" action="#" method="get">
+          <label class="visually-hidden" for="search">Search research</label>
+          <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" name="q" placeholder="Search projects, publications..." autocomplete="off">
+        </form>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications, 1 unread">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4v2.5c0 .8-.3 1.6-.9 2.2L6 14h12l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a4 4 0 0 0-4-4Z"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="profile">
+            <span class="avatar" aria-hidden="true"
+                  th:text="${#strings.substring(department.hodName, 0, 1) + (#strings.contains(department.hodName,' ') ? #strings.substring(department.hodName, #strings.indexOf(department.hodName,' ') + 1, #strings.indexOf(department.hodName,' ') + 2) : '')}">SO</span>
+            <div class="profile-text">
+              <span class="profile-name" th:text="${department.hodName}">Dr. Samuel Otieno</span>
+              <span class="profile-dept" th:text="${department.name}">Research and Strategy</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div th:if="${successMessage}" class="flash-banner" role="status">
+        <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
+      </div>
+
+      <section class="module-grid" aria-label="Research and Strategy modules">
+        <a class="module-card" href="#" aria-label="Research projects">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Research Projects</strong>
+            <span>Proposals, studies and fieldwork</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Publications">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M7 9h1M16 9h1"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Publications</strong>
+            <span>Papers, journals and reports</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Strategic plan">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Strategic Plan</strong>
+            <span>Institutional goals and tracking</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Grants">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Grants</strong>
+            <span>Applications, awards and reporting</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Partnerships">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 12l3 3 5-5"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Partnerships</strong>
+            <span>Collaborations and MOUs</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Reports">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Reports</strong>
+            <span>Research output and performance</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <div class="content">
+        <main class="main">
+
+          <section class="section" aria-labelledby="overview-title">
+            <div class="section-head">
+              <h2 class="section-title" id="overview-title">Research overview</h2>
+              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
+            </div>
+
+            <div class="stat-grid">
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/></svg>
+                  </span>
+                  <p class="stat-label">Active research</p>
+                </div>
+                <p class="stat-value">18</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+3</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,22 12,18 24,20 36,12 48,14 60,8 80,4"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <p class="stat-label">Under review</p>
+                </div>
+                <p class="stat-value">5</p>
+                <div class="stat-bottom">
+                  <p class="change change-down">-2</p>
+                  <svg class="spark spark-amber" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,10 12,8 24,14 36,11 48,16 60,13 80,18"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/><path d="M7 9h1M16 9h1"/></svg>
+                  </span>
+                  <p class="stat-label">Publications YTD</p>
+                </div>
+                <p class="stat-value">24</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+6</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,24 12,20 24,18 36,14 48,15 60,9 80,5"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-red" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg>
+                  </span>
+                  <p class="stat-label">Grants secured</p>
+                </div>
+                <p class="stat-value">KES 8.4M</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+12.0%</p>
+                  <svg class="spark spark-red" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,20 12,18 24,16 36,17 48,12 60,10 80,6"/></svg>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="projects-title">
+            <div class="card-head">
+              <h2 class="card-title" id="projects-title">Recent research projects</h2>
+              <a class="card-link" href="#">View all</a>
+            </div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Recent research projects table, scroll horizontally">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Project</th>
+                    <th scope="col">Lead</th>
+                    <th scope="col">Started</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="status-label">Digital learning study</span><span class="tx-ref">RP-221 &middot; Education</span></th>
+                    <td>Dr. S. Otieno</td>
+                    <td>2026-01-12</td>
+                    <td><span class="status status-approved">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Renewable energy pilot</span><span class="tx-ref">RP-220 &middot; Environment</span></th>
+                    <td>Dr. A. Njoroge</td>
+                    <td>2026-02-03</td>
+                    <td><span class="status status-pending">Under review</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Market readiness survey</span><span class="tx-ref">RP-219 &middot; Business</span></th>
+                    <td>Mr. J. Mutua</td>
+                    <td>2026-02-18</td>
+                    <td><span class="status status-completed">Completed</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Community health outreach</span><span class="tx-ref">RP-218 &middot; Health</span></th>
+                    <td>Dr. S. Wanjiku</td>
+                    <td>2026-03-01</td>
+                    <td><span class="status status-rejected">On hold</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <div class="side">
+          <section class="card" aria-labelledby="activity-title">
+            <div class="card-head">
+              <h2 class="card-title" id="activity-title">Recent activity</h2>
+            </div>
+
+            <ol class="timeline">
+              <li class="activity">
+                <span class="act-icon act-green" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Publication accepted</strong> Digital learning study</p>
+                  <time class="act-time" datetime="2026-04-08T10:30:00">Today, 10:30 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-blue" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Grant awarded</strong> Renewable energy pilot</p>
+                  <time class="act-time" datetime="2026-04-07T16:05:00">Yesterday, 4:05 PM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-amber" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Strategy review</strong> Q2 objectives updated</p>
+                  <time class="act-time" datetime="2026-04-07T09:15:00">Yesterday, 9:15 AM</time>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="access-title">
+            <div class="card-head">
+              <h2 class="card-title" id="access-title">Security &amp; access</h2>
+            </div>
+            <dl class="meta-list">
+              <div class="meta-row"><dt>Head of Department</dt><dd th:text="${department.hodName}">Dr. Samuel Otieno</dd></div>
+              <div class="meta-row"><dt>OTP destination</dt><dd th:text="${maskedHodEmail}">h***u@knest.ac.ke</dd></div>
+              <div class="meta-row"><dt>Last verified</dt><dd th:text="${lastVerifiedDate}">Nov 09, 2026</dd></div>
+              <div class="meta-row"><dt>Next verification</dt><dd><span th:text="${daysRemaining}">7</span> day(s)</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

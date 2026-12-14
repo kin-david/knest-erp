@@ -1,0 +1,115 @@
+/* ==========================================================
+   BOX OF ART ERP: Department Dashboards
+   Shared helpers and per-department accent themes layered on top
+   of finance-dashboard.css (the common shell: sidebar, topbar,
+   module cards, stat cards, tables and timeline).
+   ========================================================== */
+
+/* ---------- Shared shell helpers ---------- */
+.nav-link-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.nav-link-btn:hover { background: var(--cream); color: var(--green-dark); }
+
+.nav-logout-form { margin: 0; }
+
+.flash-banner {
+  margin: 16px 28px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--green-pale);
+  color: var(--green-dark);
+  border: 1px solid #cfe6c2;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.status-label { font-weight: 600; color: var(--text); }
+
+.meta-list { display: flex; flex-direction: column; gap: 12px; }
+.meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+.meta-row dt { color: var(--text-muted); }
+.meta-row dd { font-weight: 600; color: var(--text); text-align: right; }
+
+/* ---------- Per-department accent themes ---------- */
+/* ICT: cool blue */
+body.dept-ict {
+  --green-dark: #0B4F6C;
+  --green: #2F7DB8;
+  --green-light: #DCEBF7;
+  --green-pale: #EAF3FB;
+}
+
+/* Human Resources: plum */
+body.dept-hr {
+  --green-dark: #4A2D6B;
+  --green: #7A4FB5;
+  --green-light: #E8DDF7;
+  --green-pale: #F2ECFA;
+}
+
+/* Research and Strategy: teal */
+body.dept-research {
+  --green-dark: #0F5C4A;
+  --green: #1F9E7A;
+  --green-light: #D5F0E6;
+  --green-pale: #E9F8F2;
+}
+
+/* Supply Chain: ochre */
+body.dept-supply {
+  --green-dark: #6B4A0B;
+  --green: #C08A1E;
+  --green-light: #F7E8C4;
+  --green-pale: #FBF3DE;
+}
+
+/* Marketing: rose */
+body.dept-marketing {
+  --green-dark: #8A2340;
+  --green: #D24770;
+  --green-light: #F8D9E3;
+  --green-pale: #FDEDF3;
+}
+
+/* Corporation Secretary and Legal: slate */
+body.dept-legal {
+  --green-dark: #26324F;
+  --green: #46618F;
+  --green-light: #DCE3F2;
+  --green-pale: #EDF1F8;
+}
+
+@media (max-width: 900px) {
+  .flash-banner { margin: 16px 20px 0; }
+}
+
+@media (max-width: 640px) {
+  .flash-banner { margin: 12px 16px 0; }
+  .nav-link-btn {
+    width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  .nav-link-btn .nav-label { display: none; }
+}

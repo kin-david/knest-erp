@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title th:text="'BOX OF ART ERP | ' + ${department.name} + ' Dashboard'">BOX OF ART ERP | Marketing Dashboard</title>
+  <meta name="description" content="BOX OF ART ERP marketing department dashboard.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/finance-dashboard.css}" href="/css/finance-dashboard.css">
+  <link rel="stylesheet" th:href="@{/css/department-dashboard.css}" href="/css/department-dashboard.css">
+</head>
+<body class="dept-marketing">
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <a class="brand" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">
+          <span class="brand-name">BOX OF ART ERP</span>
+          <span class="brand-sub" th:text="${department.name}">Marketing</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6M18 7a7 7 0 0 1 0 10"/></svg>
+              <span class="nav-label">Campaigns</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+              <span class="nav-label">Events</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
+              <span class="nav-label">Brand Assets</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+              <span class="nav-label">Analytics</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-list nav-secondary">
+          <li>
+            <a class="nav-link" th:href="@{/}" href="/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+              <span class="nav-label">Back to site</span>
+            </a>
+          </li>
+          <li>
+            <form class="nav-logout-form" th:action="@{/auth/logout}" action="/auth/logout" method="post">
+              <button type="submit" class="nav-link-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span class="nav-label">Log out</span>
+              </button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ============ WORKSPACE ============ -->
+    <div class="workspace">
+
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Marketing Dashboard</h1>
+          <p class="welcome">Welcome to the BOX OF ART Marketing Portal</p>
+          <p class="session-meta">
+            OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+            <span aria-hidden="true"> &middot; </span>
+            Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+          </p>
+        </div>
+
+        <form class="search" role="search" action="#" method="get">
+          <label class="visually-hidden" for="search">Search marketing</label>
+          <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" name="q" placeholder="Search campaigns, events..." autocomplete="off">
+        </form>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications, 2 unread">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4v2.5c0 .8-.3 1.6-.9 2.2L6 14h12l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a4 4 0 0 0-4-4Z"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="profile">
+            <span class="avatar" aria-hidden="true"
+                  th:text="${#strings.substring(department.hodName, 0, 1) + (#strings.contains(department.hodName,' ') ? #strings.substring(department.hodName, #strings.indexOf(department.hodName,' ') + 1, #strings.indexOf(department.hodName,' ') + 2) : '')}">CA</span>
+            <div class="profile-text">
+              <span class="profile-name" th:text="${department.hodName}">Ms. Caroline Achieng</span>
+              <span class="profile-dept" th:text="${department.name}">Marketing</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div th:if="${successMessage}" class="flash-banner" role="status">
+        <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
+      </div>
+
+      <section class="module-grid" aria-label="Marketing modules">
+        <a class="module-card" href="#" aria-label="Campaigns">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6M18 7a7 7 0 0 1 0 10"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Campaigns</strong>
+            <span>Plan, launch and measure campaigns</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Events">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Events</strong>
+            <span>Open days, launches and outreach</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Brand assets">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Brand Assets</strong>
+            <span>Logos, photography and templates</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Analytics">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Analytics</strong>
+            <span>Reach, engagement and conversion</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Social media">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 10.5l7-3M8.5 13.5l7 3"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Social Media</strong>
+            <span>Publishing calendar and channels</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Leads">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Leads</strong>
+            <span>Prospects and enquiry follow-up</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <div class="content">
+        <main class="main">
+
+          <section class="section" aria-labelledby="overview-title">
+            <div class="section-head">
+              <h2 class="section-title" id="overview-title">Campaign overview</h2>
+              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
+            </div>
+
+            <div class="stat-grid">
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg>
+                  </span>
+                  <p class="stat-label">Active campaigns</p>
+                </div>
+                <p class="stat-value">5</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+2</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,22 12,18 24,20 36,12 48,14 60,8 80,4"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                  </span>
+                  <p class="stat-label">Leads this month</p>
+                </div>
+                <p class="stat-value">342</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+8.4%</p>
+                  <svg class="spark spark-amber" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,10 12,8 24,14 36,11 48,16 60,13 80,18"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+                  </span>
+                  <p class="stat-label">Engagement rate</p>
+                </div>
+                <p class="stat-value">4.8%</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+0.6%</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,24 12,20 24,18 36,14 48,15 60,9 80,5"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-red" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 12h4"/></svg>
+                  </span>
+                  <p class="stat-label">Budget used</p>
+                </div>
+                <p class="stat-value">62%</p>
+                <div class="stat-bottom">
+                  <p class="change change-down">-3.0%</p>
+                  <svg class="spark spark-red" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,20 12,18 24,16 36,17 48,12 60,10 80,6"/></svg>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="campaigns-title">
+            <div class="card-head">
+              <h2 class="card-title" id="campaigns-title">Recent campaigns &amp; events</h2>
+              <a class="card-link" href="#">View all</a>
+            </div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Recent campaigns table, scroll horizontally">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Channel</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="status-label">Open day campaign</span><span class="tx-ref">CMP-118 &middot; Digital</span></th>
+                    <td>Social &amp; email</td>
+                    <td>2026-04-08</td>
+                    <td><span class="status status-approved">Running</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Alumni newsletter</span><span class="tx-ref">CMP-117 &middot; Email</span></th>
+                    <td>Email</td>
+                    <td>2026-04-07</td>
+                    <td><span class="status status-completed">Sent</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Intake radio advert</span><span class="tx-ref">CMP-116 &middot; Radio</span></th>
+                    <td>Radio</td>
+                    <td>2026-04-06</td>
+                    <td><span class="status status-pending">Scheduled</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Partner launch event</span><span class="tx-ref">EVT-042 &middot; On-site</span></th>
+                    <td>Events</td>
+                    <td>2026-04-05</td>
+                    <td><span class="status status-rejected">Cancelled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <div class="side">
+          <section class="card" aria-labelledby="activity-title">
+            <div class="card-head">
+              <h2 class="card-title" id="activity-title">Recent activity</h2>
+            </div>
+
+            <ol class="timeline">
+              <li class="activity">
+                <span class="act-icon act-green" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Campaign launched</strong> Open day &middot; Digital</p>
+                  <time class="act-time" datetime="2026-04-08T10:30:00">Today, 10:30 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-blue" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M4 10v4l10 4V6z"/><path d="M14 9a3 3 0 0 1 0 6"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Newsletter sent</strong> Alumni &middot; 4,210 recipients</p>
+                  <time class="act-time" datetime="2026-04-07T16:05:00">Yesterday, 4:05 PM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-amber" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Assets updated</strong> Brand kit &middot; Q2 templates</p>
+                  <time class="act-time" datetime="2026-04-07T09:15:00">Yesterday, 9:15 AM</time>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="access-title">
+            <div class="card-head">
+              <h2 class="card-title" id="access-title">Security &amp; access</h2>
+            </div>
+            <dl class="meta-list">
+              <div class="meta-row"><dt>Head of Department</dt><dd th:text="${department.hodName}">Ms. Caroline Achieng</dd></div>
+              <div class="meta-row"><dt>OTP destination</dt><dd th:text="${maskedHodEmail}">h***u@knest.ac.ke</dd></div>
+              <div class="meta-row"><dt>Last verified</dt><dd th:text="${lastVerifiedDate}">Nov 09, 2026</dd></div>
+              <div class="meta-row"><dt>Next verification</dt><dd><span th:text="${daysRemaining}">7</span> day(s)</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
    Slugs must match data-department in landing-page.html. */
 window.KNEST_DEPARTMENTS = {
   "legal-corporation-secretary": {
-    name: "Corporate Secretary & Legal Services",
+    name: "Corporation Secretary and Legal Department",
     staff: [{ name: "Example Counsel (sample)", position: "Legal Counsel" }]
   },
   "reception": {

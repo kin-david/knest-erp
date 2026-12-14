@@ -80,6 +80,33 @@ public class DepartmentDashboardController {
         if ("FIN".equalsIgnoreCase(departmentCode)) {
             return "department/finance-dashboard";
         }
+        if ("ICT".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("ict")
+                || departmentName.contains("computing")) {
+            return "department/ict-dashboard";
+        }
+        if ("HRD".equalsIgnoreCase(departmentCode)
+                || "HR".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("human resource")) {
+            return "department/hr-dashboard";
+        }
+        if ("RSD".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("research")) {
+            return "department/research-dashboard";
+        }
+        if ("SCD".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("supply chain")
+                || departmentName.contains("procurement")) {
+            return "department/supply-chain-dashboard";
+        }
+        if ("MKT".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("marketing")) {
+            return "department/marketing-dashboard";
+        }
+        if ("CSL".equalsIgnoreCase(departmentCode)
+                || departmentName.contains("legal")) {
+            return "department/legal-dashboard";
+        }
         if ("FMD".equalsIgnoreCase(departmentCode)
                 || "INV".equalsIgnoreCase(departmentCode)
                 || departmentName.contains("fund management")

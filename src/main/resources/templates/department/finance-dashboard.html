@@ -149,7 +149,7 @@
                   th:text="${#strings.substring(department.hodName, 0, 1) + (#strings.contains(department.hodName,' ') ? #strings.substring(department.hodName, #strings.indexOf(department.hodName,' ') + 1, #strings.indexOf(department.hodName,' ') + 2) : '')}">PK</span>
             <div class="profile-text">
               <span class="profile-name" th:text="${department.hodName}">Dr. Peter Kamau</span>
-              <span class="profile-dept" th:text="${department.name} + ' Department'">Finance Department</span>
+              <span class="profile-dept" th:text="${department.name}">Finance Department</span>
             </div>
           </div>
         </div>

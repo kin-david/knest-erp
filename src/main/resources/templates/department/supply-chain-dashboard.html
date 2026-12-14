@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title th:text="'BOX OF ART ERP | ' + ${department.name} + ' Dashboard'">BOX OF ART ERP | Supply Chain Dashboard</title>
+  <meta name="description" content="BOX OF ART ERP supply chain department dashboard.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/finance-dashboard.css}" href="/css/finance-dashboard.css">
+  <link rel="stylesheet" th:href="@{/css/department-dashboard.css}" href="/css/department-dashboard.css">
+</head>
+<body class="dept-supply">
+  <div class="app">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <a class="brand" th:href="@{/}" href="/" aria-label="BOX OF ART ERP home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-text">
+          <span class="brand-name">BOX OF ART ERP</span>
+          <span class="brand-sub" th:text="${department.name}">Supply Chain</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="#" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              <span class="nav-label">Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v16H8z"/><path d="M11 8h2M11 12h2M11 16h2"/></svg>
+              <span class="nav-label">Requisitions</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2l2 10h9l2-7H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+              <span class="nav-label">Purchase Orders</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+              <span class="nav-label">Suppliers</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg>
+              <span class="nav-label">Inventory</span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="nav-list nav-secondary">
+          <li>
+            <a class="nav-link" th:href="@{/}" href="/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+              <span class="nav-label">Back to site</span>
+            </a>
+          </li>
+          <li>
+            <form class="nav-logout-form" th:action="@{/auth/logout}" action="/auth/logout" method="post">
+              <button type="submit" class="nav-link-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                <span class="nav-label">Log out</span>
+              </button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ============ WORKSPACE ============ -->
+    <div class="workspace">
+
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" th:text="${department.name} + ' Dashboard'">Supply Chain Dashboard</h1>
+          <p class="welcome">Welcome to the BOX OF ART Supply Chain Portal</p>
+          <p class="session-meta">
+            OTP verified: <strong th:text="${lastVerifiedDate}">Nov 09, 2026</strong>
+            <span aria-hidden="true"> &middot; </span>
+            Next verification in <strong th:text="${daysRemaining}">7</strong> day(s)
+          </p>
+        </div>
+
+        <form class="search" role="search" action="#" method="get">
+          <label class="visually-hidden" for="search">Search supply chain</label>
+          <svg class="icon icon-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" name="q" placeholder="Search orders, suppliers, stock..." autocomplete="off">
+        </form>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" aria-label="Notifications, 4 unread">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 0 0-4 4v2.5c0 .8-.3 1.6-.9 2.2L6 14h12l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a4 4 0 0 0-4-4Z"/><path d="M9 17a3 3 0 0 0 6 0"/></svg>
+            <span class="notif-dot" aria-hidden="true"></span>
+          </button>
+
+          <div class="profile">
+            <span class="avatar" aria-hidden="true"
+                  th:text="${#strings.substring(department.hodName, 0, 1) + (#strings.contains(department.hodName,' ') ? #strings.substring(department.hodName, #strings.indexOf(department.hodName,' ') + 1, #strings.indexOf(department.hodName,' ') + 2) : '')}">DK</span>
+            <div class="profile-text">
+              <span class="profile-name" th:text="${department.hodName}">Mr. David Kimani</span>
+              <span class="profile-dept" th:text="${department.name}">Supply Chain</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div th:if="${successMessage}" class="flash-banner" role="status">
+        <span th:text="${successMessage}">Access granted to departmental dashboard.</span>
+      </div>
+
+      <section class="module-grid" aria-label="Supply Chain modules">
+        <a class="module-card" href="#" aria-label="Requisitions">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M8 4h8v16H8z"/><path d="M11 8h2M11 12h2M11 16h2"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Requisitions</strong>
+            <span>Raise and approve internal requests</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Purchase orders">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h2l2 10h9l2-7H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Purchase Orders</strong>
+            <span>Issue and track supplier orders</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Supplier register">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Supplier Register</strong>
+            <span>Pre-qualification and performance</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Inventory">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Inventory</strong>
+            <span>Stock levels and stores ledger</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Deliveries">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Deliveries</strong>
+            <span>Goods received and dispatch notes</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+
+        <a class="module-card" href="#" aria-label="Reports">
+          <span class="module-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20v-11"/></svg>
+          </span>
+          <span class="module-copy">
+            <strong>Reports</strong>
+            <span>Procurement and stock reporting</span>
+          </span>
+          <span class="module-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </section>
+
+      <div class="content">
+        <main class="main">
+
+          <section class="section" aria-labelledby="overview-title">
+            <div class="section-head">
+              <h2 class="section-title" id="overview-title">Procurement overview</h2>
+              <span class="sample-tag" title="Illustrative figures for layout preview">Sample data</span>
+            </div>
+
+            <div class="stat-grid">
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M8 4h8v16H8z"/><path d="M11 8h2M11 12h2M11 16h2"/></svg>
+                  </span>
+                  <p class="stat-label">Open requisitions</p>
+                </div>
+                <p class="stat-value">23</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+5</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,22 12,18 24,20 36,12 48,14 60,8 80,4"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h2l2 10h9l2-7H7"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+                  </span>
+                  <p class="stat-label">POs awaiting approval</p>
+                </div>
+                <p class="stat-value">8</p>
+                <div class="stat-bottom">
+                  <p class="change change-down">-2</p>
+                  <svg class="spark spark-amber" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,10 12,8 24,14 36,11 48,16 60,13 80,18"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-green" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                  </span>
+                  <p class="stat-label">Active suppliers</p>
+                </div>
+                <p class="stat-value">64</p>
+                <div class="stat-bottom">
+                  <p class="change change-up">+3</p>
+                  <svg class="spark spark-green" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,24 12,20 24,18 36,14 48,15 60,9 80,5"/></svg>
+                </div>
+              </article>
+
+              <article class="card stat-card">
+                <div class="stat-top">
+                  <span class="stat-icon stat-icon-red" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5L12 12l9-4.5M12 12v9"/></svg>
+                  </span>
+                  <p class="stat-label">Stock items</p>
+                </div>
+                <p class="stat-value">1,240</p>
+                <div class="stat-bottom">
+                  <p class="change change-down">-4.0%</p>
+                  <svg class="spark spark-red" viewBox="0 0 80 28" aria-hidden="true"><polyline points="0,20 12,18 24,16 36,17 48,12 60,10 80,6"/></svg>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="orders-title">
+            <div class="card-head">
+              <h2 class="card-title" id="orders-title">Recent purchase orders</h2>
+              <a class="card-link" href="#">View all</a>
+            </div>
+
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Recent purchase orders table, scroll horizontally">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Supplier</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="status-label">Office furniture</span><span class="tx-ref">PO-3310 &middot; KES 420,000</span></th>
+                    <td>Nairobi Interiors</td>
+                    <td>2026-04-08</td>
+                    <td><span class="status status-approved">Approved</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Laboratory supplies</span><span class="tx-ref">PO-3309 &middot; KES 186,500</span></th>
+                    <td>SciTech Ltd</td>
+                    <td>2026-04-08</td>
+                    <td><span class="status status-pending">Pending</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Printer cartridges</span><span class="tx-ref">PO-3308 &middot; KES 54,200</span></th>
+                    <td>OfficeMart</td>
+                    <td>2026-04-07</td>
+                    <td><span class="status status-completed">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="status-label">Cleaning services</span><span class="tx-ref">PO-3307 &middot; KES 98,000</span></th>
+                    <td>BrightCare</td>
+                    <td>2026-04-06</td>
+                    <td><span class="status status-rejected">Rejected</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+
+        <div class="side">
+          <section class="card" aria-labelledby="activity-title">
+            <div class="card-head">
+              <h2 class="card-title" id="activity-title">Recent activity</h2>
+            </div>
+
+            <ol class="timeline">
+              <li class="activity">
+                <span class="act-icon act-green" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M20 7 9 18l-5-5"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Order approved</strong> PO-3310 &middot; Office furniture</p>
+                  <time class="act-time" datetime="2026-04-08T10:30:00">Today, 10:30 AM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-blue" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Goods received</strong> PO-3308 &middot; Printer cartridges</p>
+                  <time class="act-time" datetime="2026-04-07T16:05:00">Yesterday, 4:05 PM</time>
+                </div>
+              </li>
+              <li class="activity">
+                <span class="act-icon act-amber" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M8 4h8v16H8z"/><path d="M11 8h2M11 12h2M11 16h2"/></svg>
+                </span>
+                <div class="act-body">
+                  <p class="act-text"><strong>Requisition raised</strong> REQ-1180 &middot; Finance</p>
+                  <time class="act-time" datetime="2026-04-07T09:15:00">Yesterday, 9:15 AM</time>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" aria-labelledby="access-title">
+            <div class="card-head">
+              <h2 class="card-title" id="access-title">Security &amp; access</h2>
+            </div>
+            <dl class="meta-list">
+              <div class="meta-row"><dt>Head of Department</dt><dd th:text="${department.hodName}">Mr. David Kimani</dd></div>
+              <div class="meta-row"><dt>OTP destination</dt><dd th:text="${maskedHodEmail}">h***u@knest.ac.ke</dd></div>
+              <div class="meta-row"><dt>Last verified</dt><dd th:text="${lastVerifiedDate}">Nov 09, 2026</dd></div>
+              <div class="meta-row"><dt>Next verification</dt><dd><span th:text="${daysRemaining}">7</span> day(s)</dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
