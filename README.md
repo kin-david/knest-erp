@@ -65,6 +65,8 @@ A secure, enterprise-grade departmental authentication system integrated into th
 
 ## Running the Application
 
+**Prerequisite:** Java 25 LTS (JDK 25) and Maven 3.6.3 or later.
+
 ### Option A: Running with Local MySQL
 1. Ensure MySQL is running on port `3306`.
 2. Configure credentials in `src/main/resources/application.yml` or via environment variables (`SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`).
