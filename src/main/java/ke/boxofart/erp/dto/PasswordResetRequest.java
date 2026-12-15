@@ -6,7 +6,6 @@ import jakarta.validation.constraints.Size;
 
 public class PasswordResetRequest {
 
-    @NotNull(message = "Department ID is required")
     private Long departmentId;
 
     @NotBlank(message = "New password cannot be blank")

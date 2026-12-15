@@ -1332,8 +1332,8 @@
           deptLoginForm.submit();
           return;
         }
-        var dept = modalDeptInput ? modalDeptInput.value.trim() : "";
-        window.location.href = "/auth/login" + (dept ? "?dept=" + encodeURIComponent(dept) : "");
+        // No backend available (static preview / server not running).
+        toast("ERP backend is not running. Start Spring Boot, then open http://localhost:8080/ to sign in.");
       });
     });
   }
@@ -1403,6 +1403,20 @@
       }
     });
   }
+
+  /* Department cards: open the login modal (or go straight to dashboard if already signed in). */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-department]"), function (card) {
+    card.addEventListener("click", function (e) {
+      var nameEl = card.querySelector(".dept-name");
+      var deptName = nameEl ? nameEl.textContent.trim() : "";
+      if (!deptName) { return; }
+      if (isAuthenticatedForDepartment(deptName)) {
+        return; // already signed in for this department; follow dashboard link
+      }
+      e.preventDefault();
+      openDeptLoginModal(deptName);
+    });
+  });
 
   /* ---------- start ---------- */
 

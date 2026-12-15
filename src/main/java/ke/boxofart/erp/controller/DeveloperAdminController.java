@@ -69,13 +69,16 @@ public class DeveloperAdminController {
         Developer dev = devOpt.get();
         session.setAttribute(SESSION_DEV_USERNAME, dev.getUsername());
 
-        // Set Spring Security context with ROLE_DEVELOPER
+        // Set Spring Security context with ROLE_DEVELOPER and persist it for subsequent requests
         UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                 dev.getUsername(),
                 null,
                 Collections.singletonList(new SimpleGrantedAuthority("ROLE_DEVELOPER"))
         );
-        SecurityContextHolder.getContext().setAuthentication(auth);
+        var context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(auth);
+        SecurityContextHolder.setContext(context);
+        session.setAttribute("SPRING_SECURITY_CONTEXT", context);
 
         auditLogService.recordEvent(null, dev.getUsername(), "DEVELOPER_LOGIN_SUCCESS", "SUCCESS", httpRequest, "Developer session started");
         return "redirect:/developer/dashboard";
@@ -107,7 +110,7 @@ public class DeveloperAdminController {
         }
 
         if (bindingResult.hasErrors()) {
-            redirectAttributes.addFlashAttribute("errorMessage", "Password must be at least 8 characters long.");
+            redirectAttributes.addFlashAttribute("errorMessage", "Please provide a valid new password (minimum 8 characters) and confirmation.");
             return "redirect:/developer/dashboard";
         }
 

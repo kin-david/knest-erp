@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,6 +23,7 @@
        role: "...", photoUrl: "/api/me/photo" };
        ========================================================== -->
 </head>
+
 <body>
 
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,12 +36,15 @@
 
       <!-- Search with suggestions -->
       <div class="search" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" />
+        </svg>
         <input id="search-input" type="search" role="combobox"
-               placeholder="Search for departments, staff, or activities..."
-               aria-label="Search for departments, staff, or activities"
-               aria-autocomplete="list" aria-expanded="false" aria-controls="search-list"
-               autocomplete="off" spellcheck="false">
+          placeholder="Search for departments, staff, or activities..."
+          aria-label="Search for departments, staff, or activities" aria-autocomplete="list" aria-expanded="false"
+          aria-controls="search-list" autocomplete="off" spellcheck="false">
         <ul class="suggestions" id="search-list" role="listbox" aria-label="Search suggestions" hidden></ul>
       </div>
 
@@ -47,14 +52,22 @@
 
         <!-- Department Login Portal -->
         <a href="/auth/login" class="topbar-login-btn" id="topbar-login-btn" title="Department Login Portal">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+          </svg>
           <span>Dept Login</span>
         </a>
 
         <!-- Notifications -->
         <div class="menu-wrap">
-          <button type="button" class="icon-btn" id="notif-btn" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <button type="button" class="icon-btn" id="notif-btn" aria-expanded="false" aria-controls="notif-panel"
+            aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z" />
+              <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+            </svg>
             <span class="badge" id="notif-badge" hidden>0</span>
           </button>
           <div class="panel" id="notif-panel" role="region" aria-label="Notifications" hidden>
@@ -69,11 +82,18 @@
 
         <!-- Video meetings (placeholder, ready for a conferencing service) -->
         <div class="menu-wrap">
-          <button type="button" class="icon-btn" id="meet-btn" aria-expanded="false" aria-controls="meet-panel" aria-label="Meetings">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12.5" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>
+          <button type="button" class="icon-btn" id="meet-btn" aria-expanded="false" aria-controls="meet-panel"
+            aria-label="Meetings">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="6" width="12.5" height="12" rx="2.5" />
+              <path d="M15.5 10.5l5-3v9l-5-3z" />
+            </svg>
           </button>
           <div class="panel" id="meet-panel" role="region" aria-label="Meetings" hidden>
-            <div class="panel-head"><h2 class="panel-title">Meetings</h2></div>
+            <div class="panel-head">
+              <h2 class="panel-title">Meetings</h2>
+            </div>
             <div class="meet-options">
               <button type="button" class="meet-option" data-meeting="instant">Start an instant meeting</button>
               <button type="button" class="meet-option" data-meeting="schedule">Schedule a meeting</button>
@@ -89,9 +109,13 @@
 
         <!-- User profile (shown only when a staff session is authenticated) -->
         <div class="menu-wrap" id="profile-wrap" hidden>
-          <button type="button" class="profile-btn" id="profile-btn" aria-expanded="false" aria-controls="profile-panel" aria-label="Account menu">
+          <button type="button" class="profile-btn" id="profile-btn" aria-expanded="false" aria-controls="profile-panel"
+            aria-label="Account menu">
             <span class="avatar" id="avatar" aria-hidden="true"></span>
-            <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            <svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
           </button>
           <div class="panel panel-narrow" id="profile-panel" role="region" aria-label="Account" hidden>
             <div class="profile-card">
@@ -142,14 +166,20 @@
           <!-- Navigation: previous, month, year, next, today -->
           <div class="cal-group">
             <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
             </button>
             <label class="sr-only" for="cal-month">Month</label>
             <select id="cal-month" class="cal-select"></select>
             <label class="sr-only" for="cal-year">Year</label>
             <select id="cal-year" class="cal-select"></select>
             <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </button>
             <button type="button" class="cal-today" id="cal-today">Today</button>
           </div>
@@ -213,49 +243,76 @@
           <li>
             <a class="dept-card" href="/departments/ict-department/dashboard" data-department="ict">
               <span class="dept-name">ICT Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
             <a class="dept-card" href="/departments/finance-department/dashboard" data-department="finance">
               <span class="dept-name">Finance Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/departments/research-and-strategy-department/dashboard" data-department="research-planning-business-development">
+            <a class="dept-card" href="/departments/research-and-strategy-department/dashboard"
+              data-department="research-planning-business-development">
               <span class="dept-name">Research and Strategy Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
             <a class="dept-card" href="/departments/supply-chain-department/dashboard" data-department="supply-chain">
               <span class="dept-name">Supply Chain Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
             <a class="dept-card" href="/departments/human-resource-department/dashboard" data-department="hr">
               <span class="dept-name">Human Resource Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
             <a class="dept-card" href="/departments/marketing-department/dashboard" data-department="marketing">
               <span class="dept-name">Marketing Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/departments/corporation-secretary-and-legal-department/dashboard" data-department="legal-corporation-secretary">
+            <a class="dept-card" href="/departments/corporation-secretary-and-legal-department/dashboard"
+              data-department="legal-corporation-secretary">
               <span class="dept-name">Corporation Secretary and Legal Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
           <li>
-            <a class="dept-card" href="/departments/fund-management-department/dashboard" data-department="fund-management">
+            <a class="dept-card" href="/departments/fund-management-department/dashboard"
+              data-department="fund-management">
               <span class="dept-name">Fund Management Department</span>
-              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <svg class="dept-arrow" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
             </a>
           </li>
         </ul>
@@ -266,24 +323,28 @@
   <!-- ==========================================================
        DEPARTMENT LOGIN MODAL (Triggered when any department is pressed)
        ========================================================== -->
-  <div class="dept-modal-backdrop" id="dept-modal" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title" hidden>
-    
+  <div class="dept-modal-backdrop" id="dept-modal" role="dialog" aria-modal="true" aria-labelledby="dept-modal-title"
+    hidden>
+
     <!-- Overhead Lamp Fixture with Downward Light Cone (matching reference aesthetic) -->
     <div class="lamp-fixture" aria-hidden="true"></div>
     <div class="lamp-cone" aria-hidden="true"></div>
 
     <!-- Frosted Glassmorphic Login Card -->
     <div class="auth-card" role="document">
-      
-      <button type="button" class="btn-close-modal" id="btn-close-dept-modal" aria-label="Close login dialog">&times;</button>
+
+      <button type="button" class="btn-close-modal" id="btn-close-dept-modal"
+        aria-label="Close login dialog">&times;</button>
 
       <header class="auth-header">
-        <div class="auth-brand-logo" style="display:inline-flex;align-items:center;padding:7px 14px;margin-bottom:12px;background:#EFECE6;border-radius:12px;">
+        <div class="auth-brand-logo"
+          style="display:inline-flex;align-items:center;padding:7px 14px;margin-bottom:12px;background:#EFECE6;border-radius:12px;">
           <img src="/images/boxofart-logo.png" alt="BA. BOX OF ART logo" style="display:block;height:32px;width:auto;">
         </div>
         <div class="brand-badge">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
           <span>BOX OF ART ERP SECURITY</span>
         </div>
@@ -293,21 +354,18 @@
 
       <form action="/auth/login" method="post" id="dept-login-modal-form" autocomplete="off">
         <input type="hidden" name="_csrf" id="modal-csrf" value="">
-        
+
         <!-- Department Name Input (prefilled on department click) -->
         <div class="form-group">
           <label class="form-label" for="modal-departmentName">Department Name</label>
           <div class="input-wrap">
-            <input type="text"
-                   id="modal-departmentName"
-                   name="departmentName"
-                   class="input-field"
-                   placeholder="e.g. Finance Department, ICT Department, Human Resource Department"
-                   required
-                   spellcheck="false">
+            <input type="text" id="modal-departmentName" name="departmentName" class="input-field"
+              placeholder="e.g. Finance Department, ICT Department, Human Resource Department" required
+              spellcheck="false">
             <span class="field-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3" />
               </svg>
             </span>
           </div>
@@ -317,38 +375,39 @@
         <div class="form-group">
           <label class="form-label" for="modal-password">Password</label>
           <div class="input-wrap">
-            <input type="password"
-                   id="modal-password"
-                   name="password"
-                   class="input-field"
-                   placeholder="Enter departmental password"
-                   required>
-            <button type="button"
-                    class="btn-toggle-eye"
-                    id="btn-modal-toggle-password"
-                    aria-label="Show password"
-                    title="Toggle password visibility">
-              <svg id="modal-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            <input type="password" id="modal-password" name="password" class="input-field"
+              placeholder="Enter departmental password" required>
+            <button type="button" class="btn-toggle-eye" id="btn-modal-toggle-password" aria-label="Show password"
+              title="Toggle password visibility">
+              <svg id="modal-eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
               </svg>
-              <svg id="modal-eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/>
+              <svg id="modal-eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path
+                  d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22" />
               </svg>
             </button>
           </div>
         </div>
 
         <aside class="security-advisory">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          <span>Departmental credentials are developer-controlled. Resets must be authorized and conducted by the Lead Developer.</span>
+          <span>Departmental credentials are developer-controlled. Resets must be authorized and conducted by the Lead
+            Developer.</span>
         </aside>
 
         <button type="submit" class="btn-auth-primary">
           <span>Login to Department</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
           </svg>
         </button>
 
@@ -370,4 +429,5 @@
   <script src="js/staff-data.js"></script>
   <script src="landing-page.js"></script>
 </body>
+
 </html>
