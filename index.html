@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=landing-page.html">
+  <title>BOX OF ART ERP</title>
+  <script>
+    // Redirect to the ERP landing page (works for both file:// and local server use).
+    (function () {
+      var target = 'landing-page.html';
+      if (window.location.pathname.endsWith('/index.html') || window.location.pathname === '/') {
+        // Preserve query string (e.g. ?dept=Finance+Department)
+        target = 'landing-page.html' + (window.location.search || '');
+      }
+      window.location.replace(target);
+    })();
+  </script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 40px; color: #1d2b22; background: #f7f8f5; }
+    a { color: #0f6a3a; }
+  </style>
+</head>
+<body>
+  <p>Redirecting to <a href="landing-page.html">BOX OF ART ERP landing page</a>...</p>
+</body>
+</html>

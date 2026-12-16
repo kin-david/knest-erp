@@ -86,8 +86,16 @@ function backendUnavailable(res) {
 }
 
 const server = http.createServer((req, res) => {
-  const requestedPath = (req.url || '/').split('?')[0];
-  const urlPath = requestedPath === '/' ? '/landing-page.html' : requestedPath;
+  const rawPath = (req.url || '/').split('?')[0];
+  let requestedPath = rawPath;
+  try {
+    requestedPath = decodeURIComponent(rawPath);
+  } catch (_) {
+    requestedPath = rawPath;
+  }
+  const urlPath = (requestedPath === '/' || requestedPath === '/index.html')
+    ? '/landing-page.html'
+    : requestedPath;
 
   // Authentication and protected dashboard routes belong to Spring Security.
   // Proxy them so the static preview can use the real login/session flow.
