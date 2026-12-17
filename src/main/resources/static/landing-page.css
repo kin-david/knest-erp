@@ -1,29 +1,32 @@
 /* ==========================================================
    BOX OF ART ERP: Landing dashboard
-   Executive palette derived from the BA. BOX OF ART brand logo:
-   warm alabaster canvas, obsidian charcoal, and champagne gold.
+   Warm earth palette: dark walnut, deep brown, antique gold,
+   warm sand, natural linen, and sunlit cream.
    ========================================================== */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --green-dark: #181A1B;
-  --green: #B88943;
-  --green-light: #EFE6D5;
-  --green-pale: #F7F2E8;
-  --cream: #F4F2EE;
-  --cream-cell: #FAF8F4;
+  --green-dark: #231E11;
+  --green: #4A3C23;
+  --green-light: #7A6640;
+  --green-pale: #F5EFD8;
+  --cream: #F5EFD8;
+  --cream-cell: #FBF8EC;
+  --cream-100: #F5EFD8;
+  --line-strong: #B69A67;
+  --green-soft: #DCC89A;
   --white: #FFFFFF;
-  --text: #181A1B;
-  --text-muted: #5F6266;
-  --text-faint: #989B9E;
-  --line: #E2DDD4;
+  --text: #231E11;
+  --text-muted: #7A6640;
+  --text-faint: #B69A67;
+  --line: #DCC89A;
   --red: #A83834;
   --amber: #A47123;
 
   --radius-lg: 24px;
   --radius-md: 16px;
-  --shadow-soft: 0 1px 2px rgba(24, 26, 27, 0.05), 0 8px 24px rgba(24, 26, 27, 0.06);
-  --shadow-lift: 0 2px 4px rgba(24, 26, 27, 0.08), 0 14px 32px rgba(24, 26, 27, 0.12);
+  --shadow-soft: 0 1px 2px rgba(35, 30, 17, 0.05), 0 8px 24px rgba(35, 30, 17, 0.06);
+  --shadow-lift: 0 2px 4px rgba(35, 30, 17, 0.08), 0 14px 32px rgba(35, 30, 17, 0.12);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --topbar-h: 72px;
@@ -154,7 +157,7 @@ select {
 .search input:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(184, 137, 67, 0.22), var(--shadow-soft);
+  box-shadow: 0 0 0 3px rgba(182, 154, 103, 0.28), var(--shadow-soft);
 }
 
 .suggestions {
@@ -254,6 +257,24 @@ select {
   background: var(--green);
   border-color: var(--green);
   transform: translateY(-1px);
+}
+
+.topbar-login-btn:focus-visible,
+.icon-btn:focus-visible,
+.profile-btn:focus-visible {
+  outline: 3px solid rgba(58, 110, 82, 0.35);
+  outline-offset: 2px;
+}
+
+.topbar-login-btn--secondary {
+  color: var(--green-dark);
+  background: var(--cream-100);
+  border-color: var(--line-strong);
+}
+
+.topbar-login-btn--secondary:hover {
+  background: var(--green-pale);
+  border-color: var(--green-soft);
 }
 
 .menu-wrap {
@@ -563,15 +584,18 @@ select {
   padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) 0;
 }
 
-/* Understated office skyline: kept faint and faded so text stays readable */
+/* Subtle architectural half-circle in the brand area */
 .brand-band::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("assets/landing/office-skyline.svg") right bottom / auto 100% no-repeat;
-  opacity: 0.16;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 25%, transparent 75%);
-  mask-image: linear-gradient(to left, #000 0%, #000 25%, transparent 75%);
+  right: clamp(-180px, -8vw, -40px);
+  bottom: -1px;
+  width: clamp(280px, 32vw, 420px);
+  height: clamp(140px, 16vw, 210px);
+  background: linear-gradient(145deg, rgba(74, 60, 35, 0.14), rgba(220, 200, 154, 0.42));
+  border: 1px solid rgba(182, 154, 103, 0.22);
+  border-bottom: 0;
+  border-radius: 420px 420px 0 0;
   pointer-events: none;
 }
 
@@ -590,7 +614,7 @@ select {
   height: clamp(46px, 5.5vw, 66px);
   width: auto; /* keeps the logo's own proportions */
   padding: 6px 14px;
-  background: #EFECE6;
+  background: var(--cream);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
@@ -630,7 +654,7 @@ select {
   max-width: 1200px;
   height: 2px;
   margin-inline: auto;
-  background: linear-gradient(to right, var(--green), rgba(184, 137, 67, 0.15));
+  background: linear-gradient(to right, var(--green-light), rgba(182, 154, 103, 0.18));
   border-radius: 999px;
 }
 
@@ -1438,6 +1462,16 @@ select {
 
   .topbar-actions {
     gap: 6px;
+  }
+
+  .topbar-login-btn {
+    height: 42px;
+    padding: 0 10px;
+    gap: 0;
+  }
+
+  .topbar-login-btn span {
+    display: none;
   }
 
   .icon-btn {

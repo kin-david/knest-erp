@@ -1,29 +1,32 @@
 /* ==========================================================
    BOX OF ART ERP: Landing dashboard
-   Executive palette derived from the BA. BOX OF ART brand logo:
-   warm alabaster canvas, obsidian charcoal, and champagne gold.
+   Warm earth palette: dark walnut, deep brown, antique gold,
+   warm sand, natural linen, and sunlit cream.
    ========================================================== */
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  --green-dark: #181A1B;
-  --green: #B88943;
-  --green-light: #EFE6D5;
-  --green-pale: #F7F2E8;
-  --cream: #F4F2EE;
-  --cream-cell: #FAF8F4;
+  --green-dark: #231E11;
+  --green: #4A3C23;
+  --green-light: #7A6640;
+  --green-pale: #F5EFD8;
+  --cream: #F5EFD8;
+  --cream-cell: #FBF8EC;
+  --cream-100: #F5EFD8;
+  --line-strong: #B69A67;
+  --green-soft: #DCC89A;
   --white: #FFFFFF;
-  --text: #181A1B;
-  --text-muted: #5F6266;
-  --text-faint: #989B9E;
-  --line: #E2DDD4;
+  --text: #231E11;
+  --text-muted: #7A6640;
+  --text-faint: #B69A67;
+  --line: #DCC89A;
   --red: #A83834;
   --amber: #A47123;
 
   --radius-lg: 24px;
   --radius-md: 16px;
-  --shadow-soft: 0 1px 2px rgba(24, 26, 27, 0.05), 0 8px 24px rgba(24, 26, 27, 0.06);
-  --shadow-lift: 0 2px 4px rgba(24, 26, 27, 0.08), 0 14px 32px rgba(24, 26, 27, 0.12);
+  --shadow-soft: 0 1px 2px rgba(35, 30, 17, 0.05), 0 8px 24px rgba(35, 30, 17, 0.06);
+  --shadow-lift: 0 2px 4px rgba(35, 30, 17, 0.08), 0 14px 32px rgba(35, 30, 17, 0.12);
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --topbar-h: 72px;
@@ -105,7 +108,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(244, 242, 238, 0.92);
+  background: rgba(245, 239, 216, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -154,7 +157,7 @@ select {
 .search input:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(184, 137, 67, 0.22), var(--shadow-soft);
+  box-shadow: 0 0 0 3px rgba(182, 154, 103, 0.28), var(--shadow-soft);
 }
 
 .suggestions {
@@ -254,6 +257,24 @@ select {
   background: var(--green);
   border-color: var(--green);
   transform: translateY(-1px);
+}
+
+.topbar-login-btn:focus-visible,
+.icon-btn:focus-visible,
+.profile-btn:focus-visible {
+  outline: 3px solid rgba(182, 154, 103, 0.35);
+  outline-offset: 2px;
+}
+
+.topbar-login-btn--secondary {
+  color: var(--green-dark);
+  background: var(--cream-100);
+  border-color: var(--line-strong);
+}
+
+.topbar-login-btn--secondary:hover {
+  background: var(--green-pale);
+  border-color: var(--green-soft);
 }
 
 .menu-wrap {
@@ -563,15 +584,18 @@ select {
   padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) 0;
 }
 
-/* Understated office skyline: kept faint and faded so text stays readable */
+/* Subtle architectural half-circle in the brand area */
 .brand-band::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: url("assets/landing/office-skyline.svg") right bottom / auto 100% no-repeat;
-  opacity: 0.16;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 25%, transparent 75%);
-  mask-image: linear-gradient(to left, #000 0%, #000 25%, transparent 75%);
+  right: clamp(-180px, -8vw, -40px);
+  bottom: -1px;
+  width: clamp(280px, 32vw, 420px);
+  height: clamp(140px, 16vw, 210px);
+  background: linear-gradient(145deg, rgba(74, 60, 35, 0.14), rgba(220, 200, 154, 0.42));
+  border: 1px solid rgba(182, 154, 103, 0.22);
+  border-bottom: 0;
+  border-radius: 420px 420px 0 0;
   pointer-events: none;
 }
 
@@ -590,7 +614,7 @@ select {
   height: clamp(46px, 5.5vw, 66px);
   width: auto; /* keeps the logo's own proportions */
   padding: 6px 14px;
-  background: #EFECE6;
+  background: var(--cream);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: var(--shadow-soft);
@@ -630,7 +654,7 @@ select {
   max-width: 1200px;
   height: 2px;
   margin-inline: auto;
-  background: linear-gradient(to right, var(--green), rgba(184, 137, 67, 0.15));
+  background: linear-gradient(to right, var(--green-light), rgba(182, 154, 103, 0.18));
   border-radius: 999px;
 }
 
@@ -684,7 +708,7 @@ select {
 }
 
 .cal-today:hover {
-  background: #cfe6b3;
+  background: #DCC89A;
 }
 
 .cal-join {
@@ -694,7 +718,7 @@ select {
 
 .cal-join:hover {
   background: var(--green);
-  box-shadow: 0 6px 16px rgba(184, 137, 67, 0.28);
+  box-shadow: 0 6px 16px rgba(122, 102, 64, 0.28);
 }
 
 /* Month | Week | Day switcher */
@@ -867,7 +891,7 @@ select {
   color: var(--white);
   background: var(--green);
   border-color: var(--green);
-  box-shadow: 0 6px 16px rgba(184, 137, 67, 0.32);
+  box-shadow: 0 6px 16px rgba(122, 102, 64, 0.32);
 }
 
 .cal-cell.is-selected .cal-num::after {
@@ -1124,7 +1148,7 @@ select {
 }
 
 .ev[data-type="appointment"] { --ev-bg: #D3E7EC; --ev-ink: #1B4252; }
-.ev[data-type="task"]        { --ev-bg: #EFE6D5; --ev-ink: #5A4119; }
+.ev[data-type="task"]        { --ev-bg: #DCC89A; --ev-ink: #4A3C23; }
 .ev[data-type="deadline"]    { --ev-bg: #F6D8D4; --ev-ink: #7A211C; }
 .ev[data-type="event"]       { --ev-bg: #EBE5D3; --ev-ink: #4A4430; }
 
@@ -1440,6 +1464,16 @@ select {
     gap: 6px;
   }
 
+  .topbar-login-btn {
+    height: 42px;
+    padding: 0 10px;
+    gap: 0;
+  }
+
+  .topbar-login-btn span {
+    display: none;
+  }
+
   .icon-btn {
     width: 42px;
     height: 42px;
@@ -1629,10 +1663,10 @@ select {
   padding: 20px;
   overflow-y: auto;
   background:
-    linear-gradient(rgba(17, 19, 20, 0.9), rgba(24, 26, 27, 0.95)),
+    linear-gradient(rgba(35, 30, 17, 0.94), rgba(74, 60, 35, 0.97)),
     repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255, 255, 255, 0.02) 39px, rgba(255, 255, 255, 0.02) 40px),
     repeating-linear-gradient(90deg, transparent, transparent 78px, rgba(255, 255, 255, 0.02) 79px, rgba(255, 255, 255, 0.02) 80px),
-    #111314;
+    #231E11;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1648,7 +1682,7 @@ select {
   transform: translateX(-50%);
   width: 140px;
   height: 26px;
-  background: linear-gradient(180deg, #2B2E31 0%, #151718 100%);
+  background: linear-gradient(180deg, #7A6640 0%, #4A3C23 100%);
   border-radius: 0 0 12px 12px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
   z-index: 10;
@@ -1662,9 +1696,9 @@ select {
   transform: translateX(-50%);
   width: 110px;
   height: 6px;
-  background: #FFF8DB;
+  background: #F5EFD8;
   border-radius: 4px;
-  box-shadow: 0 0 20px 6px rgba(255, 248, 219, 0.85);
+  box-shadow: 0 0 20px 6px rgba(245, 239, 216, 0.85);
 }
 
 .dept-modal-backdrop .lamp-cone {
@@ -1674,7 +1708,7 @@ select {
   transform: translateX(-50%);
   width: 650px;
   height: 750px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(239, 224, 192, 0.28) 0%, rgba(184, 137, 67, 0.12) 40%, rgba(24, 26, 27, 0.0) 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(245, 239, 216, 0.32) 0%, rgba(182, 154, 103, 0.16) 40%, rgba(35, 30, 17, 0.0) 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -1685,14 +1719,14 @@ select {
   width: 100%;
   max-width: 440px;
   padding: 44px 36px 36px;
-  background: rgba(24, 26, 27, 0.72);
+  background: rgba(35, 30, 17, 0.82);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(239, 230, 213, 0.24);
+  border: 1px solid rgba(220, 200, 154, 0.24);
   border-radius: 24px;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.6),
-    0 0 35px rgba(221, 239, 200, 0.08),
+    0 0 35px rgba(182, 154, 103, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
   text-align: center;
   animation: modalFadeIn 0.25s ease;
@@ -1716,7 +1750,7 @@ select {
   border: none;
   font-size: 1.8rem;
   line-height: 1;
-  color: rgba(250, 245, 232, 0.7);
+  color: rgba(245, 239, 216, 0.75);
   cursor: pointer;
   border-radius: 50%;
   transition: all 0.2s ease;
@@ -1737,8 +1771,8 @@ select {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: rgba(221, 239, 200, 0.15);
-  border: 1px solid rgba(221, 239, 200, 0.3);
+  background: rgba(182, 154, 103, 0.16);
+  border: 1px solid rgba(182, 154, 103, 0.32);
   border-radius: 999px;
   font-size: 0.76rem;
   font-weight: 600;
@@ -1757,7 +1791,7 @@ select {
 
 .dept-modal-backdrop .auth-subtitle {
   font-size: 0.9rem;
-  color: rgba(250, 245, 232, 0.8);
+  color: rgba(245, 239, 216, 0.82);
   line-height: 1.4;
 }
 
@@ -1785,7 +1819,7 @@ select {
   height: 48px;
   padding: 0 44px 0 16px;
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(221, 239, 200, 0.28);
+  border: 1px solid rgba(182, 154, 103, 0.32);
   border-radius: 999px;
   font-size: 0.95rem;
   color: #FFFFFF;
@@ -1794,19 +1828,19 @@ select {
 }
 
 .dept-modal-backdrop .input-field::placeholder {
-  color: rgba(250, 245, 232, 0.5);
+  color: rgba(245, 239, 216, 0.58);
 }
 
 .dept-modal-backdrop .input-field:focus {
   background: rgba(255, 255, 255, 0.18);
   border-color: var(--green-light);
-  box-shadow: 0 0 0 3px rgba(221, 239, 200, 0.25);
+  box-shadow: 0 0 0 3px rgba(182, 154, 103, 0.25);
 }
 
 .dept-modal-backdrop .field-icon {
   position: absolute;
   right: 16px;
-  color: rgba(250, 245, 232, 0.65);
+  color: rgba(245, 239, 216, 0.68);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -1822,7 +1856,7 @@ select {
   justify-content: center;
   background: transparent;
   border: none;
-  color: rgba(250, 245, 232, 0.7);
+  color: rgba(245, 239, 216, 0.75);
   cursor: pointer;
   border-radius: 50%;
   transition: color 0.2s, background 0.2s;
@@ -1838,13 +1872,13 @@ select {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(24, 26, 27, 0.45);
-  border: 1px dashed rgba(239, 230, 213, 0.28);
+  background: rgba(35, 30, 17, 0.58);
+  border: 1px dashed rgba(220, 200, 154, 0.28);
   border-radius: 12px;
   margin: 16px 0 22px;
   text-align: left;
   font-size: 0.78rem;
-  color: rgba(250, 245, 232, 0.85);
+  color: rgba(245, 239, 216, 0.88);
   line-height: 1.4;
 }
 
