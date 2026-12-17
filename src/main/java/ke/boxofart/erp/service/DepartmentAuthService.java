@@ -92,7 +92,9 @@ public class DepartmentAuthService {
      */
     @Transactional
     public LoginResult login(String departmentName, String rawPassword, HttpServletRequest request) {
-        Optional<Department> deptOpt = departmentRepository.findByNameIgnoreCase(departmentName.trim());
+        Optional<Department> deptOpt = DepartmentSlugResolver
+                .resolveDepartmentName(departmentName, departmentRepository)
+                .flatMap(departmentRepository::findByNameIgnoreCase);
         if (deptOpt.isEmpty()) {
             auditLogService.recordEvent(departmentName, departmentName, "DEPT_LOGIN_FAIL", "FAIL", request, "Department not found");
             return new LoginResult(LoginResultType.DEPARTMENT_NOT_FOUND, "Invalid department name or credentials.", null);

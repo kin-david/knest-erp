@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BOX OF ART | CEO Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ceo-login.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <div class="auth-card">
+      <a class="back-link" href="landing-page.html" aria-label="Back to ERP landing page">&larr; Back to ERP</a>
+      <p class="eyebrow">BOX OF ART ERP</p>
+      <h1 class="auth-title">CEO Login</h1>
+      <p class="auth-subtitle">Sign in to access the CEO portal.</p>
+
+      <div id="login-error" class="alert" role="alert" aria-live="polite" hidden></div>
+      <div id="login-success" class="alert alert-success" role="status" aria-live="polite" hidden></div>
+
+      <form id="ceo-login-form" class="auth-form" novalidate>
+        <label class="field-label" for="ceo-username">Username</label>
+        <input id="ceo-username" name="username" class="field-input" type="text" autocomplete="username" required>
+
+        <label class="field-label" for="ceo-password">Password</label>
+        <input id="ceo-password" name="password" class="field-input" type="password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn-primary" id="ceo-login-submit">Sign in</button>
+      </form>
+
+      <p class="auth-note">Authorized CEO access only.</p>
+    </div>
+  </main>
+  <script src="portal-api.js"></script>
+  <script src="ceo-login.js"></script>
+</body>
+</html>
+

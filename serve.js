@@ -105,9 +105,22 @@ const server = http.createServer((req, res) => {
       port: SPRING_BOOT_PORT,
       path: req.url,
       method: req.method,
-      headers: { ...req.headers, host: `localhost:${SPRING_BOOT_PORT}` }
+      // Keep the preview origin's Host so Spring Security redirects (login,
+      // dashboards, logout) stay on the same host and keep the session cookie.
+      headers: { ...req.headers, host: req.headers.host || `localhost:${SPRING_BOOT_PORT}` }
     }, backendRes => {
-      res.writeHead(backendRes.statusCode || 502, backendRes.headers);
+      // Rewrite absolute backend redirects (e.g. http://localhost:8080/...) to
+      // path-only so the browser follows them through this preview server.
+      const headers = { ...backendRes.headers };
+      if (typeof headers.location === 'string') {
+        try {
+          const target = new URL(headers.location, 'http://localhost');
+          headers.location = target.pathname + target.search + target.hash;
+        } catch (_) {
+          /* leave the location header unchanged */
+        }
+      }
+      res.writeHead(backendRes.statusCode || 502, headers);
       backendRes.pipe(res);
     });
 

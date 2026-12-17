@@ -54,6 +54,10 @@ public class EmailNotificationService {
         return dispatchEmail(recipientEmail, subject, body, "Department Password Change Alert");
     }
 
+    public boolean sendUserEmail(String recipientEmail, String subject, String body) {
+        return dispatchEmail(recipientEmail, subject, body, "Website Reply");
+    }
+
     private boolean dispatchEmail(String recipientEmail, String subject, String body, String contextLabel) {
         try {
             SimpleMailMessage message = new SimpleMailMessage();

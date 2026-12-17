@@ -4,7 +4,7 @@
    Sections:
      1. Helpers and toast
      2. Current user (placeholder for Spring Boot)
-     3. Dropdown panels (notifications, meetings, profile)
+     3. Dropdown panels (notifications and meetings)
      4. Search with suggestions
      5. Calendar (month, week and day views)
      6. Public hooks for the backend
@@ -58,35 +58,13 @@
 
   var user = null;
 
-  function initials(name) {
-    return String(name || "").trim().split(/\s+/).filter(Boolean)
-      .slice(0, 2).map(function (p) { return p.charAt(0); }).join("").toUpperCase() || "?";
-  }
-
   function renderUser() {
-    var profileWrap = $("profile-wrap");
     if (!user) {
       $("welcome").textContent = "Welcome to BOX OF ART ERP";
-      if (profileWrap) { profileWrap.hidden = true; }
       return;
     }
 
-    if (profileWrap) { profileWrap.hidden = false; }
     $("welcome").textContent = "Welcome back, " + user.name + "!";
-    $("profile-name").textContent = user.name;
-    $("profile-role").textContent = user.role || "";
-
-    var avatar = $("avatar");
-    avatar.textContent = "";
-    if (user.photoUrl && /^(https?:\/\/|\/|data:image\/(jpeg|png|webp);base64,)/i.test(user.photoUrl)) {
-      var img = new Image();
-      img.src = user.photoUrl;
-      img.alt = "";
-      img.addEventListener("error", function () { avatar.textContent = initials(user.name); });
-      avatar.appendChild(img);
-    } else {
-      avatar.textContent = initials(user.name);
-    }
   }
 
   function setUser(next) {
@@ -131,7 +109,6 @@
 
   addMenu("notif-btn", "notif-panel");
   addMenu("meet-btn", "meet-panel");
-  addMenu("profile-btn", "profile-panel");
 
   /* composedPath() is used because a click can remove its own target
      (the notification list re-renders), and a removed node would
@@ -228,23 +205,6 @@
     if (!code) { $("meet-code").focus(); return; }
     meetingAction("join", code);
     $("meet-code").value = "";
-  });
-
-  /* --- profile menu --- */
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-profile]"), function (b) {
-    b.addEventListener("click", function () {
-      var action = b.getAttribute("data-profile");
-      closeMenus(null, false);
-
-      if (typeof api.onProfileAction === "function") {
-        api.onProfileAction(action);
-      } else if (action === "signout" && window.BOX_OF_ART_AUTH && typeof window.BOX_OF_ART_AUTH.signOut === "function") {
-        window.BOX_OF_ART_AUTH.signOut();
-      } else {
-        toast("This option is not connected yet.");
-      }
-    });
   });
 
   /* ---------- 4. Search with suggestions ---------- */
@@ -1220,7 +1180,6 @@
        onRangeChange(from, to, view)  the visible dates changed: load
                                       events for from..to (YYYY-MM-DD)
        onMeetingAction(action, code)  action: instant | schedule | join
-       onProfileAction(action)        action: profile | settings | signout
        onNotificationClick(item)                                        */
 
   var api = {
@@ -1243,7 +1202,6 @@
     },
     onRangeChange: null,
     onMeetingAction: null,
-    onProfileAction: null,
     onNotificationClick: null,
     openLogin: openDeptLoginModal,
     closeLogin: closeDeptLoginModal
