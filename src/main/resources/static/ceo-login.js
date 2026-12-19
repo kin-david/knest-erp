@@ -1,5 +1,19 @@
-﻿(function () {
+(function () {
   "use strict";
+
+  // If already signed in as a portal admin/CEO, go straight to the dashboard.
+  (async function redirectIfSignedIn() {
+    try {
+      var res = await fetch("/api/admin/session", { credentials: "same-origin" });
+      if (res.ok) {
+        var data = await res.json().catch(function () { return null; });
+        if (data && data.authenticated) {
+          window.location.replace("ceo-dashboard.html");
+          return;
+        }
+      }
+    } catch (_) { /* stay on login page */ }
+  })();
 
   var form = document.getElementById("ceo-login-form");
   var usernameInput = document.getElementById("ceo-username");
@@ -59,7 +73,7 @@
       var name = (user && (user.fullName || user.username)) || "CEO";
       showMessage(successBox, "Welcome, " + name + ". Redirecting...");
       window.setTimeout(function () {
-        window.location.href = "landing-page.html";
+        window.location.href = "ceo-dashboard.html";
       }, 700);
     } catch (err) {
       showMessage(errorBox, err && err.message ? err.message : "Login failed. Check your credentials.");

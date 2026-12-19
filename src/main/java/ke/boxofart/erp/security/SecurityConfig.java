@@ -52,6 +52,14 @@ public class SecurityConfig {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .authorizeHttpRequests(auth -> auth
+                // Dashboard filenames now handled by the backend (session-gated)
+                .requestMatchers(
+                    "/finance-dashboard.html",
+                    "/ict-dashboard.html",
+                    "/ICT-dashboard.html",
+                    "/investment-dashboard.html"
+                ).hasRole("DEPARTMENT")
+
                 // Static portal files, ERP landing page and assets
                 .requestMatchers(
                     "/",

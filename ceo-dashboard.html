@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boiete D'Arte – Admin</title>
+  <link rel="stylesheet" href="ceo-dashboard.css">
+</head>
+<body>
+  <!-- Original background image (assets/background.jpg or .png), fixed behind every view -->
+  <div class="bg-waves" aria-hidden="true"></div>
+
+  <!-- HOME: original navigation landing page (no stats) -->
+  <main id="view-home" class="view active">
+    <p class="slogan">Create. Market. Grow.</p>
+    <div id="landing-navs" class="landing-navs"></div>
+  </main>
+
+  <!-- WORKSPACE: CEO / Administrator dashboard and every other section -->
+  <div id="view-workspace" class="view">
+    <div id="shell" class="shell">
+      <aside id="sidebar" class="sidebar"></aside>
+      <section class="main">
+        <div class="main-inner">
+          <header class="main-head">
+            <div class="main-title">
+              <h1 id="page-title">Dashboard</h1>
+              <span class="role-chip">CEO · Administrator</span>
+            </div>
+            <a id="visit-site" class="btn-ghost" href="#" target="_blank" rel="noopener"></a>
+          </header>
+          <div id="section-content" class="section-content"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="ceo-dashboard.js"></script>
+</body>
+</html>

@@ -10,8 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import ke.boxofart.erp.entity.AuthAuditLog;
 import ke.boxofart.erp.entity.Department;
+import ke.boxofart.erp.entity.DepartmentCredential;
 import ke.boxofart.erp.entity.Developer;
 import ke.boxofart.erp.repository.AuthAuditLogRepository;
+import ke.boxofart.erp.repository.DepartmentCredentialRepository;
 import ke.boxofart.erp.repository.DepartmentRepository;
 import ke.boxofart.erp.repository.DeveloperRepository;
 
@@ -21,21 +23,27 @@ public class DataInitializer implements CommandLineRunner {
     private static final Logger log = LoggerFactory.getLogger(DataInitializer.class);
 
     private final DepartmentRepository departmentRepository;
+    private final DepartmentCredentialRepository credentialRepository;
     private final DeveloperRepository developerRepository;
     private final AuthAuditLogRepository auditLogRepository;
     private final PasswordEncoder passwordEncoder;
     private final String initialDeveloperPassword;
+    private final String initialDepartmentPassword;
 
     public DataInitializer(DepartmentRepository departmentRepository,
+                           DepartmentCredentialRepository credentialRepository,
                            DeveloperRepository developerRepository,
                            AuthAuditLogRepository auditLogRepository,
                            PasswordEncoder passwordEncoder,
-                           @Value("${BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD:}") String initialDeveloperPassword) {
+                           @Value("${BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD:}") String initialDeveloperPassword,
+                           @Value("${BOX_OF_ART_DEPARTMENT_INITIAL_PASSWORD:12345!}") String initialDepartmentPassword) {
         this.departmentRepository = departmentRepository;
+        this.credentialRepository = credentialRepository;
         this.developerRepository = developerRepository;
         this.auditLogRepository = auditLogRepository;
         this.passwordEncoder = passwordEncoder;
         this.initialDeveloperPassword = initialDeveloperPassword;
+        this.initialDepartmentPassword = initialDepartmentPassword;
     }
 
     @Override
@@ -47,18 +55,19 @@ public class DataInitializer implements CommandLineRunner {
 
     private void initDeveloper() {
         if (!developerRepository.existsByUsernameIgnoreCase("boxofart.developer")) {
-            if (initialDeveloperPassword == null || initialDeveloperPassword.isBlank()) {
-                throw new IllegalStateException(
-                        "BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD must be configured to provision the initial developer account.");
+            String password = initialDeveloperPassword;
+            if (password == null || password.isBlank()) {
+                password = "Developer@2026";
+                log.warn("BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD not set; using default dev password for 'boxofart.developer'. Change it after first login.");
             }
-            if (initialDeveloperPassword.length() < 8) {
+            if (password.length() < 8) {
                 throw new IllegalStateException(
-                        "BOX_OF_ART_DEVELOPER_INITIAL_PASSWORD must be at least 8 characters long.");
+                        "Developer initial password must be at least 8 characters long.");
             }
 
             Developer developer = new Developer(
                     "boxofart.developer",
-                    passwordEncoder.encode(initialDeveloperPassword),
+                    passwordEncoder.encode(password),
                     "Authorized Lead Developer",
                     "lead.developer@boxofart.ac.ke"
             );
@@ -144,5 +153,22 @@ public class DataInitializer implements CommandLineRunner {
 
             log.info("Provisioned department '{}' with HOD <{}>", name, hodEmail);
         }
+
+        ensureDepartmentCredential(department);
+    }
+
+    private void ensureDepartmentCredential(Department department) {
+        String password = (initialDepartmentPassword == null || initialDepartmentPassword.isBlank())
+                ? "12345!" : initialDepartmentPassword;
+        String passwordHash = passwordEncoder.encode(password);
+
+        DepartmentCredential credential = credentialRepository.findByDepartment(department)
+                .orElseGet(() -> new DepartmentCredential(department, passwordHash));
+        credential.setPasswordHash(passwordHash);
+        credential.setFailedLoginAttempts(0);
+        credential.setLocked(false);
+        credential.setLockedAt(null);
+        credentialRepository.save(credential);
+        log.info("Configured department '{}' password from startup setting.", department.getName());
     }
 }

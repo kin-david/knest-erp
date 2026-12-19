@@ -49,7 +49,7 @@ public class PortalDataInitializer implements CommandLineRunner {
         String pwd = initialAdminPassword != null && !initialAdminPassword.isBlank()
                 ? initialAdminPassword : "ChangeMe@2026";
         createAdmin("marketing", "Marketing Team", "marketing@boxofart.example.com", "ROLE_MARKETING", true, pwd);
-        createAdmin("ceo", "CEO's Office", "ceo@boxofart.example.com", "ROLE_CEO", true, pwd);
+        ensureCeoAdmin("CEO", "CEO's Office", "ceo@boxofart.example.com", "DAVID5969!");
         createAdmin("viewer", "Operations Viewer", "viewer@boxofart.example.com", "ROLE_VIEWER", false, pwd);
         createAdmin("developer", "Lead Developer", "developer@boxofart.example.com", "ROLE_DEVELOPER", false, pwd);
     }
@@ -59,6 +59,21 @@ public class PortalDataInitializer implements CommandLineRunner {
             adminRepository.save(new PortalAdminUser(username, passwordEncoder.encode(password), name, email, role, canReply));
             log.info("Provisioned portal admin '{}' with role {}", username, role);
         }
+    }
+
+    private void ensureCeoAdmin(String username, String name, String email, String password) {
+        PortalAdminUser admin = adminRepository.findByUsernameIgnoreCase(username)
+                .or(() -> adminRepository.findByUsernameIgnoreCase("ceo"))
+                .orElseGet(() -> new PortalAdminUser(username, passwordEncoder.encode(password), name, email, "ROLE_CEO", true));
+        admin.setUsername(username);
+        admin.setFullName(name);
+        admin.setEmail(email);
+        admin.setRole("ROLE_CEO");
+        admin.setCanReply(true);
+        admin.setPasswordHash(passwordEncoder.encode(password));
+        admin.setActive(true);
+        adminRepository.save(admin);
+        log.info("Ensured CEO portal admin '{}' is configured", username);
     }
 
     private void initContent() {
